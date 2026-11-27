@@ -29,66 +29,84 @@ AM = {"tr": "https://music.apple.com/tr/artist/der%C3%BBn%C3%AE/6803085837?l=tr"
 FAQ = {
     "tr": [
         ("Deruni ücretsiz mi?",
-         "Evet. Zikir, 1 Dakika Nefes, Esma Kütüphanesi'nin tamamı, on altı ilahinin tamamı, "
-         "bir sesli tefekkür, üç yolun da 1. günü ve günde bir Manevi Tavsiye ücretsizdir. "
-         "Premium aboneliği yolculukların tamamını, on iki sesli tefekkürü ve sınırsız tavsiyeyi açar. "
-         "Fiyat bulunduğun ülkeye göre değişir ve mağazada görünür."),
+         "Evet. Deruni Âlem'in (Fütûhât-ı Mekkiyye menzillerinin) tamamı, Zikir, 1 Dakika Nefes, "
+         "Esma Kütüphanesi'nin tamamı, on altı özgün ilahinin tamamı, sınırsız Esmâ tefekkürü, "
+         "bir sesli tefekkür ve üç yolun da 1. günü ücretsizdir. Deruni Ses Arşivi aboneliği "
+         "yalnız kalan stüdyo ses kayıtlarını (on bir sesli tefekkür ve yolculukların 2–7. gün "
+         "seslendirmelerini) açar. Fiyat bulunduğun ülkeye göre değişir ve mağazada görünür."),
+        ("Deruni Âlem (Fütûhât-ı Mekkiyye) bölümünde kaynaklar nasıl sunuluyor?",
+         "Deruni Âlem'de İbnü'l-Arabî'ye nispet edilen her Arapça ibare, Fütûhât-ı Mekkiyye'nin "
+         "kamu malı 1329/1911 Kahire baskısının sayfa görüntüsünden okunur; cüz, bâb ve basılı "
+         "sayfa numarasıyla birlikte gösterilir. Doğrudan nass, çalışma tercümesi ve Deruni'nin "
+         "bağlam notu birbirinden açıkça ayrılır; bu bölümün tamamı ücretsizdir."),
         ("Hesap açmam gerekiyor mu, verilerim nereye gidiyor?",
          "Hesap yok, kayıt yok, giriş yok; bir e-posta bile sorulmaz. Tüm veriler varsayılan olarak "
          "yalnızca cihazında saklanır. Anonim kullanım verisi varsayılan olarak kapalıdır ve "
          "istediğin zaman tüm verilerini dışa aktarabilir ya da silebilirsin."),
         ("İnternet olmadan çalışır mı?",
-         "Zikir, nefes ve on iki sesli tefekkür uygulamanın içinde gömülü olduğu için internetsiz çalışır. "
-         "Yolculuk günlerinin sesli eşlikleri ve ilahiler ilk dinlemede indirilir; indirdikten sonra "
-         "onlar da çevrimdışı açılır."),
+         "Deruni Âlem metinleri, zikir, nefes ve on iki sesli tefekkür uygulamanın içinde gömülü "
+         "olduğu için internetsiz çalışır. Yolculuk günlerinin sesli eşlikleri ve ilahiler ilk "
+         "dinlemede indirilir; indirdikten sonra onlar da çevrimdışı açılır."),
         ("Deruni tıbbi ya da psikolojik bir uygulama mı?",
-         "Hayır. Deruni tıbbi tedavi veya psikolojik terapi yerine geçmez. İçerikler manevi destek ve "
-         "kişisel farkındalık amacı taşır; herhangi bir hastalığı teşhis etme, tedavi etme veya önleme "
-         "iddiası taşımaz. Ciddi bir zorlanma yaşıyorsan bir sağlık uzmanına başvur; acil durumda 112."),
+         "Hayır. Deruni tıbbi tedavi veya psikolojik terapi yerine geçmez; fal ya da astroloji "
+         "hükmü üretmez. İçerikler manevi tefekkür ve kişisel farkındalık amacı taşır; herhangi bir "
+         "hastalığı teşhis etme, tedavi etme veya önleme iddiası taşımaz. Ciddi bir zorlanma "
+         "yaşıyorsan bir sağlık uzmanına başvur; acil durumda 112."),
         ("Deruni Yolculuk nedir, nereden başlarım?",
          "Her biri yedi gün süren üç yol var: Sükûnet, Gece Sükûneti ve Uykuya Hazırlık, Öz Değer. "
          "Toplam yirmi bir gün. Her gün bir Esma etrafında bir dakika nefes, zikir, güne özel bir sesli "
          "eşlik, bir tefekkür sorusu ve küçük bir adım birleşir. Her yolun 1. günü herkese açıktır, "
          "yani indirir indirmez üç tam gün yürüyebilirsin."),
         ("İlahileri nereden dinleyebilirim?",
-         "On altı ilahinin tamamı uygulamanın İlahiler bölümünde ücretsizdir. Bu sayfadan da hiçbir şey "
-         "indirmeden dinleyebilirsin. Yayınlar ayrıca Spotify, Apple Music ve YouTube üzerinden sürüyor."),
+         "On altı ilahinin tamamı uygulamanın İlahiler bölümünde hem çevrimiçi dinleme hem çevrimdışı "
+         "indirme olarak ücretsizdir. Bu sayfadan da hiçbir şey indirmeden dinleyebilirsin. Yayınlar "
+         "ayrıca Spotify, Apple Music ve YouTube üzerinden sürüyor."),
         ("Hangi dillerde kullanılabiliyor?",
-         "Uygulama arayüzü Türkçe ve İngilizcedir; sesli tefekkürler ve yolculuk kayıtları iki dilde de "
-         "ayrı ayrı seslendirilmiştir. İlahiler Türkçe, İngilizce ve Arapça olarak bulunur."),
+         "Uygulama arayüzü Türkçe ve İngilizcedir; Fütûhât ibareleri Arapça aslı ve Türkçe/İngilizce "
+         "çalışma tercümesiyle yer alır. Sesli tefekkürler ve yolculuk kayıtları iki dilde ayrı ayrı "
+         "seslendirilmiştir. İlahiler Türkçe, İngilizce ve Arapça olarak bulunur."),
         ("Hangi cihazlarda çalışıyor?",
          "iOS ve Android. App Store ve Google Play üzerinden ücretsiz indirilir."),
     ],
     "en": [
         ("Is Deruni free?",
-         "Yes. Zikr, the 1 Minute Breath, the whole Esma Library, all sixteen hymns, one guided reflection, "
-         "day one of all three paths and one Guidance a day are free. A Premium subscription opens the full "
-         "journeys, all twelve guided reflections and unlimited guidance. Pricing varies by country and is "
-         "shown in your store."),
+         "Yes. All of Deruni Âlem (al-Futūḥāt al-Makkiyya realms), Zikr, the 1 Minute Breath, the "
+         "entire Esma Library, all sixteen original hymns, unlimited Esma reflection, one guided "
+         "reflection and day one of all three paths are free. The Deruni Audio Archive subscription "
+         "unlocks only the remaining studio voice recordings (eleven guided reflections and days 2–7 "
+         "of the three journeys). Pricing varies by country and is shown in your store."),
+        ("How are sources presented in Deruni Âlem (al-Futūḥāt al-Makkiyya)?",
+         "Every Arabic passage attributed to Ibn ʿArabī in Deruni Âlem is read from page scans of "
+         "the public-domain 1329/1911 Cairo edition of al-Futūḥāt al-Makkiyya and shown with its "
+         "part, chapter and printed page number. Verbatim text, working translation and Deruni's "
+         "context notes are strictly separated, and the entire section is free."),
         ("Do I need an account, and where does my data go?",
          "There is no account, no sign-up and no login; you are not even asked for an email. All data is "
          "stored only on your device by default. Anonymous usage data is off by default, and you can export "
          "or delete everything at any time."),
         ("Does it work without an internet connection?",
-         "Zikr, breath and the twelve guided reflections are embedded in the app, so they work offline. "
-         "The journey recordings and the hymns download the first time you play them; after that they open "
-         "offline too."),
+         "Deruni Âlem texts, zikr, breath and the twelve guided reflections are embedded in the app, so "
+         "they work offline. The journey recordings and the hymns download the first time you play them; "
+         "after that they open offline too."),
         ("Is Deruni a medical or psychological app?",
-         "No. Deruni is not a substitute for medical treatment or psychological therapy. Its content is "
-         "intended for spiritual support and personal awareness; it makes no claim to diagnose, treat or "
-         "prevent any condition. If you are struggling seriously, please seek a health professional, and in "
-         "an emergency call your local emergency number."),
+         "No. Deruni is not a substitute for medical treatment or psychological therapy, nor does it "
+         "make fortune-telling or astrological claims. Its content is intended for contemplative reading "
+         "and personal awareness; it makes no claim to diagnose, treat or prevent any condition. If you "
+         "are struggling seriously, please seek a health professional, and in an emergency call your "
+         "local emergency number."),
         ("What is the Deruni Journey and where do I start?",
          "There are three paths of seven days each: Stillness, Evening Calm and Sleep Preparation, and "
          "Self-Worth — twenty-one days in total. Each day weaves one minute of breath, zikr, the day's own "
          "recording, a reflection question and one small step around a single Esma. Day one of every path is "
          "open to everyone, so you can walk three full days the moment you install."),
         ("Where can I listen to the hymns?",
-         "All sixteen hymns are free in the Hymns section of the app. You can also listen here on this page "
-         "without installing anything. Releases are also rolling out on Spotify, Apple Music and YouTube."),
+         "All sixteen hymns are free to stream and download offline in the Hymns section of the app. "
+         "You can also listen here on this page without installing anything. Releases are also rolling "
+         "out on Spotify, Apple Music and YouTube."),
         ("Which languages does it support?",
-         "The app interface is Turkish and English; the guided reflections and journey recordings are voiced "
-         "separately in both. The hymns come in Turkish, English and Arabic."),
+         "The app interface is Turkish and English; Futūḥāt passages appear with their original Arabic "
+         "and Turkish/English working translations. The guided reflections and journey recordings are "
+         "voiced separately in both languages. The hymns come in Turkish, English and Arabic."),
         ("Which devices does it run on?",
          "iOS and Android. It is a free download from the App Store and Google Play."),
     ],
@@ -220,9 +238,10 @@ def build_tracks(ilahi: dict, page: str) -> str:
             mb_txt = f"{mb:.1f}".replace(".", ",") if page == "tr" else f"{mb:.1f}"
             aria = f'{title}, {spoken(t["duration"], page)}, {PLAY_WORD[page]}'
             ar_cls = " ar" if lang == "ar" else ""
-            ar_attr = ' lang="ar" dir="rtl"' if lang == "ar" else ""
+            ar_attr = ' lang="ar" dir="rtl" data-ilahi' if lang == "ar" else ""
+            btn_ilahi = " data-ilahi" if lang == "ar" else ""
             out.append(
-                f'      <button class="trk" type="button" data-tlang="{lang}"'
+                f'      <button class="trk" type="button" data-tlang="{lang}"{btn_ilahi}'
                 f' data-src="{t["url"]}" data-title="{title}"'
                 f' aria-label="{aria}" aria-pressed="false">\n'
                 f'        <span class="pb" aria-hidden="true">{PLAY_ICON}</span>\n'
@@ -242,23 +261,25 @@ def build_tracks(ilahi: dict, page: str) -> str:
 HEAD = {
     "tr": {
         "lang": "tr", "canon": "https://deruni.app/", "loc": "tr_TR", "alt": "en_US",
-        "title": "Deruni — Kalbine Dönüş · Zikir, nefes ve Esmâ-ül Hüsnâ",
-        "desc": ("Deruni; bir dakika nefes, bir Esma ve kısa bir tefekkür için sade bir alan. "
-                 "Hesap yok, kayıt yok, giriş yok. iOS ve Android'de ücretsiz."),
+        "title": "Deruni — Kalbine Dönüş · Fütûhât-ı Mekkiyye, Zikir, Nefes ve İlahiler",
+        "desc": ("Deruni; İbnü'l-Arabî'nin Fütûhât-ı Mekkiyye'sinden sayfa numarasıyla "
+                 "tefekkür menzilleri, Esmâ-ül Hüsnâ, nefes ve 16 özgün ilahi için sade bir alan. "
+                 "Hesap yok, seri baskısı yok. iOS ve Android'de ücretsiz."),
         "ogt": "Deruni — Kalbine Dönüş",
-        "ogd": ("Yirmi bir günün tamamı açıkta. Bir dakika nefesi burada deneyebilir, "
-                "on altı ilahiyi indirmeden dinleyebilirsin. Hesapsız, ücretsiz."),
+        "ogd": ("İbnü'l-Arabî'nin gerçekten yazdığı, sayfa numarasıyla. Bir dakika nefesi burada "
+                "deneyebilir, 16 özgün ilahiyi indirmeden dinleyebilirsin. Hesapsız, ücretsiz."),
         "og_img": "https://deruni.app/assets/og-tr.png",
         "og_alt": "Deruni — Kalbine dön.",
     },
     "en": {
         "lang": "en", "canon": "https://deruni.app/en/", "loc": "en_US", "alt": "tr_TR",
-        "title": "Deruni — Return to Your Heart · Zikr, breath, reflection",
-        "desc": ("Deruni is a quiet space for one minute of breath, one Esma and a short "
-                 "reflection. No account, no sign-up, no login. Free on iOS and Android."),
+        "title": "Deruni — Return to Your Heart · al-Futūḥāt al-Makkiyya, Zikr, Breath & Hymns",
+        "desc": ("Deruni is a quiet space for page-cited contemplations from Ibn ʿArabī's "
+                 "al-Futūḥāt al-Makkiyya, Esmâ-ül Hüsnâ, breath and 16 original hymns. "
+                 "No account, no streaks. Free on iOS and Android."),
         "ogt": "Deruni — Return to Your Heart",
-        "ogd": ("All twenty-one days in the open. Try the one-minute breath right here, "
-                "listen to sixteen hymns without installing anything. No account, free."),
+        "ogd": ("What Ibn ʿArabī actually wrote, with its page number. Try the one-minute breath "
+                "right here and listen to 16 original hymns without installing anything."),
         "og_img": "https://deruni.app/assets/og-en.png",
         "og_alt": "Deruni — Return to your heart.",
     },

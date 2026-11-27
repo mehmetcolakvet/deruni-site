@@ -95,6 +95,20 @@ p{max-width:var(--w-text)}
 .done .h{font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--gold-soft)}
 .canon{font-size:14px;font-style:italic;color:var(--muted)}
 
+.alem-samples{display:grid;gap:20px;margin:28px 0}
+@media(min-width:860px){.alem-samples{grid-template-columns:1fr 1fr}}
+.alem-seal{background:var(--card-lift);border:1px solid var(--gold-28);border-radius:var(--r-l);padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.alem-seal .ar-nass{font-family:var(--arabic);font-size:23px;line-height:1.95;color:var(--text);text-align:right;direction:rtl}
+.alem-seal .tr-nass{font-family:var(--serif);font-size:18px;line-height:1.6;color:var(--gold-soft)}
+.alem-seal .cite{font-size:12px;letter-spacing:.06em;color:var(--muted);padding-top:10px;border-top:1px solid var(--hair)}
+.alem-realms{display:grid;gap:14px;margin-top:20px}
+@media(min-width:720px){.alem-realms{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.alem-realms{grid-template-columns:repeat(3,1fr)}}
+.alem-r{background:var(--card);border:1px solid var(--border);border-radius:var(--r-m);padding:18px 20px}
+.alem-r .bab{font:600 11px/1 var(--sans);letter-spacing:.16em;color:var(--gold);margin-bottom:8px;display:block}
+.alem-r h3{font-size:17px;margin-bottom:6px}
+.alem-r p{font-size:14px;line-height:1.6;color:var(--muted)}
+
 .mapinvite{margin:28px 0 32px}
 .map{display:grid;gap:28px;max-width:var(--w-map);margin:0 auto}
 @media(min-width:700px){.map{grid-template-columns:repeat(2,1fr)}}

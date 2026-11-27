@@ -1,0 +1,29 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "PRS759M5P9.com.mehmetcolak.deruni",
+        "appIDs": ["PRS759M5P9.com.mehmetcolak.deruni"],
+        "paths": [
+          "/alem*",
+          "/makamlar*",
+          "/vasiyetler*",
+          "/sorular*",
+          "/nefes*",
+          "/ruya*",
+          "/esma/*"
+        ],
+        "components": [
+          { "/": "/alem*" },
+          { "/": "/makamlar*" },
+          { "/": "/vasiyetler*" },
+          { "/": "/sorular*" },
+          { "/": "/nefes*" },
+          { "/": "/ruya*" },
+          { "/": "/esma/*" }
+        ]
+      }
+    ]
+  }
+}

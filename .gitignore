@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+local-preview*
+*_source_reader*
+source_reader.py
+compile_futuhat_local.js
+source-reader-local-preview.txt
