@@ -12,6 +12,9 @@
           "/sorular*",
           "/nefes*",
           "/ruya*",
+          "/esma-hazretleri*",
+          "/ibadet*",
+          "/bab-sirlari*",
           "/esma/*"
         ],
         "components": [
@@ -21,6 +24,9 @@
           { "/": "/sorular*" },
           { "/": "/nefes*" },
           { "/": "/ruya*" },
+          { "/": "/esma-hazretleri*" },
+          { "/": "/ibadet*" },
+          { "/": "/bab-sirlari*" },
           { "/": "/esma/*" }
         ]
       }
