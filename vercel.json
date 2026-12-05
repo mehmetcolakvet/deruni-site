@@ -23,5 +23,19 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/en/(alem|makamlar|vasiyetler|sorular|nefes|ruya|esma-hazretleri|ibadet|esma)(/.*)?",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/(alem|makamlar|vasiyetler|sorular|nefes|ruya|esma-hazretleri|ibadet)(/.*)?",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/esma/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -2,8 +2,22 @@
   "use strict";
   var L = document.documentElement.lang === "en" ? "en" : "tr";
   var T = L === "en"
-    ? {inhale:"In",hold:"Hold",exhale:"Out",begin:"Begin",stop:"Stop",play:"play",pause:"pause",err:"Could not load right now.",of:"of"}
-    : {inhale:"Al",hold:"Tut",exhale:"Ver",begin:"Başlat",stop:"Durdur",play:"çal",pause:"duraklat",err:"Şu an yüklenemedi.",of:"/"};
+    ? {
+        inhale:"In", hold:"Hold", exhale:"Out", begin:"Begin", stop:"Stop",
+        play:"play", pause:"pause", err:"Could not load right now.", of:"of",
+        copied:"Copied with citation ✓", copyFail:"Copy failed",
+        cardSaved:"9:16 card ready ✓", cardShared:"Shared ✓", cardFail:"Could not create card",
+        author:"Muḥyī al-Dīn Ibn ʿArabī",
+        invite:"Full text & context in the Deruni app · deruni.app"
+      }
+    : {
+        inhale:"Al", hold:"Tut", exhale:"Ver", begin:"Başlat", stop:"Durdur",
+        play:"çal", pause:"duraklat", err:"Şu an yüklenemedi.", of:"/",
+        copied:"Künyeyle kopyalandı ✓", copyFail:"Kopyalanamadı",
+        cardSaved:"9:16 kart indirildi ✓", cardShared:"Paylaşıldı ✓", cardFail:"Kart üretilemedi",
+        author:"Muhyiddin İbnü’l-Arabî",
+        invite:"Detaylar Deruni uygulamasındadır · deruni.app"
+      };
 
   /* ---- 1. Yayınlanmış #tr / #en bağlantıları (YouTube kanalı, TikTok açıklamaları) ----
      Aynı belgede hash değişimi sayfayı yeniden yüklemez; bu yüzden hashchange de dinlenir. */
@@ -71,6 +85,345 @@
     });
     window.addEventListener("pagehide", function(){ if (running) stop(false); });
   }
+
+  /* ---- 3b. Deruni Âlem 7 menzil tadımlık seçki + 9:16 kart paylaşımı + derin bağlantı rotası ---- */
+  var aTabs = $$(".alem-tab");
+  var aPanels = $$(".alem-panel");
+  var selectRealm = function(slug, moveFocus, scrollInto){
+    if (!aTabs.length) return;
+    var found = false;
+    aTabs.forEach(function(t){ if (t.dataset.realm === slug) found = true; });
+    if (!found) slug = aTabs[0].dataset.realm;
+    aTabs.forEach(function(t){
+      var on = t.dataset.realm === slug;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on) {
+        if (moveFocus) t.focus({preventScroll:true});
+        try { t.scrollIntoView({block:"nearest", inline:"nearest"}); } catch (e) {}
+      }
+    });
+    aPanels.forEach(function(p){
+      var on = p.dataset.realm === slug;
+      if (on) {
+        p.removeAttribute("hidden");
+      } else {
+        p.setAttribute("hidden", "until-found");
+      }
+    });
+    if (scrollInto) {
+      var target = $("#alem");
+      if (target) target.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+    }
+  };
+  if (aTabs.length) {
+    aTabs.forEach(function(t, i){
+      t.addEventListener("click", function(){ selectRealm(t.dataset.realm, false, false); });
+      t.addEventListener("keydown", function(e){
+        var next = -1;
+        if (e.key === "ArrowRight") next = (i + 1) % aTabs.length;
+        else if (e.key === "ArrowLeft") next = (i - 1 + aTabs.length) % aTabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = aTabs.length - 1;
+        if (next < 0) return;
+        e.preventDefault();
+        selectRealm(aTabs[next].dataset.realm, true, false);
+      });
+    });
+    aPanels.forEach(function(p){
+      p.addEventListener("beforematch", function(){
+        selectRealm(p.dataset.realm, false, false);
+      });
+    });
+    $$(".alem-r[data-realm-jump]").forEach(function(card){
+      card.addEventListener("click", function(){
+        selectRealm(card.dataset.realmJump, true, false);
+        var box = $(".alem-sampler");
+        if (box) box.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest"});
+      });
+      card.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectRealm(card.dataset.realmJump, true, false);
+          var box = $(".alem-sampler");
+          if (box) box.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest"});
+        }
+      });
+    });
+
+    /* Gelen evrensel bağlantı (örn. /sorular, /ruya, /makamlar) veya #alem-<menzil> hash kontrolü */
+    var pathClean = (location.pathname || "").replace(/^\/en(?=\/|$)/, "").replace(/^\/+|\/+$/g, "").split("/")[0];
+    var pathMap = {
+      "vasiyetler":"vasiyetler",
+      "sorular":"sorular",
+      "makamlar":"makamlar",
+      "ruya":"ruya",
+      "ibadet":"ibadet",
+      "esma-hazretleri":"esma-hazretleri",
+      "nefes":"nefes",
+      "alem":"vasiyetler"
+    };
+    if (pathMap[pathClean]) {
+      selectRealm(pathMap[pathClean], false, true);
+    } else if (location.hash && location.hash.indexOf("#alem-") === 0) {
+      selectRealm(location.hash.slice(6), false, true);
+    }
+  }
+
+  /* Pano ve görsel kart geri bildirim balonu (ekran okuyucu uyumlu) */
+  var tipTimers = new WeakMap();
+  var lastTipMsg = "";
+  var showTip = function(seal, msg){
+    var tip = $(".act-tip", seal);
+    if (!tip) return;
+    if (tipTimers.has(tip)) clearTimeout(tipTimers.get(tip));
+    var out = msg === lastTipMsg ? msg + "\u00A0" : msg;
+    lastTipMsg = out;
+    tip.textContent = out;
+    tip.classList.add("on");
+    tipTimers.set(tip, setTimeout(function(){
+      tip.classList.remove("on");
+      tip.textContent = "";
+    }, 2400));
+  };
+
+  var legacyCopy = function(txt){
+    var prev = document.activeElement;
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (prev && prev.focus) { try { prev.focus({preventScroll:true}); } catch (e) {} }
+    return ok;
+  };
+
+  var extractSealData = function(seal){
+    var arEl = $(".ar-nass", seal);
+    var trEl = $(".tr-nass", seal);
+    var ar = arEl ? arEl.textContent.trim() : "";
+    var tr = trEl ? trEl.textContent.trim().replace(/^[“"]|[”"]$/g, "") : "";
+    var header = seal.dataset.header || "";
+    var cardCite = seal.dataset.cardCite || "";
+    var id = seal.dataset.kayit || "ibare";
+    return { id:id, header:header, ar:ar, tr:tr, cite:cardCite };
+  };
+
+  var wrapLines = function(ctx, text, maxW){
+    var words = text.split(/\s+/).filter(Boolean);
+    var lines = [], curLine = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = curLine ? curLine + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && curLine) {
+        lines.push(curLine);
+        curLine = words[i];
+      } else {
+        curLine = test;
+      }
+    }
+    if (curLine) lines.push(curLine);
+    return lines;
+  };
+
+  var roundRect = function(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+
+  var renderShareCardBlob = function(d, cb){
+    var W = 1080, H = 1920;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    if (!ctx) { cb(null); return; }
+
+    /* Arka plan gradyanı (mobil IbarePaylasimKarti ile birebir) */
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#14294D");
+    bg.addColorStop(0.55, "#0B1629");
+    bg.addColorStop(1, "#060A12");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    /* İç çerçeve */
+    roundRect(ctx, 54, 54, W - 108, H - 108, 60);
+    ctx.fillStyle = "rgba(8, 18, 36, 0.28)";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "rgba(197, 170, 120, 0.36)";
+    ctx.stroke();
+
+    /* Zarif sekiz köşeli yıldız mührü */
+    ctx.save();
+    ctx.translate(W / 2, 148);
+    ctx.strokeStyle = "rgba(194, 168, 120, 0.52)";
+    ctx.lineWidth = 2.2;
+    for (var k = 0; k < 2; k++) {
+      ctx.save();
+      if (k === 1) ctx.rotate(Math.PI / 4);
+      ctx.strokeRect(-18, -18, 36, 36);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    /* Üst başlık bloğu */
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.direction = "ltr";
+    ctx.fillStyle = "#C2A878";
+    ctx.font = "700 28px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
+    var headLines = wrapLines(ctx, d.header, W - 240);
+    var hy = 196;
+    headLines.slice(0, 2).forEach(function(ln){
+      ctx.fillText(ln, W / 2, hy);
+      hy += 38;
+    });
+
+    ctx.fillStyle = "#D7C39A";
+    ctx.font = "600 34px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
+    ctx.fillText(T.author, W / 2, hy + 10);
+    var topRuleY = hy + 72;
+    ctx.fillStyle = "rgba(197, 170, 120, 0.55)";
+    ctx.fillRect((W - 114) / 2, topRuleY, 114, 3);
+
+    /* Alt künye bloğu yüksekliği */
+    ctx.font = "400 27px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
+    var citeLines = wrapLines(ctx, d.cite, W - 220);
+    var bottomInviteY = H - 150;
+    var citeBlockH = citeLines.length * 40;
+    var citeStartY = bottomInviteY - 22 - citeBlockH;
+    var bottomRuleY = citeStartY - 32;
+
+    ctx.fillStyle = "rgba(197, 170, 120, 0.55)";
+    ctx.fillRect((W - 114) / 2, bottomRuleY, 114, 3);
+
+    ctx.fillStyle = "#B6C2D6";
+    ctx.font = "400 27px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
+    citeLines.forEach(function(ln, idx){
+      ctx.fillText(ln, W / 2, citeStartY + idx * 40);
+    });
+
+    ctx.fillStyle = "#C2A878";
+    ctx.font = "600 29px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
+    ctx.fillText(T.invite, W / 2, bottomInviteY);
+
+    /* Orta ibare alanı: otomatik ölçekleme */
+    var availTop = topRuleY + 48;
+    var availBot = bottomRuleY - 48;
+    var availH = availBot - availTop;
+    var maxTextW = W - 220;
+    var scale = 1;
+    var arSize, arLH, trSize, trLH, gapMid, arLines, trLines, totalH;
+
+    for (var step = 0; step < 8; step++) {
+      arSize = Math.round(58 * scale);
+      arLH = Math.round(arSize * 1.82);
+      trSize = Math.round(42 * scale);
+      trLH = Math.round(trSize * 1.52);
+      gapMid = Math.max(30, Math.round(52 * scale));
+
+      ctx.direction = "rtl";
+      ctx.font = "400 " + arSize + "px 'SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
+      arLines = wrapLines(ctx, d.ar, maxTextW);
+
+      ctx.direction = "ltr";
+      ctx.font = "400 " + trSize + "px ui-serif,Georgia,'Times New Roman',serif";
+      trLines = wrapLines(ctx, "“" + d.tr + "”", maxTextW);
+
+      totalH = arLines.length * arLH + gapMid + trLines.length * trLH;
+      if (totalH <= availH) break;
+      scale *= Math.max(0.82, Math.min(0.93, Math.sqrt(availH / totalH) * 0.96));
+    }
+
+    var startY = availTop + Math.max(0, Math.floor((availH - totalH) / 2));
+    ctx.direction = "rtl";
+    ctx.fillStyle = "#F4EFE6";
+    ctx.font = "400 " + arSize + "px 'SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
+    arLines.forEach(function(ln, idx){
+      ctx.fillText(ln, W / 2, startY + idx * arLH);
+    });
+
+    var trStartY = startY + arLines.length * arLH + gapMid;
+    ctx.direction = "ltr";
+    ctx.fillStyle = "#D7C39A";
+    ctx.font = "400 " + trSize + "px ui-serif,Georgia,'Times New Roman',serif";
+    trLines.forEach(function(ln, idx){
+      ctx.fillText(ln, W / 2, trStartY + idx * trLH);
+    });
+
+    if (cv.toBlob) {
+      cv.toBlob(function(blob){ cb(blob); }, "image/png");
+    } else {
+      cb(null);
+    }
+  };
+
+  $$(".js-copy-cite").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var seal = btn.closest(".alem-seal");
+      if (!seal) return;
+      var d = extractSealData(seal);
+      var payload = d.ar + "\n\n“" + d.tr + "”\n\n" + T.author + " · " + d.cite + "\n" + T.invite;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(function(){
+          showTip(seal, T.copied);
+        }).catch(function(){
+          showTip(seal, legacyCopy(payload) ? T.copied : T.copyFail);
+        });
+      } else {
+        showTip(seal, legacyCopy(payload) ? T.copied : T.copyFail);
+      }
+    });
+  });
+
+  $$(".js-share-card").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var seal = btn.closest(".alem-seal");
+      if (!seal) return;
+      var d = extractSealData(seal);
+      renderShareCardBlob(d, function(blob){
+        if (!blob) { showTip(seal, T.cardFail); return; }
+        var fname = "deruni-" + d.id.toLowerCase() + ".png";
+        var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+        if (isTouch && navigator.canShare && typeof File === "function") {
+          try {
+            var file = new File([blob], fname, {type:"image/png"});
+            if (navigator.canShare({files:[file]})) {
+              navigator.share({files:[file], title:"Deruni · " + d.id}).then(function(){
+                showTip(seal, T.cardShared);
+              }).catch(function(err){
+                if (err && err.name === "AbortError") return;
+                var u = URL.createObjectURL(blob);
+                var a = document.createElement("a");
+                a.href = u; a.download = fname;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+                showTip(seal, T.cardSaved);
+              });
+              return;
+            }
+          } catch (e) {}
+        }
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url; link.download = fname;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        showTip(seal, T.cardSaved);
+      });
+    });
+  });
 
   /* ---- 4. Dil sekmeleri (ilahiler) ---- */
   var tabs = $$(".tab");
