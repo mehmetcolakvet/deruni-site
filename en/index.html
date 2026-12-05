@@ -33,293 +33,334 @@
 <script>document.documentElement.className+=" js";</script>
 <style>
 :root{
-  --bg:#0B1E39; --band:#0D1B31; --card:#111A30; --card-lift:#16223C;
-  --gold:#C2A878; --gold-soft:#D7C39A;
-  --text:#F4EFE6; --muted:#B8C4D8; --border:#1F2942;
-  --hair:rgba(244,239,230,.08);
-  --chip-bg:rgba(244,239,230,.07); --chip-bd:rgba(244,239,230,.22);
-  --gold-12:rgba(194,168,120,.12); --gold-28:rgba(194,168,120,.28);
-  --r-s:10px; --r-m:14px; --r-l:18px; --r-xl:22px;
-  --w-text:64ch; --w-page:1100px; --w-map:1180px; --w-narrow:720px;
+  --bg:#071120; --band:#0B182D; --card:#0F1E36; --card-lift:#152847; --card-deep:#0A1526;
+  --gold:#C5AA78; --gold-soft:#DFCCA4; --gold-bright:#ECD9B2;
+  --text:#F5F0E6; --muted:#B4C2D8; --border:#1D2E4D; --border-soft:rgba(197,170,120,.18);
+  --hair:rgba(245,240,230,.08);
+  --chip-bg:rgba(245,240,230,.07); --chip-bd:rgba(245,240,230,.22);
+  --gold-08:rgba(197,170,120,.08); --gold-14:rgba(197,170,120,.14); --gold-32:rgba(197,170,120,.32);
+  --r-s:10px; --r-m:14px; --r-l:18px; --r-xl:24px;
+  --w-text:64ch; --w-page:1140px; --w-narrow:760px;
   --serif:ui-serif,Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --arabic:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-/* display bildiren her sınıf UA'nın [hidden] kuralını ezer — dil filtresi buna takılmıştı. */
 [hidden]:not([hidden="until-found"]){display:none!important}
-html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font:400 17px/1.72 var(--sans);text-wrap:pretty;hyphens:none;padding-bottom:76px;overflow-x:hidden}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 90% 48% at 50% -8%, rgba(197,170,120,.13), transparent 68%),
+    radial-gradient(ellipse 60% 40% at 88% 18%, rgba(36,74,132,.22), transparent 65%);
+  color:var(--text);
+  font:400 16.5px/1.68 var(--sans);
+  text-wrap:pretty;
+  hyphens:none;
+  overflow-x:hidden;
+}
+body.playing{padding-bottom:76px}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px;border-radius:4px}
-::selection{background:var(--gold-28);color:var(--text)}
+::selection{background:var(--gold-32);color:var(--text)}
 
 .wrap{max-width:var(--w-page);margin:0 auto;padding:0 20px}
 @media(min-width:640px){.wrap{padding:0 32px}}
-main>section{padding:clamp(40px,5.5vw,72px) 0}
-.band{background:var(--band)}
-.sub{margin-top:clamp(36px,5vw,56px);padding-top:clamp(36px,5vw,56px);border-top:1px solid var(--hair)}
-.sub h2{font-size:clamp(23px,3vw,32px)}
+main>section{padding:clamp(44px,5.2vw,76px) 0;position:relative}
+.band{background:linear-gradient(180deg,rgba(13,27,49,.92),rgba(9,20,38,.94));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.sub{margin-top:clamp(32px,4.5vw,48px);padding-top:clamp(32px,4.5vw,48px);border-top:1px solid var(--hair)}
 h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em}
-h1{font-size:clamp(36px,6.4vw,60px);line-height:1.08}
-h2{font-size:clamp(26px,3.8vw,40px);line-height:1.18}
-h3{font:600 19px/1.35 var(--sans);letter-spacing:0}
-.over{font:500 12px/1 var(--sans);letter-spacing:.18em;color:var(--gold);margin-bottom:20px}
-.lead{font-size:clamp(17px,2.1vw,20px);line-height:1.62;color:var(--muted);max-width:46ch}
+h1{font-size:clamp(36px,5.8vw,58px);line-height:1.06}
+h2{font-size:clamp(25px,3.4vw,38px);line-height:1.18}
+h3{font:600 18px/1.35 var(--sans)}
+.over{font:600 11.5px/1.2 var(--sans);letter-spacing:.18em;color:var(--gold);margin-bottom:14px}
+.lead{font-size:clamp(16.5px,1.9vw,19.5px);line-height:1.6;color:var(--muted);max-width:48ch}
 p{max-width:var(--w-text)}
-.sm{font-size:14px;line-height:1.6}
+.sm{font-size:14px;line-height:1.58}
 .mi{font-size:13px;line-height:1.55;color:var(--muted)}
 .mu{color:var(--muted)}
 .gs{color:var(--gold-soft)}
-.esma{font:600 15px/1 var(--sans);letter-spacing:.14em;color:var(--gold)}
-.daynum{font:400 11px/1 var(--sans);letter-spacing:.2em;color:var(--muted)}
-.invite{font-family:var(--serif);font-size:clamp(22px,3.2vw,32px);line-height:1.5;color:var(--gold-soft);max-width:54ch;margin:0 auto;text-align:center}
+.esma{font:600 14px/1 var(--sans);letter-spacing:.13em;color:var(--gold)}
+.daynum{font:600 11px/1.2 var(--sans);letter-spacing:.16em;color:var(--gold)}
 .ar{font-family:var(--arabic);font-size:1.06em;line-height:1.9}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-.chip{display:inline-block;font:500 10px/1 var(--sans);letter-spacing:.14em;padding:5px 10px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--chip-bd);color:var(--text);white-space:nowrap;vertical-align:middle}
+.chip{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.13em;padding:5px 10px;border-radius:999px;background:var(--gold-14);border:1px solid var(--gold-32);color:var(--gold-soft);white-space:nowrap;vertical-align:middle}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s;cursor:pointer}
-.btn-p{background:var(--gold);color:#0B1E39}
-.btn-p:hover{background:var(--gold-soft)}
-.btn-s{border-color:var(--chip-bd);color:var(--text);background:transparent}
-.btn-s:hover{border-color:var(--gold);background:var(--gold-12)}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s,transform .18s;cursor:pointer}
+.btn-p{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#071120;box-shadow:0 10px 26px -12px rgba(197,170,120,.55)}
+.btn-p:hover{background:var(--gold-bright)}
+.btn-s{border-color:var(--chip-bd);color:var(--text);background:rgba(15,30,54,.6)}
+.btn-s:hover{border-color:var(--gold);background:var(--gold-14)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}
 
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(11,30,57,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.topbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;min-height:44px;gap:10px;font:600 14px/1 var(--sans);letter-spacing:.16em;text-decoration:none;color:var(--text)}
+/* Üst menü (mobil çakışma korumalı) */
+.topbar{position:sticky;top:0;z-index:50;height:58px;background:rgba(7,17,32,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.topbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;flex-shrink:0;min-height:44px;gap:9px;font:600 13.5px/1 var(--sans);letter-spacing:.16em;text-decoration:none;color:var(--text)}
 .brand img{width:26px;height:26px;border-radius:7px}
-.tnav{display:flex;align-items:center;gap:14px;font-size:14px}
-.tnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;text-decoration:none;color:var(--muted);transition:color .18s}
+.tnav{display:flex;align-items:center;gap:12px;font-size:13.5px;flex-shrink:0}
+.tnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 3px;text-decoration:none;color:var(--muted);transition:color .18s;white-space:nowrap}
 .tnav a:hover,.tnav a[aria-current]{color:var(--text)}
 .tnav .sep{color:var(--border)}
-.tnav .dl{color:var(--gold)}
+.tnav .dl{color:var(--gold);font-weight:600;padding:0 10px;min-height:32px;border-radius:999px;border:1px solid var(--gold-32);background:var(--gold-08)}
+.tnav .dl:hover{background:var(--gold-14);color:var(--gold-bright)}
 .tnav .hy{color:var(--text)}
-@media(max-width:399px){.tnav{gap:8px}.tnav a{padding:0 2px}}
-@media(max-width:359px){.tnav .sep{display:none}}
+@media(max-width:480px){
+  .topbar .wrap{padding:0 14px;gap:10px}
+  .brand{font-size:12.5px;letter-spacing:.12em;gap:7px}
+  .tnav{gap:6px;font-size:12.5px}
+  .tnav .sep-hide{display:none}
+  .tnav .dl{padding:0 9px}
+}
+@media(max-width:365px){.tnav .hy-sec{display:none}}
 
 .skip{position:absolute;left:-9999px;top:0;background:var(--card-lift);color:var(--text);padding:12px 18px;border-radius:0 0 var(--r-s) 0;z-index:60}
 .skip:focus{left:0}
 
-.hero{padding-top:clamp(40px,6vw,72px)}
-.hero-grid{display:grid;gap:28px;align-items:center}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.08fr .92fr;gap:56px}}
-.hero h1{margin:6px 0 20px}
-.trust{font-size:15px;line-height:1.6;color:var(--muted);max-width:44ch}
-.hero .offl{margin-top:10px}
-.tolink{display:inline-block;margin-top:22px;color:var(--gold);text-decoration:none;font-size:15px;border-bottom:1px solid var(--gold-28);padding-bottom:2px}
-.tolink:hover{border-color:var(--gold)}
-.figw{display:flex;flex-direction:column;align-items:center;gap:14px}
-.phone{width:min(300px,56vw);aspect-ratio:1206/2622;padding:8px;border-radius:44px;background:linear-gradient(160deg,#1A2438,#0C1728);border:1px solid var(--border);box-shadow:0 30px 70px -34px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06)}
-.phone img{width:100%;height:100%;object-fit:cover;border-radius:36px}
+/* 1 · HERO (ikili telefon sahnesi + mihrap kemeri + 4 sütunlu özet şerit) */
+.hero{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(40px,5vw,68px);overflow:hidden}
+.hero-grid{display:grid;gap:36px;align-items:center}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.12fr .88fr;gap:48px}}
+.hero h1{margin:4px 0 16px}
+.trust{font-size:14.5px;line-height:1.58;color:var(--muted);max-width:46ch}
+.hero-pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px;max-width:520px}
+@media(min-width:560px){.hero-pillars{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pillar{padding:11px 12px;border-radius:var(--r-m);background:rgba(15,30,54,.72);border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(245,240,230,.05);text-decoration:none;transition:border-color .18s,background .18s}
+.pillar:hover{border-color:var(--gold-32);background:var(--card-lift)}
+.pillar b{display:block;font:600 13.5px/1.25 var(--sans);color:var(--gold-soft)}
+.pillar span{display:block;font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+
+.hero-stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:430px;padding:12px 0}
+.hero-arch{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.55}
+.hero-arch svg{width:min(390px,84vw);height:auto}
+.phone-duo{position:relative;width:min(350px,82vw);height:clamp(420px,52vw,540px);display:flex;align-items:center;justify-content:center}
+.phone{width:min(264px,56vw);aspect-ratio:1206/2622;padding:7px;border-radius:40px;background:linear-gradient(160deg,#1F3150,#0A1424);border:1px solid rgba(197,170,120,.28);box-shadow:0 28px 64px -24px rgba(0,0,0,.88),inset 0 1px 0 rgba(255,255,255,.12)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:33px}
 .phone.crop{aspect-ratio:1206/1460}
 .phone.crop img{object-position:top}
-.cap{font-size:13px;color:var(--muted);text-align:center}
+.phone-duo .phone-back{position:absolute;right:0;top:14px;width:min(212px,46vw);opacity:.88;transform:translateX(8px) rotate(3.5deg);z-index:1;box-shadow:0 24px 50px -22px rgba(0,0,0,.85)}
+.phone-duo .phone-front{position:relative;left:-26px;width:min(242px,54vw);z-index:2}
+@media(max-width:480px){
+  .phone-duo{height:410px}
+  .phone-duo .phone-front{left:-18px;width:190px}
+  .phone-duo .phone-back{width:166px;top:18px}
+}
+.cap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
 
-.breath-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
-.breath-wrap p{max-width:52ch}
-.ring{width:200px;height:200px;border-radius:50%;border:1px solid rgba(194,168,120,.35);box-shadow:inset 0 0 0 12px var(--gold-12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .6s ease}
-@media(max-width:640px){.ring{width:168px;height:168px}}
-.ring.run{animation:brth 10s infinite}
-@keyframes brth{0%{transform:scale(1)}40%{transform:scale(1.26)}60%{transform:scale(1.26)}100%{transform:scale(1)}}
-.phase{font:600 18px/1 var(--sans);letter-spacing:.04em}
-.count{font:400 14px/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
-.done{margin-top:6px}
-.done .h{font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--gold-soft)}
-.canon{font-size:14px;font-style:italic;color:var(--muted)}
+/* 2 · DERUNİ ÂLEM · Sol 7 Menzil Listesi + Sağ Mühürlü Tadımlık Kart */
+.alem-sec{background:linear-gradient(180deg,rgba(15,30,54,.52),rgba(7,17,32,.92));border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border)}
+.alem-head{display:grid;gap:18px;align-items:end;margin-bottom:28px}
+@media(min-width:860px){.alem-head{grid-template-columns:1.15fr .85fr;gap:40px}}
+.alem-badge-box{padding:14px 16px;border-radius:var(--r-m);background:rgba(15,30,54,.75);border:1px solid var(--border);font-size:13.5px;line-height:1.58;color:var(--muted)}
+.alem-badge-box strong{color:var(--gold-soft);font-weight:600}
 
-.alem-top{display:grid;gap:32px;align-items:start;margin-top:24px}
-@media(min-width:940px){.alem-top{grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr);gap:48px}.alem-top .figw{position:sticky;top:88px}.alem-top .phone{width:min(276px,56vw)}}
-.alem-sampler{min-width:0}
-.alem-tabs{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-ms-overflow-style:none;padding:2px 2px 6px;margin-bottom:12px;scroll-snap-type:inline proximity;scroll-padding-inline:14px}
-.alem-tabs::-webkit-scrollbar{display:none}
-.alem-tab{position:relative;flex:none;scroll-snap-align:start;min-height:42px;padding:0 12px;border-radius:var(--r-s);border:1px solid var(--border);background:var(--card);color:var(--muted);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:color .18s,background .18s,border-color .18s}
-.alem-tab:hover{color:var(--text);border-color:var(--chip-bd)}
-.alem-tab[aria-selected="true"]{color:var(--text);background:var(--card-lift);border-color:var(--gold-28)}
-.alem-tab[aria-selected="true"]:after{content:"";position:absolute;left:12px;right:12px;bottom:0;border-bottom:2.5px solid var(--gold)}
+.alem-desk{display:grid;gap:22px;align-items:start}
+@media(min-width:920px){.alem-desk{grid-template-columns:360px minmax(0,1fr);gap:28px}}
+
+.alem-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.alem-nav{grid-template-columns:1fr}}
+@media(min-width:920px){.alem-nav{grid-template-columns:1fr;gap:7px}}
+
+.alem-tab{
+  position:relative;
+  width:100%;
+  text-align:left;
+  padding:11px 14px 11px 16px;
+  border-radius:var(--r-m);
+  border:1px solid var(--border);
+  background:rgba(15,30,54,.68);
+  color:var(--muted);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.alem-tab:hover{background:var(--card-lift);border-color:var(--chip-bd);color:var(--text)}
+.alem-tab[aria-selected="true"]{background:linear-gradient(90deg,rgba(197,170,120,.15),rgba(21,40,71,.95));border-color:var(--gold-32);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.alem-tab[aria-selected="true"]:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
+.alem-tab .t-main{min-width:0}
+.alem-tab .t-bab{display:block;font:600 10.5px/1.2 var(--sans);letter-spacing:.13em;color:var(--gold)}
+.alem-tab .t-name{display:block;font:600 14.5px/1.3 var(--sans);color:var(--text);margin-top:3px}
+.alem-tab .t-cnt{flex:none;font:500 11.5px/1 var(--sans);padding:5px 8px;border-radius:999px;background:rgba(7,17,32,.6);border:1px solid var(--hair);color:var(--gold-soft);white-space:nowrap}
+
+.alem-stage{min-width:0;display:flex;flex-direction:column;gap:14px}
 .alem-panels{display:grid}
 .alem-panel{grid-area:1/1;min-width:0}
 .alem-panel[hidden]{pointer-events:none;height:0;overflow:hidden;visibility:hidden}
 @supports(content-visibility:hidden){.alem-panel[hidden="until-found"]{visibility:visible;content-visibility:hidden}}
-.alem-seal{background:var(--card-lift);border:1px solid var(--gold-28);border-radius:var(--r-l);padding:clamp(20px,2.6vw,26px);display:flex;flex-direction:column;gap:14px}
-.seal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.alem-seal .ar-nass{font-family:var(--arabic);font-size:clamp(22px,2.7vw,26px);line-height:1.98;color:var(--text);text-align:right;direction:rtl}
-.alem-seal .tr-nass{font-family:var(--serif);font-size:clamp(17px,2vw,19px);line-height:1.62;color:var(--gold-soft)}
-.seal-note{font-size:13.5px;line-height:1.58;color:var(--text);background:rgba(194,168,120,.09);border-left:2px solid var(--gold);padding:9px 13px;border-radius:0 var(--r-s) var(--r-s) 0}
-.alem-seal .cite{font-size:12.5px;line-height:1.55;letter-spacing:.03em;color:var(--muted);padding-top:12px;border-top:1px solid var(--hair)}
-.seal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:4px}
-.act-btn{min-height:40px;padding:0 15px;border-radius:999px;font:600 13.5px/1 var(--sans);display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:1px solid var(--gold-28);background:var(--gold-12);color:var(--gold-soft);transition:background .18s,border-color .18s,color .18s}
-.act-btn:hover{background:rgba(194,168,120,.2);border-color:var(--gold);color:var(--text)}
-.act-btn.sec{background:transparent;border-color:var(--chip-bd);color:var(--text)}
-.act-btn.sec:hover{border-color:var(--gold);background:var(--gold-12)}
+
+.alem-seal{
+  position:relative;
+  background:radial-gradient(circle at 100% 0%, rgba(197,170,120,.11), transparent 52%), linear-gradient(165deg,#162A4B,#0C182D);
+  border:1px solid var(--gold-32);
+  border-radius:var(--r-xl);
+  padding:clamp(22px,3vw,32px);
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  box-shadow:0 26px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.09);
+  overflow:hidden;
+}
+.seal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.seal-desc{font-size:14px;line-height:1.58;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--hair);max-width:none}
+.seal-star{flex:none;color:var(--gold);opacity:.65}
+.alem-seal .ar-nass{font-family:var(--arabic);font-size:clamp(23px,2.8vw,28px);line-height:1.98;color:var(--text);text-align:right;direction:rtl;max-width:none;padding:4px 0}
+.alem-seal .tr-nass{font-family:var(--serif);font-size:clamp(17.5px,2.1vw,20px);line-height:1.62;color:var(--gold-soft);max-width:none}
+.seal-note{font-size:13.5px;line-height:1.58;color:var(--text);background:rgba(197,170,120,.1);border-left:2px solid var(--gold);padding:10px 14px;border-radius:0 var(--r-s) var(--r-s) 0;max-width:none}
+.alem-seal .cite{font-size:12.5px;line-height:1.55;letter-spacing:.02em;color:var(--muted);padding-top:12px;border-top:1px solid var(--hair);max-width:none}
+.seal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:2px}
+.act-btn{min-height:40px;padding:0 16px;border-radius:999px;font:600 13.5px/1 var(--sans);display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:1px solid var(--gold-32);background:var(--gold-14);color:var(--gold-soft);transition:background .18s,border-color .18s,color .18s}
+.act-btn:hover{background:rgba(197,170,120,.24);border-color:var(--gold);color:var(--text)}
+.act-btn.sec{background:rgba(7,17,32,.45);border-color:var(--chip-bd);color:var(--text)}
+.act-btn.sec:hover{border-color:var(--gold);background:var(--gold-14)}
 .act-btn svg{flex:none}
 .act-tip{font-size:13px;line-height:1.3;color:var(--gold-soft);opacity:0;transition:opacity .18s}
 .act-tip.on{opacity:1}
-.alem-cta{margin-top:14px;padding:16px 20px;border-radius:var(--r-m);background:var(--card);border:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-.alem-cta p{font-size:14.5px;line-height:1.58;color:var(--muted);max-width:52ch}
+
+.alem-cta{padding:15px 20px;border-radius:var(--r-l);background:rgba(15,30,54,.8);border:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.alem-cta p{font-size:13.5px;line-height:1.55;color:var(--muted);max-width:54ch}
 .alem-cta strong{color:var(--text);font-weight:600}
-.alem-cta .btns{margin:0}
-.alem-cta .btn{min-height:42px;padding:0 18px;font-size:14px}
-.alem-realms{display:grid;gap:14px;margin-top:28px}
-@media(min-width:640px){.alem-realms{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1040px){.alem-realms{grid-template-columns:repeat(4,1fr)}}
-.alem-r{background:var(--card);border:1px solid var(--border);border-radius:var(--r-m);padding:18px 20px;display:flex;flex-direction:column}
-.alem-r[data-realm-jump]{cursor:pointer;transition:border-color .18s,background .18s}
-.alem-r[data-realm-jump]:hover{border-color:var(--gold-28);background:var(--card-lift)}
-.alem-r .bab{font:600 11px/1.3 var(--sans);letter-spacing:.14em;color:var(--gold);margin-bottom:8px;display:block}
-.alem-r h3{font-size:17px;margin-bottom:6px}
-.alem-r p{font-size:14px;line-height:1.6;color:var(--muted);flex:1}
-.alem-r .rcount{font:500 12px/1.4 var(--sans);color:var(--gold-soft);margin-top:12px;padding-top:10px;border-top:1px solid var(--hair);display:block}
+.alem-cta .btns{margin:0;gap:8px}
+.alem-cta .btn{min-height:38px;padding:0 15px;font-size:13.5px}
 
-.mapinvite{margin:28px 0 32px}
-.map{display:grid;gap:28px;max-width:var(--w-map);margin:0 auto}
-@media(min-width:700px){.map{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1040px){.map{grid-template-columns:repeat(3,1fr)}}
-.path{position:relative;padding-left:14px;min-width:0}
-@media(max-width:699px){.path{padding-left:10px}}
-.path:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--gold-28) 0%,rgba(194,168,120,.06) 100%);transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
-.path.vis:before{transform:scaleY(1)}
-.path h3{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.25;margin-bottom:8px}
-.path .psub{font-size:15px;line-height:1.55;color:var(--muted)}
-.phead{margin-bottom:12px}
-@media(min-width:700px){.phead{min-height:140px}}
-.days{list-style:none;display:flex;flex-direction:column;gap:8px}
-.day{display:grid;grid-template-columns:auto 1fr max-content;grid-template-areas:"n e c" "n t t";column-gap:12px;row-gap:4px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:var(--r-m);padding:10px 12px;transition:border-color .18s,background .18s}
-.day:hover{border-color:var(--chip-bd);background:var(--card-lift)}
-.day .top{display:contents}
-.day .daynum{grid-area:n}
-.day .chip{grid-area:c}
-.day .esma{grid-area:e}
-.day .ttl{grid-area:t;font-size:15px;line-height:1.35;margin:0}
-@media(max-width:359px){.day .chip{padding:4px 7px;letter-spacing:.06em}}
-.pnote{margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-s);font-size:13px;line-height:1.55;color:var(--muted)}
-.pframe{font-size:13px;line-height:1.55;color:var(--muted);margin-top:12px}
-.measure{max-width:var(--w-map);margin:24px auto 0}
-.emph{font-size:16px;margin-top:10px}
-
-.day-grid{display:grid;gap:28px;align-items:start}
-@media(min-width:900px){.day-grid{grid-template-columns:1.15fr .85fr;gap:56px}.day-grid .figw{position:sticky;top:92px}}
-.quote{border-left:2px solid var(--gold-28);padding:4px 0 4px 18px;margin:24px 0 32px;font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--gold-soft);max-width:56ch}
-.steps{list-style:none;display:flex;flex-direction:column;gap:22px;counter-reset:s}
-.steps li{padding-left:44px;position:relative}
-.steps li:before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:0;top:2px;font:500 12px/1 var(--sans);letter-spacing:.14em;color:var(--gold)}
-.steps h3{font:600 17px/1.35 var(--sans);margin-bottom:5px}
-.steps p{font-size:16px;line-height:1.65;color:var(--muted);max-width:52ch}
-
-.cards{display:grid;gap:clamp(12px,1.6vw,20px)}
-@media(min-width:900px){
- .cards{grid-template-columns:repeat(3,1fr)}
- .c1{grid-area:1/1/2/3}.c6{grid-area:1/3/2/4}
- .c3{grid-area:2/1/3/2}.c4{grid-area:2/2/3/4}
- .c2{grid-area:3/1/4/2}.c5{grid-area:3/2/4/4}
-}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-l);padding:clamp(20px,2.4vw,26px)}
-.card h3{margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.card p{font-size:16px;line-height:1.65;color:var(--muted);max-width:56ch}
-.card .q{margin-top:14px;font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--gold-soft)}
-.c1-in{display:grid;gap:24px;align-items:center}
-@media(min-width:900px){.c1-in{grid-template-columns:1fr auto}}
-.c1-in .phone{width:min(200px,44vw)}
-.mlist{margin-top:16px;font-size:15px;line-height:1.9;color:var(--muted)}
-
-.priv{background:linear-gradient(180deg,#0D2140,var(--bg))}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0;max-width:660px}
-@media(max-width:399px){.facts{grid-template-columns:1fr}}
-.fact{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-s);font-size:14px}
-.fact svg{flex:none;color:var(--gold)}
-.plist{list-style:none;display:flex;flex-direction:column;gap:8px;margin:20px 0;max-width:60ch}
-.plist li{padding-left:24px;position:relative;font-size:16px;line-height:1.6}
-.plist li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--gold)}
-
-.ledger{display:grid;gap:24px;max-width:940px;margin:0 auto}
-@media(min-width:700px){.ledger{grid-template-columns:1fr 1fr}}
-.led{border:1px solid var(--border);border-radius:var(--r-l);padding:clamp(20px,2.4vw,26px);background:var(--card)}
-.led.free{background:var(--card-lift);border-color:rgba(244,239,230,.18)}
-.led h3{margin-bottom:14px}
-.led .top{font-size:15px;line-height:1.65;color:var(--muted);margin-bottom:18px}
-.led ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-.led li{padding-left:22px;position:relative;font-size:16px;line-height:1.55}
-.led li:before{content:"";position:absolute;left:0;top:10px;width:7px;height:1px;background:var(--gold)}
-.led li b{font-weight:600;display:block}
-.led li span{color:var(--muted);font-size:15px}
-
-.faqs{max-width:var(--w-narrow);margin:0 auto}
-.faq{border-bottom:1px solid var(--border)}
-.faq:first-child{border-top:1px solid var(--border)}
-.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
-.faq[open] summary:after{transform:rotate(225deg) translateY(-3px)}
-.faq summary h3{font:500 18px/1.4 var(--sans);margin:0}
-.faq summary:hover h3{color:var(--gold-soft)}
-.faq p{font-size:16px;line-height:1.72;color:var(--muted);max-width:62ch;padding:0 0 18px}
-.scope{padding:clamp(36px,4.5vw,56px) 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.scope .lbl{font:500 12px/1 var(--sans);letter-spacing:.18em;color:var(--gold);margin-bottom:18px}
-.scope p{font-size:17px;line-height:1.7;max-width:70ch}
-.scope .em{margin-top:16px;font-weight:600}
-
-.hymn-top{display:grid;gap:28px;align-items:start}
-.hymn-main{min-width:0}
-@media(min-width:900px){.hymn-top{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}.hymn-top .figw{position:sticky;top:92px}.hymn-top .phone{width:min(268px,60vw)}}
-.rel{margin-top:32px}
-.hymn-cta{text-align:center;margin-top:32px}
-.tabs{display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
-.tab{min-height:44px;padding:0 18px;border-radius:999px;background:transparent;border:1px solid var(--chip-bd);color:var(--muted);font:500 15px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;transition:all .18s}
-.tab[aria-pressed="true"]{color:var(--text);border-color:var(--gold);background:var(--gold-12)}
-.fam{margin-bottom:14px}
-.famh{font:500 12px/1 var(--sans);letter-spacing:.16em;color:var(--muted);margin-bottom:10px}
-.trk{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-m);color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .18s,background .18s}
-.trk:hover{border-color:var(--chip-bd);background:var(--card-lift)}
-.trk+.trk{margin-top:8px}
-.trk .pb{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+/* 3 · CANLI DENEYİM: İlahiler (Sol) + 1 Dakika Nefes (Sağ) */
+.exp-grid{display:grid;gap:24px;align-items:start;margin-top:26px}
+@media(min-width:940px){.exp-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:28px}}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:clamp(20px,2.5vw,28px);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.tabs{display:flex;gap:8px;margin:14px 0 14px;flex-wrap:wrap}
+.tab{min-height:38px;padding:0 16px;border-radius:999px;background:rgba(7,17,32,.5);border:1px solid var(--chip-bd);color:var(--muted);font:500 14px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;transition:all .18s}
+.tab[aria-pressed="true"]{color:var(--text);border-color:var(--gold);background:var(--gold-14)}
+.tracks{display:grid;gap:8px}
+@media(min-width:620px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.fam{display:contents}
+.famh{display:none}
+.trk{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:9px 12px;background:rgba(7,17,32,.55);border:1px solid var(--border);border-radius:var(--r-m);color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .18s,background .18s}
+.trk:hover{border-color:var(--gold-32);background:var(--card-lift)}
+.trk .pb{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold)}
 .trk.load .pb{animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 .trk .meta{flex:1;min-width:0}
 .trk .tt.ar{unicode-bidi:isolate}
-.trk .tt{display:block;font-size:16px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.trk .tl{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.trk .tt{display:block;font-size:14.5px;font-weight:500;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk .tl{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .trk .rt{flex:none;text-align:right;direction:ltr;unicode-bidi:isolate}
-.trk .dur{display:block;font-size:14px;font-variant-numeric:tabular-nums}
-.trk .mb{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.trk .dur{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.trk .mb{display:block;font-size:11px;color:var(--muted);margin-top:1px}
 .trk .prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
 .trk.err{color:var(--muted)}
-.credit{margin-top:8px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.vids{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:22px 0 14px}
-.vid{text-decoration:none;display:block;border:1px solid var(--border);border-radius:var(--r-m);overflow:hidden;background:var(--card);transition:border-color .18s}
-.vid:hover{border-color:var(--gold-28)}
-.vid img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.vid span{display:block;padding:14px 16px;font-size:15px;line-height:1.45}
-@media(max-width:639px){.vids{grid-template-columns:1fr;gap:10px}.vid{display:grid;grid-template-columns:120px 1fr;align-items:center}.vid span{padding:10px 12px;font-size:14px}}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--chip-bd);text-decoration:none;font-size:15px;color:var(--text);transition:border-color .18s,background .18s}
-.links a:hover{border-color:var(--gold);background:var(--gold-12)}
+.credit{grid-column:1/-1;margin-top:4px}
 
-.close{text-align:center}
-.close h2{margin-bottom:14px}
-.close .btns{justify-content:center}
-.close p{margin:0 auto}
+.vids-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+@media(max-width:560px){.vids-mini{grid-template-columns:1fr}}
+.vid{text-decoration:none;display:flex;align-items:center;gap:10px;padding:7px;border:1px solid var(--border);border-radius:var(--r-s);background:rgba(7,17,32,.45);transition:border-color .18s}
+.vid:hover{border-color:var(--gold-32)}
+.vid img{width:68px;height:38px;border-radius:6px;object-fit:cover;flex:none}
+.vid span{font-size:12px;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--chip-bd);text-decoration:none;font-size:13px;color:var(--text);transition:border-color .18s,background .18s}
+.links a:hover{border-color:var(--gold);background:var(--gold-14)}
 
-footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
+/* Sağ Kart: 1 Dakika Nefes */
+.breath-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;background:radial-gradient(circle at 50% 35%, rgba(197,170,120,.12), transparent 62%), var(--card)}
+.ring{width:176px;height:176px;border-radius:50%;border:1px solid rgba(197,170,120,.4);box-shadow:inset 0 0 0 12px var(--gold-08),0 0 40px -12px rgba(197,170,120,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:6px 0}
+.ring.run{animation:brth 10s infinite}
+@keyframes brth{0%{transform:scale(1)}40%{transform:scale(1.22)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+.phase{font:600 18px/1 var(--sans);letter-spacing:.04em;color:var(--gold-soft)}
+.count{font:400 13.5px/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.done .h{font-family:var(--serif);font-size:19px;line-height:1.4;color:var(--gold-soft)}
+
+/* 4 · 21 GÜNLÜK YOLCULUK (3 Yol Sekmeli Kompakt Harita) */
+.j-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+.j-tab{position:relative;min-height:42px;padding:0 18px;border-radius:var(--r-s);border:1px solid var(--border);background:var(--card);color:var(--muted);font:600 14px/1 var(--sans);cursor:pointer;transition:all .18s}
+.j-tab:hover{color:var(--text);border-color:var(--chip-bd)}
+.j-tab[aria-selected="true"]{color:var(--text);background:var(--card-lift);border-color:var(--gold-32)}
+.j-tab[aria-selected="true"]:after{content:"";position:absolute;left:14px;right:14px;bottom:0;border-bottom:2.5px solid var(--gold)}
+
+.j-layout{display:grid;gap:28px;align-items:center}
+@media(min-width:920px){.j-layout{grid-template-columns:1.28fr .72fr;gap:40px}}
+.j-panels{display:grid}
+.j-panel{grid-area:1/1;min-width:0}
+.j-panel[hidden]{pointer-events:none;height:0;overflow:hidden;visibility:hidden}
+@supports(content-visibility:hidden){.j-panel[hidden="until-found"]{visibility:visible;content-visibility:hidden}}
+
+.j-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:clamp(20px,2.5vw,28px)}
+.j-card h3{font-family:var(--serif);font-size:23px;margin-bottom:6px}
+.j-card .psub{font-size:15px;color:var(--muted);margin-bottom:16px}
+.days{list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(195px,1fr))}
+.day{background:rgba(7,17,32,.55);border:1px solid var(--border);border-radius:var(--r-m);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.day .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.day .ttl{font-size:14px;line-height:1.3;color:var(--text)}
+.j-steps-bar{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.j-step-pill{font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--gold-08);border:1px solid var(--border-soft);color:var(--gold-soft)}
+.pnote{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+/* 5 · BENTO ÖZELLİKLER & GİZLİLİK */
+.bento{display:grid;gap:16px;margin-top:26px}
+@media(min-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-l);padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.card h3{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:17.5px}
+.card p{font-size:14.5px;line-height:1.6;color:var(--muted)}
+.card.priv-bento{grid-column:1/-1;background:linear-gradient(135deg,#112442,#0B172B);border-color:var(--border-soft)}
+@media(min-width:1040px){.card.priv-bento{grid-column:span 2}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+@media(max-width:440px){.facts{grid-template-columns:1fr}}
+.fact{display:flex;align-items:center;gap:8px;padding:8px 11px;background:rgba(7,17,32,.55);border:1px solid var(--border);border-radius:var(--r-s);font-size:13px;color:var(--text)}
+.fact svg{flex:none;color:var(--gold)}
+
+/* 6 · ÜCRETSİZ / SES ARŞİVİ & İKİ SÜTUNLU SSS */
+.ledger{display:grid;gap:20px;margin:0 auto}
+@media(min-width:740px){.ledger{grid-template-columns:1fr 1fr}}
+.led{border:1px solid var(--border);border-radius:var(--r-l);padding:22px 26px;background:var(--card)}
+.led.free{background:linear-gradient(165deg,#152847,#0E1D35);border-color:var(--gold-32)}
+.led h3{margin-bottom:10px}
+.led .top{font-size:14.5px;line-height:1.6;color:var(--muted);margin-bottom:14px}
+.led ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.led li{padding-left:18px;position:relative;font-size:14.5px;line-height:1.5}
+.led li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:1.5px;background:var(--gold)}
+.led li b{font-weight:600;display:inline}
+.led li span{color:var(--muted);font-size:13.5px;display:block}
+
+.faqs{display:grid;gap:0 32px}
+@media(min-width:860px){.faqs{grid-template-columns:1fr 1fr;align-items:start}}
+.faq{border-bottom:1px solid var(--border)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:10px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.faq[open] summary:after{transform:rotate(225deg) translateY(-2px)}
+.faq summary h3{font:500 15.5px/1.4 var(--sans);margin:0}
+.faq summary:hover h3{color:var(--gold-soft)}
+.faq p{font-size:14.5px;line-height:1.65;color:var(--muted);padding:0 0 14px}
+
+/* 7 · SINIR VE ALT BİLGİ */
+.scope{padding:28px 0;border-top:1px solid var(--border);background:var(--card-deep)}
+.scope-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.scope p{font-size:13.5px;line-height:1.6;color:var(--muted);max-width:78ch}
+.scope .em{font-size:13.5px;font-weight:600;color:var(--gold-soft);white-space:nowrap}
+
+footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;background:var(--card-deep)}
 .fgrid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .fcol:first-child{grid-column:1/-1}
-@media(min-width:900px){.fgrid{grid-template-columns:1fr 1.2fr 1fr}.fcol:first-child{grid-column:auto}}
-.fcol .fh{font:500 12px/1 var(--sans);letter-spacing:.16em;color:var(--gold);margin-bottom:14px}
-.fcol a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;transition:color .18s;overflow-wrap:anywhere}
+@media(min-width:860px){.fgrid{grid-template-columns:1.2fr 1fr 1fr}.fcol:first-child{grid-column:auto}}
+.fcol .fh{font:600 11.5px/1 var(--sans);letter-spacing:.16em;color:var(--gold);margin-bottom:10px}
+.fcol a{display:inline-flex;align-items:center;min-height:38px;margin-right:14px;color:var(--muted);text-decoration:none;transition:color .18s}
+@media(min-width:860px){.fcol a{display:flex;margin-right:0;min-height:36px}}
 .fcol a:hover{color:var(--text)}
-.fbot{margin-top:28px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:13px;color:var(--muted)}
+.fbot{margin-top:22px;padding-top:18px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12.5px;color:var(--muted)}
 .fbot p{max-width:none}
 
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;min-height:60px;background:rgba(11,30,57,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
-.bar.on{opacity:1;visibility:visible;pointer-events:auto}
+/* Mini ses çalar şeridi (yalnızca ses çalarken görünür; kartların üstünü örtmez) */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;min-height:60px;background:rgba(7,17,32,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--gold-32);padding-bottom:env(safe-area-inset-bottom);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
+.bar.play{opacity:1;visibility:visible;pointer-events:auto}
 .bar .wrap{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .bar .lt{display:flex;align-items:center;gap:12px;font-size:14px;min-width:0}
-.bar .btn{min-height:40px;padding:0 16px;font-size:14px}
-.bar .np{display:none;align-items:center;gap:10px;min-width:0}
-.bar.play .np{display:flex}
-.bar.play .idle{display:none}
-.bar .np .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+.bar .btn{min-height:38px;padding:0 15px;font-size:13.5px}
+.bar .np{display:flex;align-items:center;gap:10px;min-width:0}
+.bar .np .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:42vw}
 .bar .np .tm{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;flex:none}
 .iconbtn{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--chip-bd);background:transparent;color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .iconbtn:hover{border-color:var(--gold);color:var(--gold)}
@@ -327,7 +368,6 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
-  html.js .rv{opacity:1;transform:none}
   .ring.run{opacity:.7}
 }
 </style>
@@ -341,11 +381,10 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
     <a class="brand" href="/en/"><img src="/assets/logo-256.webp" width="26" height="26" alt="" decoding="async">DERÛNÎ</a>
     <nav class="tnav" aria-label="Site">
       <a href="/" hreflang="tr">TR</a><span class="sep" aria-hidden="true">|</span><a href="/en/" aria-current="page" hreflang="en">EN</a>
-      <span class="sep" aria-hidden="true">·</span>
+      <span class="sep sep-hide" aria-hidden="true">·</span>
       <a class="hy" href="#alem">Âlem</a>
-      <span class="sep" aria-hidden="true">·</span>
-      <a class="hy" href="#hymns">Hymns</a>
-      <span class="sep" aria-hidden="true">·</span>
+      <span class="sep sep-hide" aria-hidden="true">·</span>
+      <a class="hy hy-sec" href="#hymns">Hymns</a>
       <a class="dl" href="#install">Install</a>
     </nav>
   </div>
@@ -353,73 +392,67 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
 
 <main id="main">
 
-<!-- 2 · HERO -->
+<!-- 1 · HERO -->
 <section class="hero" id="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="over">iOS and Android · Free · No account</p>
+      <p class="over">iOS AND ANDROID · FREE · NO ACCOUNT</p>
       <h1>Return to your heart.</h1>
-      <p class="lead">Deruni is a quiet space for page-cited contemplations from Ibn ʿArabī's al-Futūḥāt al-Makkiyya, Esmâ-ül Hüsnâ, one minute of breath and sixteen original hymns. No streak counters, no account.</p>
+      <p class="lead">A quiet space for page-cited contemplations from Ibn ʿArabī's al-Futūḥāt al-Makkiyya, Esmâ-ül Hüsnâ, one minute of breath and sixteen original hymns. No streak counters, no sign-up.</p>
+      <div class="hero-pillars">
+        <a class="pillar" href="#alem"><b>7 Futūḥāt Realms</b><span>1329 Cairo page-cited</span></a>
+        <a class="pillar" href="#features"><b>Esma &amp; Zikr</b><span>All open, zero ads</span></a>
+        <a class="pillar" href="#hymns"><b>16 Original Hymns</b><span>Voiced in 3 languages</span></a>
+        <a class="pillar" href="#journeys"><b>21-Day Journeys</b><span>Three 7-day paths</span></a>
+      </div>
       <div class="btns" id="install">
         <a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">Download on the App Store</a>
         <a class="btn btn-s" href="https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=en">Get it on Google Play</a>
       </div>
-      <p class="trust">You do not need an account. There is no server for anything you write about your heart to travel to.</p>
-      <p class="mi offl">Zikr, breath and the guided reflections work offline.</p>
-      <a class="tolink" href="#breath">Or take a one-minute breath right here ↓</a>
+      <p class="trust">No account needed. Nothing you write about your heart leaves your device, and core features work offline.</p>
     </div>
-    <div class="figw">
-      <div class="phone"><img src="/assets/05-zikr-en-620.webp" srcset="/assets/05-zikr-en-620.webp 620w, /assets/05-zikr-en-900.webp 900w" sizes="(min-width:900px) 300px, 56vw" width="620" height="1348" alt="The Deruni zikr screen: YA SALAM and a filling ring" fetchpriority="high" decoding="async"></div>
-      <p class="cap">Screen: Zikr · YA SALAM</p>
-    </div>
-  </div>
-</section>
-
-<!-- 3 · TRY ONE MINUTE -->
-<section id="breath" class="rv band">
-  <div class="wrap breath-wrap">
-    <div>
-      <p class="over">TRY IT</p>
-      <h2>First, one minute.</h2>
-    </div>
-    <p>The breath in the app runs on exactly this rhythm: four seconds in, two seconds held, four seconds out. It lasts sixty seconds. If you like, try it here, now.</p>
-    <div class="ring" id="ring">
-      <span class="phase" id="phase" aria-live="polite">1:00</span>
-      <span class="count" id="count" aria-hidden="true"></span>
-    </div>
-    <button class="btn btn-s" id="bBtn" type="button">Begin</button>
-    <div class="done" id="bDone" hidden>
-      <p class="h">You gave a minute to your heart.</p>
-      <p class="sm mu" style="margin:10px auto 18px;max-width:52ch">In the app this is called &#8220;1 Minute Breath&#8221;. Next to it sit zikr, the Esma Library and sixteen hymns — all of them free.</p>
-      <a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">Download the app</a>
-    </div>
-    <p class="canon">Slow down your breath and return to your heart.</p>
-    <p class="mi" style="max-width:60ch">If you feel discomfort during breathing practice, return to your natural breath. Deruni is not a substitute for medical treatment or psychological therapy — <a href="#scope" style="color:var(--gold)">the full statement is below</a>.</p>
-  </div>
-</section>
-
-<!-- 3b · DERUNI ÂLEM · AL-FUTŪḤĀT AL-MAKKIYYA -->
-<section id="alem" class="rv">
-  <div class="wrap">
-    <p class="over">DERUNI ÂLEM · AL-FUTŪḤĀT AL-MAKKIYYA · ALL FREE</p>
-    <h2>What Ibn ʿArabī actually wrote, with its page number.</h2>
-    <p style="margin-top:18px">Unlike unverified quotes circulating online in Muḥyī al-Dīn Ibn ʿArabī's name, every Arabic passage in Deruni Âlem is read directly from page scans of the public-domain <strong>1329/1911 Cairo edition</strong> of al-Futūḥāt al-Makkiyya and shown with its part, chapter and printed page number. Verbatim text, working translation and context notes are strictly separated.</p>
-
-    <div class="alem-top">
-      <div class="alem-sampler">
-        <div class="alem-tabs" role="tablist" aria-label="Tasting samples from the seven realms">
-          <button class="alem-tab" type="button" role="tab" id="atab-vasiyetler" data-realm="vasiyetler" aria-selected="true" tabindex="0">Counsels</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-sorular" data-realm="sorular" aria-selected="false" tabindex="-1">Questions</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-makamlar" data-realm="makamlar" aria-selected="false" tabindex="-1">Stations</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-ruya" data-realm="ruya" aria-selected="false" tabindex="-1">Dreams &amp; Isthmus</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-ibadet" data-realm="ibadet" aria-selected="false" tabindex="-1">Inward Worship</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-esma-hazretleri" data-realm="esma-hazretleri" aria-selected="false" tabindex="-1">Presences</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-nefes" data-realm="nefes" aria-selected="false" tabindex="-1">Breath Map</button>
+    <div class="hero-stage">
+      <div class="hero-arch"><svg viewBox="0 0 360 460" fill="none" aria-hidden="true"><path d="M36 440V200C36 108 100 32 180 18C260 32 324 108 324 200V440" stroke="rgba(197,170,120,0.22)" stroke-width="1.2"/><path d="M62 440V206C62 126 114 60 180 46C246 60 298 126 298 206V440" stroke="rgba(197,170,120,0.13)" stroke-width="1"/><circle cx="180" cy="128" r="24" stroke="rgba(197,170,120,0.18)" stroke-width="1"/></svg></div>
+      <div>
+        <div class="phone-duo">
+          <div class="phone phone-front"><img src="/assets/10-alem-en-620.webp" srcset="/assets/10-alem-en-620.webp 620w, /assets/10-alem-en-900.webp 900w" sizes="(min-width:920px) 242px, 54vw" width="620" height="1342" alt="Deruni Âlem screen: Breath, Counsels, Questions and Presences of the Names" fetchpriority="high" decoding="async"></div>
+          <div class="phone phone-back"><img src="/assets/05-zikr-en-620.webp" srcset="/assets/05-zikr-en-620.webp 620w, /assets/05-zikr-en-900.webp 900w" sizes="(min-width:920px) 212px, 46vw" width="620" height="1348" alt="Deruni zikr screen: YA SALAM and filling ring" decoding="async"></div>
         </div>
+        <p class="cap">Deruni Âlem &amp; Zikr screens</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · DERUNI ÂLEM · AL-FUTŪḤĀT AL-MAKKIYYA -->
+<section id="alem" class="alem-sec">
+  <div class="wrap">
+    <div class="alem-head">
+      <div>
+        <p class="over">DERUNI ÂLEM · AL-FUTŪḤĀT AL-MAKKIYYA · ALL FREE</p>
+        <h2>What Ibn ʿArabī actually wrote, with its page number.</h2>
+        <p style="margin-top:12px" class="mu">Unlike unverified quotes circulating online, every Arabic passage is read through two passes from page scans of the public-domain <strong>1329/1911 Cairo edition</strong>. Verbatim text, working translation and context notes are strictly separated.</p>
+      </div>
+      <div class="alem-badge-box">
+        <strong>Public Accountability &amp; Audit Trail:</strong> Select any of the seven realms on the left to read a sample, download a 9:16 card or copy with its page citation. Every card in the app carries a one-tap &#8220;Report erratum&#8221; link.
+      </div>
+    </div>
+    <div class="alem-desk">
+      <div class="alem-nav" role="tablist" aria-label="Deruni Âlem seven realms">
+        <button class="alem-tab" type="button" role="tab" id="atab-vasiyetler" data-realm="vasiyetler" data-bab="560" aria-selected="true" tabindex="0"><span class="t-main"><span class="t-bab" data-bab="560">CH. 560</span><span class="t-name">Daily Counsels</span></span><span class="t-cnt">47 seals</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-sorular" data-realm="sorular" data-bab="73" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="73">CH. 73</span><span class="t-name">Sealed Mirror · Questions</span></span><span class="t-cnt">155 Q&amp;As</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-makamlar" data-realm="makamlar" data-bab="74,99" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="74,99">CH. 74–99</span><span class="t-name">Path of Stations</span></span><span class="t-cnt">12 stops</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-ruya" data-realm="ruya" data-bab="63,188" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="63,188">CH. 63 · 188</span><span class="t-name">Dreams &amp; Isthmus</span></span><span class="t-cnt">22 passages</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-ibadet" data-realm="ibadet" data-bab="5,68,69,70,71,72,88,89,90" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="5,68,69,70,71,72,88,89,90">CH. 5 · 68–72 · 88–90</span><span class="t-name">Inward Worship</span></span><span class="t-cnt">18 passages</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-esma-hazretleri" data-realm="esma-hazretleri" data-bab="558" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="558">CH. 558</span><span class="t-name">Presences of the Names</span></span><span class="t-cnt">Complete</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-nefes" data-realm="nefes" data-bab="198" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="198">CH. 198</span><span class="t-name">Breath Map</span></span><span class="t-cnt">28 letters</span></button>
+      </div>
+      <div class="alem-stage">
         <div class="alem-panels">
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-vasiyetler" data-realm="vasiyetler">
             <article class="alem-seal" data-kayit="V560-024" data-header="CHAPTER 560 · DAILY COUNSELS" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 4 · chapter 560 · p. 463">
-              <div class="seal-head"><span class="daynum" data-kayit="V560-024">CHAPTER 560 · DAILY COUNSELS</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="V560-024">CHAPTER 560 · DAILY COUNSELS</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="560">One page-matched counsel seal each day from the closing chapter of al-Futūḥāt al-Makkiyya.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="V560-024">وعليك بالجهاد الاكبر وهو جهادك هواك</p>
               <p class="tr-nass" data-kayit="V560-024">&#8220;Hold to the greatest striving (al-jihād al-akbar): it is your striving against your own desire (hawā).&#8221;</p>
               <p class="cite" data-kayit="V560-024">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 4 · Ch. 560 · p. 463 · Working translation</p>
@@ -432,10 +465,11 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-sorular" data-realm="sorular" hidden="until-found">
             <article class="alem-seal" data-kayit="S073-131" data-header="CHAPTER 73 · SEALED MIRROR · AL-TIRMIDHĪ'S QUESTIONS" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 2 · chapter 73 · p. 120">
-              <div class="seal-head"><span class="daynum" data-kayit="S073-131">CHAPTER 73 · SEALED MIRROR · AL-TIRMIDHĪ'S QUESTIONS</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="S073-131">CHAPTER 73 · SEALED MIRROR · AL-TIRMIDHĪ'S QUESTIONS</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="73">Across al-Ḥakīm al-Tirmidhī's 155 questions, you seal your own reflection privately on your device before Ibn ʿArabī's reply opens.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="S073-131">ما رأس أسمائه الذى استوجب منه جميع الأسماء</p>
               <p class="tr-nass" data-kayit="S073-131">&#8220;What is the head of His [God’s] names, from which all the names are necessitated?&#8221;</p>
-              <p class="seal-note" data-kayit="S073-131">In the app, across all 155 questions, you seal your own reflection privately on your device first before Ibn ʿArabī's reply opens.</p>
+              <p class="seal-note" data-kayit="S073-131">In the app, you seal your own answer on your device first before the Shaykh's reply opens.</p>
               <p class="cite" data-kayit="S073-131">Al-Ḥakīm al-Tirmidhī's question · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 73 · p. 120 · Working translation</p>
               <div class="seal-actions">
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
@@ -446,10 +480,10 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-makamlar" data-realm="makamlar" hidden="until-found">
             <article class="alem-seal" data-kayit="B074-01" data-header="CHAPTER 74 · PATH OF STATIONS · STOP 1: REPENTANCE" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 2 · chapter 74 · p. 139">
-              <div class="seal-head"><span class="daynum" data-kayit="B074-01">CHAPTER 74 · PATH OF STATIONS · STOP 1: REPENTANCE</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="B074-01">CHAPTER 74 · PATH OF STATIONS · STOP 1: REPENTANCE</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="74,99">12 sequential daily stops (23 passages) from repentance to sleep, pairing each station of conduct with the chapter on leaving it.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="B074-01">وحدها ترك الزلة فى الحال والندم على ما فات والعزم على انه لا يعود لما رجع عنه</p>
               <p class="tr-nass" data-kayit="B074-01">&#8220;Its [repentance's] definition: abandoning the lapse at once, regretting what has passed, and resolving never to return to what one has turned away from.&#8221;</p>
-              <p class="seal-note" data-kayit="B074-01">In the app, 12 stops unlock sequentially day by day, pairing each station with the chapter on leaving it.</p>
               <p class="cite" data-kayit="B074-01">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 74 · p. 139 · Working translation</p>
               <div class="seal-actions">
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
@@ -460,7 +494,8 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-ruya" data-realm="ruya" hidden="until-found">
             <article class="alem-seal" data-kayit="B063-01" data-header="CHAPTER 63 · DREAMS &amp; ISTHMUS" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 1 · chapter 63 · p. 304">
-              <div class="seal-head"><span class="daynum" data-kayit="B063-01">CHAPTER 63 · DREAMS &amp; ISTHMUS</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="B063-01">CHAPTER 63 · DREAMS &amp; ISTHMUS</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="63,188">Not a dream-interpretation dictionary, but 22 passages across 10 printed pages on sleep, glad tidings and the barzakh.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="B063-01">اعلم ان البرزخ عبارة عن أمر فاصل بين أمرين لايكون متطرفا أبدا كالخط الفاصل بين الظل والشمس</p>
               <p class="tr-nass" data-kayit="B063-01">&#8220;Know that the isthmus (barzakh) is something that separates two things and is never itself one of the two extremes, like the line that separates shade from sunlight.&#8221;</p>
               <p class="cite" data-kayit="B063-01">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 1 · Ch. 63 · p. 304 · Working translation</p>
@@ -473,7 +508,8 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-ibadet" data-realm="ibadet" hidden="until-found">
             <article class="alem-seal" data-kayit="I089-02" data-header="CHAPTER 89 · INWARD WORSHIP · NAWĀFIL" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 2 · chapter 89 · p. 167">
-              <div class="seal-head"><span class="daynum" data-kayit="I089-02">CHAPTER 89 · INWARD WORSHIP · NAWĀFIL</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="I089-02">CHAPTER 89 · INWARD WORSHIP · NAWĀFIL</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="5,68,69,70,71,72,88,89,90">Contemplative passages on the inward meaning of the Basmala, purification, prayer, zakāt, fasting, pilgrimage, sacred roots, nawāfil and obligations.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="I089-02">وفى النفل عبد مخير مختار موصوف بصفة الهية وهى المشيئة فان شاء فعل وان شاء لم يفعل</p>
               <p class="tr-nass" data-kayit="I089-02">&#8220;And in the supererogatory act one is a servant given choice and choosing freely, described by a Divine attribute—namely will (mashīʾa): if he wills, he acts, and if he wills, he does not act.&#8221;</p>
               <p class="cite" data-kayit="I089-02">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 89 · p. 167 · Working translation</p>
@@ -486,7 +522,8 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-esma-hazretleri" data-realm="esma-hazretleri" hidden="until-found">
             <article class="alem-seal" data-kayit="E558-009" data-header="CHAPTER 558 · PRESENCES OF THE NAMES · AL-ʿAZĪZ" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 4 · chapter 558 · p. 206">
-              <div class="seal-head"><span class="daynum" data-kayit="E558-009">CHAPTER 558 · PRESENCES OF THE NAMES · AL-ʿAZĪZ</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="E558-009">CHAPTER 558 · PRESENCES OF THE NAMES · AL-ʿAZĪZ</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="558">Every Divine Name in Chapter 558 presented as an inward presence and linked directly to its Esma page in the app.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="E558-009">الداخل فيها يدعى فى الملأ الاعلى عبد العزيز لم أذق فى كل ما دخلته من الحضرات ذوقا ألذ منه ولا أوقع فى القلب لهذه الحضرة المنع فلها الحدود لا بل لها من الحدود ما يقع به التمييز</p>
               <p class="tr-nass" data-kayit="E558-009">&#8220;Whoever enters it [the Presence of al-ʿAzīz] is called ʿAbd al-ʿAzīz in the Supreme Assembly. Among all the presences I have entered, I have never tasted a spiritual taste sweeter than it or deeper in its impression upon the heart. To this presence belongs inaccessibility (manʿ); hence boundaries belong to it—nay, to it belong those boundaries through which distinction comes to pass.&#8221;</p>
               <p class="cite" data-kayit="E558-009">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 4 · Ch. 558 · p. 206 · Working translation</p>
@@ -499,7 +536,8 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-nefes" data-realm="nefes" hidden="until-found">
             <article class="alem-seal" data-kayit="N198-01" data-header="CHAPTER 198 · BREATH OF THE ALL-MERCIFUL" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 2 · chapter 198 · p. 391">
-              <div class="seal-head"><span class="daynum" data-kayit="N198-01">CHAPTER 198 · BREATH OF THE ALL-MERCIFUL</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="N198-01">CHAPTER 198 · BREATH OF THE ALL-MERCIFUL</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="198">The order of articulation from chest to lips and the ranks, spheres and Divine Names of all 28 letters, never as fortune-telling.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="N198-01">فجعل له ثمانية وعشرين مقطعا للنفس يظهر فى كل مقطع حرفا معينا ماهو عين الآخر ميزه المقطع مع كونه ليس غير النفس فالعين واحدة من حيث انها نفس وكثيرة من حيث المقاطع</p>
               <p class="tr-nass" data-kayit="N198-01">&#8220;He made for him [the human being, in his speech] twenty-eight places where the breath is cut (maqṭaʿ); in each cut He brings out a particular letter that is not the same as another. What distinguishes it is the cut, though it is nothing other than the breath. So the entity is one in that it is breath, and many in respect of the cuts.&#8221;</p>
               <p class="cite" data-kayit="N198-01">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 198 · p. 391 · Working translation</p>
@@ -512,170 +550,34 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
           </div>
         </div>
         <div class="alem-cta">
-          <p><strong>Only one tasting sample from each realm is shown here.</strong> All 155 Tirmidhī questions, 47 daily counsels, the 28-letter Breath Map, 22 dream and barzakh passages, 18 inward worship passages across 9 chapters, the 12-stop sequential Path of Stations and all Presences of the Names live free and offline inside the app.</p>
-          <div class="btns">
-            <a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">App Store</a>
-            <a class="btn btn-s" href="https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=en">Google Play</a>
-          </div>
+          <p><strong>Only one tasting sample from each realm is shown here.</strong> All 155 Tirmidhī questions, 47 counsels, the 28-letter Breath Map, 22 dream/barzakh passages, 18 inward worship passages and 12 sequential station stops live free and offline in the app.</p>
+          <div class="btns"><a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">App Store</a><a class="btn btn-s" href="https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=en">Google Play</a></div>
         </div>
       </div>
-      <div class="figw">
-        <div class="phone"><img src="/assets/10-alem-en-620.webp" srcset="/assets/10-alem-en-620.webp 620w, /assets/10-alem-en-900.webp 900w" sizes="(min-width:940px) 276px, 56vw" width="620" height="1342" alt="Deruni Âlem screen: Breath, Counsels, Questions and Presences of the Names" loading="lazy" decoding="async"></div>
-        <p class="cap">Screen: Deruni Âlem · Seven Realms</p>
-      </div>
-    </div>
-
-    <div class="alem-realms">
-      <div class="alem-r" data-bab="198" data-realm-jump="nefes" role="button" tabindex="0">
-        <span class="bab" data-bab="198">CHAPTER 198 · BREATH MAP</span>
-        <h3>The Breath of the All-Merciful &amp; 28 Letters</h3>
-        <p>The order of articulation from the chest to the lips, exploring the ranks, spheres and Divine Names of the 28 letters through the letters of a name, never as fortune-telling or personal judgment.</p>
-        <span class="rcount">In the app: all 28 letters &amp; section texts · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="74,99" data-realm-jump="makamlar" role="button" tabindex="0">
-        <span class="bab" data-bab="74,99">CHAPTERS 74–99 · PATH OF STATIONS</span>
-        <h3>12 Stops from Repentance to Sleep</h3>
-        <p>Each station of conduct paired with the chapter on leaving it: taqwā, scrupulousness, renunciation, silence and vigil. No streaks, no penalties; a missed day simply waits.</p>
-        <span class="rcount">In the app: 12 sequential daily stops · 23 passages · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="73" data-realm-jump="sorular" role="button" tabindex="0">
-        <span class="bab" data-bab="73">CHAPTER 73 · SEALED MIRROR</span>
-        <h3>Seal Your Own Answer First</h3>
-        <p>Before reading Ibn ʿArabī's reply to al-Ḥakīm al-Tirmidhī's questions, you write and seal your own reflection privately on your device.</p>
-        <span class="rcount">In the app: all 155 questions &amp; replies · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="560" data-realm-jump="vasiyetler" role="button" tabindex="0">
-        <span class="bab" data-bab="560">CHAPTER 560 · DAILY COUNSELS</span>
-        <h3>Counsels from the Final Chapter</h3>
-        <p>One page-matched counsel seal each day from the closing chapter of al-Futūḥāt al-Makkiyya.</p>
-        <span class="rcount">In the app: 47 counsel seals · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="558" data-realm-jump="esma-hazretleri" role="button" tabindex="0">
-        <span class="bab" data-bab="558">CHAPTER 558 · PRESENCES OF THE NAMES</span>
-        <h3>Ḥaḍrat al-Asmāʾ</h3>
-        <p>The Divine Names presented as presences and inward courtesy, linked directly into the corresponding Esma pages in the app.</p>
-        <span class="rcount" data-bab="558">In the app: all Chapter 558 presences · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="5,68,69,70,71,72,88,89,90" data-realm-jump="ibadet" role="button" tabindex="0">
-        <span class="bab" data-bab="5,68,69,70,71,72,88,89,90">CHAPTERS 5 · 68–72 · 88–90 · INWARD WORSHIP</span>
-        <h3>Basmala, Purification, Prayer, Fasting, Hajj &amp; Nawāfil</h3>
-        <p>Contemplative passages on the inward meaning of the Basmala, purification, prayer, zakāt, fasting, pilgrimage, sacred roots, nawāfil and obligations.</p>
-        <span class="rcount">In the app: 18 passages across 9 chapters · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="63,188" data-realm-jump="ruya" role="button" tabindex="0">
-        <span class="bab" data-bab="63,188">CHAPTERS 63 · 188 · DREAMS &amp; ISTHMUS</span>
-        <h3>The Imaginal Realm &amp; Glad Tidings</h3>
-        <p>Not a dream-interpretation dictionary, but passages from al-Futūḥāt on sleep, glad tidings and the barzakh.</p>
-        <span class="rcount">In the app: 22 passages across 10 printed pages · View sample ↑</span>
-      </div>
-      <div class="alem-r">
-        <span class="bab">PUBLIC ACCOUNTABILITY</span>
-        <h3>Errata Reporting &amp; Audit Trail</h3>
-        <p>Every card carries a one-tap &#8220;Report erratum&#8221; link so any page or translation note can be reviewed openly.</p>
-        <span class="rcount">Two-pass page reading &amp; open review</span>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- 6 · WHAT IS IN THE APP -->
-<section class="rv">
+<!-- 3 · LIVE EXPERIENCE: HYMNS + 1 MINUTE BREATH -->
+<section class="band">
   <div class="wrap">
-    <h2>Beyond the paths, always at hand</h2>
-    <div class="cards">
-
-      <article class="card c6">
-        <h3>Derûnî Hymns <span class="chip">ALL FREE</span></h3>
-        <p>Sixteen original hymns, six families of work, in three languages. Fifty-five minutes and seventeen seconds. No connection to Premium.</p>
-        <p style="margin-top:14px"><a href="#hymns" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-28);padding-bottom:2px">Listen now ↓</a></p>
-      </article>
-
-      <article class="card c1">
-        <div class="c1-in">
-          <div>
-            <h3>Esma Library <span class="chip">FREE</span></h3>
-            <p>Discover the beautiful names of Allah. Each entry carries the Arabic script, a short meaning, abjad, a spiritual reflection, a &#8220;Mind &amp; Behavior Note&#8221;, how it works and the Derûnî synthesis. Entirely free — there is no lock here.</p>
-            <p class="mi" style="margin-top:12px">Abjad is a traditional marker, never a target you must reach.</p>
-          </div>
-          <div class="phone crop"><img src="/assets/08-esma-detail-en-620.webp" srcset="/assets/08-esma-detail-en-620.webp 620w, /assets/08-esma-detail-en-900.webp 900w" sizes="(min-width:900px) 200px, 44vw" width="620" height="750" alt="A Deruni Esma entry: YA SALAM, its abjad value and spiritual meaning" loading="lazy" decoding="async"></div>
+    <p class="over">LISTEN &amp; TRY RIGHT HERE · NO INSTALL NEEDED</p>
+    <h2>Original hymns and one minute of breath.</h2>
+    <div class="exp-grid">
+      <div class="exp-card" id="hymns">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px">
+          <h3>Derûnî Hymns <span class="chip">16 WORKS · ALL FREE</span></h3>
+          <span class="mi">Not a single byte loads until you press play</span>
         </div>
-      </article>
-
-      <article class="card c2">
-        <h3>Zikr <span class="chip">FREE</span></h3>
-        <p>A circle you touch, a target of 33 or 99, a light haptic and a bell embedded in the app. The ring fills as you go.</p>
-        <p class="q">You made time for your heart today. Let the rhythm stay with you.</p>
-      </article>
-
-      <article class="card c3">
-        <h3>1 Minute Breath <span class="chip">FREE</span></h3>
-        <p>Sixty seconds. Four seconds in, two held, four out.</p>
-        <p class="q">Slow down your breath and return to your heart.</p>
-      </article>
-
-      <article class="card c4">
-        <h3>Guided Reflections <span class="chip">ONE IS FREE</span></h3>
-        <p>Twelve guided reflections, recorded with original narration for Turkish and English separately. Durations run from 2:17 to 5:21 in Turkish and 2:53 to 7:39 in English. They are embedded in the app and work without a connection. &#8220;Heart Reset&#8221; is open to everyone.</p>
-        <p class="mlist">Heart Reset · Gratitude Flow · Calm Breath · Inner Peace &amp; Soft Heart · Calm in Anxious Moments · Renewal &amp; Inner Vitality · Night Safety &amp; Sleep Transition · Morning Energy &amp; Hope · Heart Softening &amp; Inner Gentleness · Sleep Preparation · Self-Worth &amp; Inner Value · Mind Calming</p>
-      </article>
-
-      <article class="card c5">
-        <h3>Esma Reflection <span class="chip">UNLIMITED &amp; FREE</span></h3>
-        <p>Sixteen states to choose from, or a sentence of your own. In return comes one Esma, one breath and an invitation to reflect, with its traditional/editorial source level stated clearly. Runs entirely on your device with no daily limit.</p>
-        <p class="q">Runs on-device only and is never mixed with verbatim Futūḥāt texts.</p>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- 7 · PRIVACY -->
-<section class="priv rv">
-  <div class="wrap">
-    <p class="over">PRIVACY</p>
-    <h2>What you write to your heart stays with you.</h2>
-    <p style="margin-top:20px">Deruni has no account, no sign-up, no login. We do not even ask for an email. There is no server for anything you write to travel to — and because there is no record for us to delete, there is no record for us to leak.</p>
-    <ul class="plist">
-      <li>All data is stored only on your device by default.</li>
-      <li>No personal data is sent to our servers without your permission.</li>
-      <li>You can delete or export all your data at any time.</li>
-    </ul>
-    <div class="facts">
-      <p class="fact"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Analytics off by default</p>
-      <p class="fact"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Empty Android permission list</p>
-      <p class="fact"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Microphone permission blocked</p>
-      <p class="fact"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> No ad tracking</p>
-    </div>
-    <p class="gs" style="font-family:var(--serif);font-size:19px;line-height:1.6;max-width:62ch">This page behaves the same way: no cookies, no tracking code, no external scripts, no third-party embedded players. The hymns below come from our own server and not a single byte loads until you press play. We even host the video thumbnails here, so opening this page does not announce you to any platform.</p>
-    <p class="links" style="margin-top:26px">
-      <a href="/privacy.html?lang=en">Privacy Policy</a>
-      <a href="/kvkk.html?lang=en">KVKK notice (Türkiye)</a>
-    </p>
-  </div>
-</section>
-
-<!-- 10 · DERÛNÎ HYMNS -->
-<section id="hymns" class="rv band">
-  <div class="wrap">
-    <div class="hymn-top">
-      <div class="hymn-main">
-      <div>
-        <p class="over">HYMNS</p>
-        <h2>Original hymns by Derûnî</h2>
-        <p class="lead" style="margin-top:14px">Original melodies for the heart.</p>
-        <p style="margin-top:22px">Sixteen hymns: six in Turkish, five in English, five in Arabic — six families of work, fifty-five minutes and seventeen seconds in all. All of them are free inside the app, with no tie to Premium. You can listen right here, without installing anything.</p>
-        <p class="mi" style="margin-top:18px">Nothing plays and nothing downloads until you press play. One tap stops it.</p>
-      </div>
-    <div class="tabs" role="group" aria-label="Hymn language">
-      <button class="tab" type="button" data-lang="tr" aria-pressed="false">Türkçe</button>
-      <button class="tab" type="button" data-lang="en" aria-pressed="true">English</button>
-      <button class="tab" type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
-    </div>
-
-    <p id="trkStatus" class="sr-only" role="status" aria-live="polite"></p>
-
-    <div class="tracks">
-        <div class="fam">
+        <p class="sm mu" style="margin-top:8px">Six in Turkish, five in English, five in Arabic across six families of work (55:17 total). Available offline inside the app.</p>
+        <div class="tabs" role="group" aria-label="Hymn language">
+          <button class="tab" type="button" data-lang="tr" aria-pressed="false">Türkçe</button>
+          <button class="tab" type="button" data-lang="en" aria-pressed="true">English</button>
+          <button class="tab" type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+        </div>
+        <p id="trkStatus" class="sr-only" role="status" aria-live="polite"></p>
+        <div class="tracks">
+    <div class="fam">
       <p class="famh">FAMILY 1 · BISMILLAH</p>
       <button class="trk" type="button" data-tlang="tr" data-src="https://deruni.vetkriter.com/ilahi/ilahi_bismillah_tr.mp3" data-title="Bismillah De, Başla Gönül" aria-label="Bismillah De, Başla Gönül, 2 minutes 58 seconds, play" aria-pressed="false">
         <span class="pb" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1v10l9-5z" fill="currentColor"/></svg></span>
@@ -790,171 +692,205 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
       </button>
       <p class="mi credit">Words: Niyâzî-i Mısrî — in contemporary Turkish. This work exists in Turkish only.</p>
     </div>
-    </div>
-
-    <p class="mi" style="margin-top:20px">The recordings are high quality. If you are on mobile data, the size of each is written beside it.</p>
+        </div>
+        <div class="vids-mini">
+          <a class="vid" href="https://www.youtube.com/watch?v=533oRMkoA-k" rel="noopener nofollow"><img src="/assets/yt-533oRMkoA-k.webp" width="480" height="270" alt="Cover of Rahmet Yakın video" loading="lazy" decoding="async"><span>Rahmet Yakın · YouTube</span></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=e5rmDotfXLg" rel="noopener nofollow"><img src="/assets/yt-e5rmDotfXLg.webp" width="480" height="270" alt="Cover of Kalbim Sana Yönelir video" loading="lazy" decoding="async"><span>Kalbim Sana Yönelir · YouTube</span></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=KIkyruTHNPU" rel="noopener nofollow"><img src="/assets/yt-KIkyruTHNPU.webp" width="480" height="270" alt="Cover of Anlar Bizi video" loading="lazy" decoding="async"><span>Anlar Bizi (Niyâzî-i Mısrî)</span></a>
+        </div>
+        <nav class="links" aria-label="Derûnî accounts">
+          <a href="https://www.youtube.com/@Deruniapp" rel="noopener">YouTube</a>
+          <a href="https://open.spotify.com/artist/2QThTToZzGgTAy8RZBFgSx" rel="noopener">Spotify</a>
+          <a href="https://music.apple.com/us/artist/der%C3%BBn%C3%AE/6803085837" rel="noopener">Apple Music</a>
+          <a href="https://www.instagram.com/deruniapp/" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@deruniapp" rel="noopener">TikTok</a>
+        </nav>
       </div>
-      <div class="figw">
-        <div class="phone"><img src="/assets/02-hymns-en-620.webp" srcset="/assets/02-hymns-en-620.webp 620w, /assets/02-hymns-en-900.webp 900w" sizes="(min-width:900px) 268px, 60vw" width="620" height="1348" alt="The Deruni Hymns screen: Turkish, English and Arabic tabs with the track list" loading="lazy" decoding="async"></div>
-        <p class="cap">Screen: Hymns</p>
-      </div>
-    </div>
 
-    <div class="rel">
-      <h3>The releases are ongoing</h3>
-      <p style="margin-top:12px">Derûnî's first release — <span lang="ar" dir="rtl" class="ar" data-ilahi>قل بسم الله وابدأ</span> — came out on Spotify and Apple Music on 28 August; the rest are on their way. The YouTube channel has a &#8220;Derûnî İlahileri&#8221; playlist. If you want to hear all sixteen, the place is the app itself — they are all there and free; each hymn downloads the first time you play it, and opens offline after that.</p>
-      <div class="vids">
-        <a class="vid" href="https://www.youtube.com/watch?v=533oRMkoA-k" rel="noopener nofollow"><img src="/assets/yt-533oRMkoA-k.webp" width="480" height="270" alt="Cover of the Rahmet Yakın music video" loading="lazy" decoding="async"><span>Rahmet Yakın | Derûnî – Yeni Nesil İlahi</span></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=e5rmDotfXLg" rel="noopener nofollow"><img src="/assets/yt-e5rmDotfXLg.webp" width="480" height="270" alt="Cover of the Kalbim Sana Yönelir music video" loading="lazy" decoding="async"><span>Kalbim Sana Yönelir | Derûnî – Yeni Nesil İlahi</span></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=KIkyruTHNPU" rel="noopener nofollow"><img src="/assets/yt-KIkyruTHNPU.webp" width="480" height="270" alt="Cover of the Anlar Bizi music video" loading="lazy" decoding="async"><span>Anlar Bizi — Derûnî | Niyâzî-i Mısrî | Günümüz Türkçesiyle</span></a>
-      </div>
-      <p class="mi">We do not embed the videos; embedded players carry tracking code. The covers are hosted here and simply take you to YouTube if you tap them.</p>
-      <nav class="links" aria-label="Derûnî accounts">
-        <a href="https://www.youtube.com/@Deruniapp" rel="noopener">The Derûnî channel</a>
-        <a href="https://open.spotify.com/artist/2QThTToZzGgTAy8RZBFgSx" rel="noopener">Spotify</a>
-        <a href="https://music.apple.com/us/artist/der%C3%BBn%C3%AE/6803085837" rel="noopener">Apple Music</a>
-        <a href="https://www.instagram.com/deruniapp/" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@deruniapp" rel="noopener">TikTok</a>
-      </nav>
-    </div>
-
-    <div class="hymn-cta">
-      <p class="invite" style="font-size:clamp(19px,2.6vw,26px)">If a melody stayed with you, all sixteen are waiting in the app — free, and offline once downloaded.</p>
-      <div class="btns" style="justify-content:center">
-        <a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">Download the app</a>
+      <div class="exp-card breath-card" id="breath">
+        <span class="chip">TRY LIVE · 60 SECONDS</span>
+        <h3>1 Minute Breath</h3>
+        <p class="sm mu">The exact app rhythm: 4 seconds in, 2 held, 4 out.</p>
+        <div class="ring" id="ring">
+          <span class="phase" id="phase" aria-live="polite">1:00</span>
+          <span class="count" id="count" aria-hidden="true"></span>
+        </div>
+        <button class="btn btn-s" id="bBtn" type="button">Begin</button>
+        <div class="done" id="bDone" hidden>
+          <p class="h">You gave a minute to your heart.</p>
+          <p class="mi" style="margin:6px auto 12px">Free inside the app alongside zikr, the Esma Library and all sixteen hymns.</p>
+          <a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">Download the app</a>
+        </div>
+        <p class="mi">Return to your natural breath if uncomfortable. Not a substitute for medical or psychological care (<a href="#scope" style="color:var(--gold)">scope note</a>).</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 4 · THE OPEN PATH MAP -->
-<section class="mapsec rv">
+<!-- 4 · 21-DAY JOURNEYS (3-TAB COMPACT MAP) -->
+<section id="journeys" class="mapsec">
   <div class="wrap">
-    <p class="over">DERUNI JOURNEY</p>
-    <h2>Twenty-one days, three paths. Nothing hidden.</h2>
-    <p style="margin-top:20px">Seven-day return-to-heart paths that weave breath, zikr and reflection around one Esma each day. Every box below is a real day inside the app, with its own Esma, its own title and its own recording. A day has five steps — one minute of breath, zikr (33 or 99), the day's own recording, a reflection question and one small step.</p>
+    <p class="over">DERUNI JOURNEY · 3 PATHS · 21 DAYS</p>
+    <h2>Twenty-one days, three paths. Day one of every path is free.</h2>
+    <p style="margin-top:10px" class="mu">Each day weaves breath, zikr, a dedicated recording, a reflection question and one small step around a single Esma. Missing a day never breaks your path.</p>
 
-    <div class="mapinvite">
-      <p class="invite">Every step is an invitation; skip any you wish. A missed day does not break your path — you continue where you left off.</p>
-      <p class="sm mu" style="text-align:center;max-width:62ch;margin:16px auto 0">The repetition counts are optional rhythms inspired by traditional zikr practice — you can move at your own pace without pushing yourself.</p>
+    <div class="j-tabs" role="tablist" aria-label="Seven-day journey series">
+      <button class="j-tab" type="button" role="tab" id="jtab-1" data-jpath="p1" aria-selected="true" tabindex="0">7 Days of Stillness</button>
+      <button class="j-tab" type="button" role="tab" id="jtab-2" data-jpath="p2" aria-selected="false" tabindex="-1">7 Days of Evening Calm</button>
+      <button class="j-tab" type="button" role="tab" id="jtab-3" data-jpath="p3" aria-selected="false" tabindex="-1">7 Days of Self-Worth</button>
     </div>
 
-    <div class="map">
-      <section class="path" aria-labelledby="p1">
-        <div class="phead">
-        <h3 id="p1">7 Days of Stillness</h3>
-        <p class="psub">From an anxious heart toward safe stillness — one Esma each day.</p>
+    <div class="j-layout">
+      <div class="j-panels">
+        <div class="j-panel" role="tabpanel" aria-labelledby="jtab-1" data-jpath="p1">
+          <div class="j-card">
+            <h3>7 Days of Stillness</h3>
+            <p class="psub">From an anxious heart toward safe stillness, one Esma each day.</p>
+            <ol class="days">
+              <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA SALAM</span><p class="ttl">Arrival: Peace</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA HALIM</span><p class="ttl">The Unhurried Heart</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA LATIF</span><p class="ttl">The Language of Gentleness</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA MU'MIN</span><p class="ttl">A Safe Harbor</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA WAKIL</span><p class="ttl">Letting Go</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA QAYYUM</span><p class="ttl">The True Support</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA SALAM</span><p class="ttl">Gathering the Week</p></li>
+            </ol>
+            <div class="j-steps-bar">
+              <span class="mi">5 daily steps:</span>
+              <span class="j-step-pill">01 · 1 min breath</span>
+              <span class="j-step-pill">02 · Zikr (33 / 99)</span>
+              <span class="j-step-pill">03 · Daily audio</span>
+              <span class="j-step-pill">04 · Reflection prompt</span>
+              <span class="j-step-pill">05 · Small step</span>
+            </div>
+          </div>
         </div>
-        <ol class="days">
-          <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA SALAM</span><p class="ttl">Arrival: Peace</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA HALIM</span><p class="ttl">The Unhurried Heart</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA LATIF</span><p class="ttl">The Language of Gentleness</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA MU'MIN</span><p class="ttl">A Safe Harbor</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA WAKIL</span><p class="ttl">Letting Go</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA QAYYUM</span><p class="ttl">The True Support</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA SALAM</span><p class="ttl">Gathering the Week</p></li>
-        </ol>
-      </section>
 
-      <section class="path" aria-labelledby="p2">
-        <div class="phead">
-        <h3 id="p2">7 Days of Evening Calm and Sleep Preparation</h3>
-        <p class="psub">Entrusting the day and preparing gently for sleep — an evening path.</p>
+        <div class="j-panel" role="tabpanel" aria-labelledby="jtab-2" data-jpath="p2" hidden="until-found">
+          <div class="j-card">
+            <h3>7 Days of Evening Calm and Sleep Preparation</h3>
+            <p class="psub">Entrusting the day and preparing gently for rest.</p>
+            <ol class="days">
+              <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA SALAM</span><p class="ttl">Arriving in Peace</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA HAFIZ</span><p class="ttl">Held Through the Night</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA MUHAYMIN</span><p class="ttl">Watched Over</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA WAKIL</span><p class="ttl">Entrusting Tomorrow</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA RAHMAN</span><p class="ttl">Covered in Mercy</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA LATIF</span><p class="ttl">The Night&#8217;s Gentleness</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA SALAM</span><p class="ttl">Sealing the Week</p></li>
+            </ol>
+            <p class="pnote">Not a treatment for sleep disorders. Consult a health professional for persistent insomnia or daytime impairment.</p>
+          </div>
         </div>
-        <ol class="days">
-          <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA SALAM</span><p class="ttl">Arriving in Peace</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA HAFIZ</span><p class="ttl">Held Through the Night</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA MUHAYMIN</span><p class="ttl">Watched Over</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA WAKIL</span><p class="ttl">Entrusting Tomorrow</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA RAHMAN</span><p class="ttl">Covered in Mercy</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA LATIF</span><p class="ttl">The Night&#8217;s Gentleness</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA SALAM</span><p class="ttl">Sealing the Week</p></li>
-        </ol>
-        <p class="pnote">This practice is not a treatment for sleep disorders. For persistent insomnia, breathing problems or daytime impairment, please consult a health professional.</p>
-      </section>
 
-      <section class="path" aria-labelledby="p3">
-        <div class="phead">
-        <h3 id="p3">7 Days of Self-Worth</h3>
-        <p class="psub">A path from feeling worthless toward a gifted inner dignity.</p>
-        <p class="pframe">On this path worth is spoken of as something gifted, never something earned.</p>
+        <div class="j-panel" role="tabpanel" aria-labelledby="jtab-3" data-jpath="p3" hidden="until-found">
+          <div class="j-card">
+            <h3>7 Days of Self-Worth</h3>
+            <p class="psub">From feeling unworthy toward a gifted inner dignity.</p>
+            <ol class="days">
+              <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA KARIM</span><p class="ttl">A Gifted Worth</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA WADUD</span><p class="ttl">Worthy of Love</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA MU'IZZ</span><p class="ttl">Free of Applause</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA SHAKUR</span><p class="ttl">Small Efforts Seen</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA RAUF</span><p class="ttl">A Softer Inner Voice</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA JALIL</span><p class="ttl">Standing with Dignity</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA KARIM</span><p class="ttl">Return: Living Gifted</p></li>
+            </ol>
+            <p class="pnote">On this path worth is spoken of as gifted, never earned.</p>
+          </div>
         </div>
-        <ol class="days">
-          <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA KARIM</span><p class="ttl">A Gifted Worth</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA WADUD</span><p class="ttl">Worthy of Love</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA MU'IZZ</span><p class="ttl">Free of Applause</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA SHAKUR</span><p class="ttl">Small Efforts Seen</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA RAUF</span><p class="ttl">A Softer Inner Voice</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA JALIL</span><p class="ttl">Standing with Dignity</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA KARIM</span><p class="ttl">Return: Living Gifted</p></li>
-        </ol>
-      </section>
-    </div>
+      </div>
 
-    <div class="measure">
-      <p class="mi">Three paths · twenty-one days · a separate recording for every day · forty-two recordings (Turkish and English) · four hours and twenty-three minutes in total.</p>
-      <p class="emph">Day one of every path is open to everyone — so you can walk three full days the moment you install.</p>
-    </div>
-
-    <!-- 5 · WHAT A DAY LOOKS LIKE -->
-    <div class="sub day-grid">
-    <div>
-      <p class="over">STILLNESS · DAY 01</p>
-      <h2>What a day looks like</h2>
-      <p style="margin-top:20px">Below is day one of the Stillness path — word for word, exactly as it appears in the app. This day is open to everyone.</p>
-      <p style="margin-top:24px"><span class="esma">YA SALAM</span> &nbsp;·&nbsp; <strong>Arrival: Peace</strong></p>
-      <blockquote class="quote">This week traces a path from an anxious heart toward quiet safety. YA SALAM can remind you of a peaceful center amid scattered worries; like the sea after a storm, calm may arrive wave by wave.</blockquote>
-      <ol class="steps">
-        <li><h3>One minute of breath</h3><p>Four seconds in, two seconds held, four seconds out. The same rhythm you tried above.</p></li>
-        <li><h3>Zikr</h3><p>Today's rhythm is 33. A circle you touch, a light haptic and a bell embedded in the app — no internet needed.</p></li>
-        <li><h3>The day's recording</h3><p>Each of the twenty-one days has its own recording, voiced separately in Turkish and English.</p></li>
-        <li><h3>Reflection question</h3><p>In which moments today does your heart feel safe, and in which does it stay on guard?</p></li>
-        <li><h3>A small step</h3><p>If you like, spend a few minutes breathing in for four and out for six, letting your jaw and shoulders soften.</p></li>
-      </ol>
-    </div>
-    <div class="figw">
-      <div class="phone"><img src="/assets/04-journey-day-en-620.webp" srcset="/assets/04-journey-day-en-620.webp 620w, /assets/04-journey-day-en-900.webp 900w" sizes="(min-width:900px) 300px, 56vw" width="620" height="1348" alt="A Deruni journey day: YA SALAM, five steps and a reflection question" loading="lazy" decoding="async"></div>
-      <p class="cap">Screen: 7 Days of Stillness, day one</p>
-    </div>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div class="phone"><img src="/assets/04-journey-day-en-620.webp" srcset="/assets/04-journey-day-en-620.webp 620w, /assets/04-journey-day-en-900.webp 900w" sizes="(min-width:920px) 250px, 54vw" width="620" height="1348" alt="A Deruni journey day: YA SALAM, five steps and reflection prompt" loading="lazy" decoding="async"></div>
+        <p class="cap">7 Days of Stillness · Day 1 (42 Turkish &amp; English recordings)</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 8 · WHAT IS FREE -->
-<section class="rv band">
+<!-- 5 · FEATURES & PRIVACY BENTO -->
+<section id="features" class="band">
   <div class="wrap">
-    <h2 style="text-align:center;margin-bottom:40px">What is free, and what is not</h2>
+    <p class="over">ALWAYS AT HAND · ON-DEVICE BY DESIGN</p>
+    <h2>Quiet tools and uncompromising privacy.</h2>
+    <div class="bento">
+      <article class="card">
+        <div>
+          <h3>Esma Library <span class="chip">FREE</span></h3>
+          <p style="margin-top:8px">Arabic script, concise meaning, traditional abjad marker, spiritual reflection, &#8220;Mind &amp; Behavior Note&#8221; and Derûnî synthesis. Entirely unlocked.</p>
+        </div>
+        <span class="mi">Abjad is a traditional marker, never a mandatory target.</span>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>Zikr &amp; Esma Reflection <span class="chip">UNLIMITED</span></h3>
+          <p style="margin-top:8px">Tactile 33/99 zikr ring with embedded bell, plus unlimited on-device Esma reflection prompts across sixteen inner states.</p>
+        </div>
+        <span class="mi">Runs offline and is never mixed with verbatim Futūḥāt texts.</span>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>12 Guided Reflections <span class="chip">ONE IS FREE</span></h3>
+          <p style="margin-top:8px">Twelve standalone sessions voiced separately in Turkish and English, embedded for offline listening. &#8220;Heart Reset&#8221; is open to all.</p>
+        </div>
+        <span class="mi">Gratitude · Calm Breath · Night Safety · Soft Heart</span>
+      </article>
+
+      <article class="card priv-bento">
+        <div>
+          <h3>What you write stays on your device <span class="chip">NO ACCOUNT · NO COOKIES</span></h3>
+          <p style="margin-top:8px">Deruni has no sign-up, login or email prompt. Everything you write, including your Sealed Mirror reflections, stays on your device by default and can be exported or deleted anytime. This web page carries zero cookies, trackers, external fonts or third-party embeds.</p>
+        </div>
+        <div class="facts">
+          <p class="fact"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Analytics off by default</p>
+          <p class="fact"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Empty Android permission list</p>
+          <p class="fact"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Microphone permission blocked</p>
+          <p class="fact"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> No ad tracking</p>
+        </div>
+      </article>
+
+      <article class="card" style="justify-content:center;align-items:center;text-align:center">
+        <div class="phone crop" style="width:176px"><img src="/assets/08-esma-detail-en-620.webp" srcset="/assets/08-esma-detail-en-620.webp 620w, /assets/08-esma-detail-en-900.webp 900w" sizes="176px" width="620" height="750" alt="Deruni Esma card: YA SALAM" loading="lazy" decoding="async"></div>
+        <p class="mi"><a href="/privacy.html?lang=en" style="color:var(--gold-soft)">Privacy Policy</a> · <a href="/kvkk.html?lang=en" style="color:var(--gold-soft)">KVKK Notice</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · WHAT IS FREE & FAQ -->
+<section>
+  <div class="wrap">
+    <h2 style="text-align:center;margin-bottom:28px">What is free, and what is not</h2>
     <div class="ledger">
       <div class="led free">
         <h3>Free</h3>
         <p class="top">All texts, zikr, hymns and reflections are open to everyone, with no daily quota and no ads.</p>
         <ul>
-          <li>All of Deruni Âlem (al-Futūḥāt al-Makkiyya realms)</li>
-          <li>The entire Esma Library and Zikr counter</li>
-          <li>1 Minute Breath</li>
+          <li>All seven Deruni Âlem (al-Futūḥāt al-Makkiyya) realms</li>
+          <li>The entire Esma Library, Zikr counter and 1 Minute Breath</li>
           <li>All sixteen original hymns (stream &amp; offline download)</li>
-          <li>Unlimited Esma Reflection (no daily limit)</li>
-          <li>The &#8220;Heart Reset&#8221; guided reflection and day one of all three paths</li>
+          <li>Unlimited Esma Reflection, &#8220;Heart Reset&#8221; and day one of all three paths</li>
         </ul>
-        <p class="mi" style="margin-top:18px">There are no ads on the free tier — because ads would require us to track you.</p>
       </div>
       <div class="led">
         <h3>Deruni Audio Archive</h3>
-        <p class="top">An optional subscription opens only the studio-recorded voice archive; no text or hymn is ever locked.</p>
+        <p class="top">An optional subscription unlocks only the studio-recorded voice archive; no text or hymn is ever locked.</p>
         <ul>
-          <li><b>3 Paths · 21-Day Audio Journeys</b><span>Daily studio recordings across three 7-day series (day 1 of each stays free).</span></li>
+          <li><b>3 Paths · 21-Day Audio Journeys</b><span>Studio recordings across three 7-day series (day 1 of each stays free).</span></li>
           <li><b>33 Episodes · 66 Studio Recordings</b><span>21 daily path episodes plus 12 standalone guided sessions in Turkish and English.</span></li>
-          <li><b>Night &amp; Rest Recordings</b><span>Evening calm and sleep-preparation voice recordings.</span></li>
-          <li><b>Offline Voice Playback</b><span>Download archive recordings to listen without a connection.</span></li>
+          <li><b>Night Recordings &amp; Offline Playback</b><span>Download evening calm sessions to listen without a connection.</span></li>
         </ul>
       </div>
     </div>
-    <p class="mi" style="max-width:70ch;margin:28px auto 0;text-align:center">Pricing varies by country and is shown in your store. Subscriptions are managed from your App Store or Google Play account. There is no trial countdown and no &#8220;only X hours left&#8221; pressure.</p>
-    <div class="btns" style="justify-content:center;margin-top:28px">
-      <a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">Download free and begin at day one</a>
+    <p class="mi" style="max-width:68ch;margin:18px auto 0;text-align:center">Pricing varies by country in your store, managed via App Store or Google Play. No countdown timers or pressure prompts.</p>
+    <div class="btns" style="justify-content:center;margin-top:20px">
+      <a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">Download on the App Store</a>
+      <a class="btn btn-s" href="https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=en">Get it on Google Play</a>
     </div>
 
-    <!-- 8b · SSS -->
     <div class="sub" id="sss">
     <h2 style="text-align:center;margin-bottom:36px">Frequently asked questions</h2>
     <div class="faqs">
@@ -999,26 +935,11 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
   </div>
 </section>
 
-<!-- 9 · SCOPE -->
+<!-- 7 · SCOPE -->
 <section class="scope" id="scope">
-  <div class="wrap">
-    <p class="lbl">SCOPE</p>
-    <p>Deruni is not a substitute for medical treatment or psychological therapy. Its content is intended for spiritual support and personal awareness; it makes no claim to diagnose, treat or prevent any condition. If you are struggling seriously, please seek a health professional.</p>
-    <p class="em">In an emergency, call your local emergency number.</p>
-  </div>
-</section>
-
-<!-- 11 · CLOSING -->
-<section class="close rv">
-  <div class="wrap">
-    <h2>Return to your heart.</h2>
-    <p class="lead" style="margin:0 auto">You have seen all twenty-one days. Day one of all three paths is waiting.</p>
-    <p class="mi" style="margin-top:18px">Free · iOS and Android · No account needed</p>
-    <div class="btns">
-      <a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">Download on the App Store</a>
-      <a class="btn btn-s" href="https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=en">Get it on Google Play</a>
-    </div>
-    <p class="mi" style="max-width:62ch">No sign-up, no email, no countdown. Install it, open it, take one minute of breath. If it is not good for you, delete it — no account and no record stays behind.</p>
+  <div class="wrap scope-in">
+    <p><strong style="color:var(--gold)">SCOPE:</strong> Deruni is not a substitute for medical treatment or psychological therapy. Its content supports contemplative reading and personal awareness without diagnosing, treating or preventing any condition.</p>
+    <span class="em">In an emergency, call local emergency services</span>
   </div>
 </section>
 
@@ -1029,7 +950,7 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
     <div class="fgrid">
       <div class="fcol">
         <p class="fh">DERUNI</p>
-        <p class="mu" style="max-width:28ch">Return to Your Heart. Free for iOS and Android.</p>
+        <p class="mu" style="max-width:32ch">Return to Your Heart. Free, account-free and ad-free for iOS and Android.</p>
       </div>
       <div class="fcol">
         <p class="fh">INFORMATION</p>
@@ -1039,7 +960,7 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
         <a href="mailto:iletisimderuni@gmail.com">iletisimderuni@gmail.com</a>
       </div>
       <div class="fcol">
-        <p class="fh">DERÛNÎ</p>
+        <p class="fh">ACCOUNTS</p>
         <a href="https://www.youtube.com/@Deruniapp" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/deruniapp/" rel="noopener">Instagram</a>
         <a href="https://www.tiktok.com/@deruniapp" rel="noopener">TikTok</a>
@@ -1048,8 +969,8 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
       </div>
     </div>
     <div class="fbot">
-      <p>Deruni is not a substitute for medical treatment or psychological therapy. In an emergency, call your local emergency number.</p>
-      <p>Deruni © 2026 · <a href="/" style="color:inherit" hreflang="tr">Türkçe</a> | <a href="/en/" style="color:inherit">English</a></p>
+      <p>Deruni © 2026 · Not a substitute for medical treatment or therapy.</p>
+      <p><a href="/" style="color:inherit" hreflang="tr">Türkçe</a> | <a href="/en/" style="color:inherit">English</a></p>
     </div>
   </div>
 </footer>
@@ -1057,7 +978,6 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
 <div class="bar" id="bar">
   <div class="wrap">
     <div class="lt">
-      <span class="idle">Deruni · free</span>
       <span class="np">
         <button class="iconbtn" id="npBtn" type="button" aria-label="Pause or play"></button>
         <span class="t" id="npT"></span>
@@ -1245,6 +1165,41 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
     } else if (location.hash && location.hash.indexOf("#alem-") === 0) {
       selectRealm(location.hash.slice(6), false, true);
     }
+  }
+
+  /* ---- 3c. 21 Günlük Yolculuk 3 Yol Sekmesi ---- */
+  var jTabs = $$(".j-tab");
+  var jPanels = $$(".j-panel");
+  var selectJourney = function(slug, moveFocus){
+    if (!jTabs.length) return;
+    jTabs.forEach(function(t){
+      var on = t.dataset.jpath === slug;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && moveFocus) t.focus({preventScroll:true});
+    });
+    jPanels.forEach(function(p){
+      if (p.dataset.jpath === slug) p.removeAttribute("hidden");
+      else p.setAttribute("hidden", "until-found");
+    });
+  };
+  if (jTabs.length) {
+    jTabs.forEach(function(t, i){
+      t.addEventListener("click", function(){ selectJourney(t.dataset.jpath, false); });
+      t.addEventListener("keydown", function(e){
+        var next = -1;
+        if (e.key === "ArrowRight") next = (i + 1) % jTabs.length;
+        else if (e.key === "ArrowLeft") next = (i - 1 + jTabs.length) % jTabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = jTabs.length - 1;
+        if (next < 0) return;
+        e.preventDefault();
+        selectJourney(jTabs[next].dataset.jpath, true);
+      });
+    });
+    jPanels.forEach(function(p){
+      p.addEventListener("beforematch", function(){ selectJourney(p.dataset.jpath, false); });
+    });
   }
 
   /* Pano ve görsel kart geri bildirim balonu (ekran okuyucu uyumlu) */
@@ -1570,10 +1525,10 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
           var tl = $(".tl", r); if (tl) tl.textContent = T.err;
           if (status) status.textContent = r.dataset.title + " — " + T.err;
           cur = null;
-          if (bar) bar.classList.remove("play");
+          if (bar) { bar.classList.remove("play"); document.body.classList.remove("playing"); }
         });
         if (npT) npT.textContent = r.dataset.title + " · Derûnî";
-        if (bar) { bar.classList.add("play"); bar.classList.add("on"); }
+        if (bar) { bar.classList.add("play"); document.body.classList.add("playing"); }
         if ("mediaSession" in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
@@ -1616,24 +1571,11 @@ footer{border-top:1px solid var(--border);padding:44px 0 32px;font-size:15px}
     window.addEventListener("pagehide", function(){ au.pause(); });
   }
 
-  /* ---- 6. Alt şerit ---- */
-  var hero = $("#hero");
-  var heroVisible = true;
+  /* ---- 6. Alt şerit (yalnızca ses çalarken görünür) ---- */
   window.syncBar = function(){
     if (!bar) return;
-    bar.classList.toggle("on", !heroVisible || bar.classList.contains("play"));
+    document.body.classList.toggle("playing", bar.classList.contains("play"));
   };
-  if (bar && hero) {
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function(es){
-        es.forEach(function(en){ heroVisible = en.isIntersecting; });
-        window.syncBar();
-      }, {threshold:0}).observe(hero);
-    } else {
-      heroVisible = false;
-      window.syncBar();
-    }
-  }
 })();
 </script>
 </body>

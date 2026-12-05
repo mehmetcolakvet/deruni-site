@@ -5,11 +5,10 @@
     <a class="brand" href="/en/"><img src="/assets/logo-256.webp" width="26" height="26" alt="" decoding="async">DERÛNÎ</a>
     <nav class="tnav" aria-label="Site">
       <a href="/" hreflang="tr">TR</a><span class="sep" aria-hidden="true">|</span><a href="/en/" aria-current="page" hreflang="en">EN</a>
-      <span class="sep" aria-hidden="true">·</span>
+      <span class="sep sep-hide" aria-hidden="true">·</span>
       <a class="hy" href="#alem">Âlem</a>
-      <span class="sep" aria-hidden="true">·</span>
-      <a class="hy" href="#hymns">Hymns</a>
-      <span class="sep" aria-hidden="true">·</span>
+      <span class="sep sep-hide" aria-hidden="true">·</span>
+      <a class="hy hy-sec" href="#hymns">Hymns</a>
       <a class="dl" href="#install">Install</a>
     </nav>
   </div>
@@ -17,73 +16,67 @@
 
 <main id="main">
 
-<!-- 2 · HERO -->
+<!-- 1 · HERO -->
 <section class="hero" id="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="over">iOS and Android · Free · No account</p>
+      <p class="over">iOS AND ANDROID · FREE · NO ACCOUNT</p>
       <h1>Return to your heart.</h1>
-      <p class="lead">Deruni is a quiet space for page-cited contemplations from Ibn ʿArabī's al-Futūḥāt al-Makkiyya, Esmâ-ül Hüsnâ, one minute of breath and sixteen original hymns. No streak counters, no account.</p>
+      <p class="lead">A quiet space for page-cited contemplations from Ibn ʿArabī's al-Futūḥāt al-Makkiyya, Esmâ-ül Hüsnâ, one minute of breath and sixteen original hymns. No streak counters, no sign-up.</p>
+      <div class="hero-pillars">
+        <a class="pillar" href="#alem"><b>7 Futūḥāt Realms</b><span>1329 Cairo page-cited</span></a>
+        <a class="pillar" href="#features"><b>Esma &amp; Zikr</b><span>All open, zero ads</span></a>
+        <a class="pillar" href="#hymns"><b>16 Original Hymns</b><span>Voiced in 3 languages</span></a>
+        <a class="pillar" href="#journeys"><b>21-Day Journeys</b><span>Three 7-day paths</span></a>
+      </div>
       <div class="btns" id="install">
         <a class="btn btn-p" href="__IOS__">Download on the App Store</a>
         <a class="btn btn-s" href="__AND__">Get it on Google Play</a>
       </div>
-      <p class="trust">You do not need an account. There is no server for anything you write about your heart to travel to.</p>
-      <p class="mi offl">Zikr, breath and the guided reflections work offline.</p>
-      <a class="tolink" href="#breath">Or take a one-minute breath right here ↓</a>
+      <p class="trust">No account needed. Nothing you write about your heart leaves your device, and core features work offline.</p>
     </div>
-    <div class="figw">
-      <div class="phone"><img src="/assets/05-zikr-en-620.webp" srcset="/assets/05-zikr-en-620.webp 620w, /assets/05-zikr-en-900.webp 900w" sizes="(min-width:900px) 300px, 56vw" width="620" height="1348" alt="The Deruni zikr screen: YA SALAM and a filling ring" fetchpriority="high" decoding="async"></div>
-      <p class="cap">Screen: Zikr · YA SALAM</p>
-    </div>
-  </div>
-</section>
-
-<!-- 3 · TRY ONE MINUTE -->
-<section id="breath" class="rv band">
-  <div class="wrap breath-wrap">
-    <div>
-      <p class="over">TRY IT</p>
-      <h2>First, one minute.</h2>
-    </div>
-    <p>The breath in the app runs on exactly this rhythm: four seconds in, two seconds held, four seconds out. It lasts sixty seconds. If you like, try it here, now.</p>
-    <div class="ring" id="ring">
-      <span class="phase" id="phase" aria-live="polite">1:00</span>
-      <span class="count" id="count" aria-hidden="true"></span>
-    </div>
-    <button class="btn btn-s" id="bBtn" type="button">Begin</button>
-    <div class="done" id="bDone" hidden>
-      <p class="h">You gave a minute to your heart.</p>
-      <p class="sm mu" style="margin:10px auto 18px;max-width:52ch">In the app this is called &#8220;1 Minute Breath&#8221;. Next to it sit zikr, the Esma Library and sixteen hymns — all of them free.</p>
-      <a class="btn btn-p" href="__IOS__">Download the app</a>
-    </div>
-    <p class="canon">Slow down your breath and return to your heart.</p>
-    <p class="mi" style="max-width:60ch">If you feel discomfort during breathing practice, return to your natural breath. Deruni is not a substitute for medical treatment or psychological therapy — <a href="#scope" style="color:var(--gold)">the full statement is below</a>.</p>
-  </div>
-</section>
-
-<!-- 3b · DERUNI ÂLEM · AL-FUTŪḤĀT AL-MAKKIYYA -->
-<section id="alem" class="rv">
-  <div class="wrap">
-    <p class="over">DERUNI ÂLEM · AL-FUTŪḤĀT AL-MAKKIYYA · ALL FREE</p>
-    <h2>What Ibn ʿArabī actually wrote, with its page number.</h2>
-    <p style="margin-top:18px">Unlike unverified quotes circulating online in Muḥyī al-Dīn Ibn ʿArabī's name, every Arabic passage in Deruni Âlem is read directly from page scans of the public-domain <strong>1329/1911 Cairo edition</strong> of al-Futūḥāt al-Makkiyya and shown with its part, chapter and printed page number. Verbatim text, working translation and context notes are strictly separated.</p>
-
-    <div class="alem-top">
-      <div class="alem-sampler">
-        <div class="alem-tabs" role="tablist" aria-label="Tasting samples from the seven realms">
-          <button class="alem-tab" type="button" role="tab" id="atab-vasiyetler" data-realm="vasiyetler" aria-selected="true" tabindex="0">Counsels</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-sorular" data-realm="sorular" aria-selected="false" tabindex="-1">Questions</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-makamlar" data-realm="makamlar" aria-selected="false" tabindex="-1">Stations</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-ruya" data-realm="ruya" aria-selected="false" tabindex="-1">Dreams &amp; Isthmus</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-ibadet" data-realm="ibadet" aria-selected="false" tabindex="-1">Inward Worship</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-esma-hazretleri" data-realm="esma-hazretleri" aria-selected="false" tabindex="-1">Presences</button>
-          <button class="alem-tab" type="button" role="tab" id="atab-nefes" data-realm="nefes" aria-selected="false" tabindex="-1">Breath Map</button>
+    <div class="hero-stage">
+      <div class="hero-arch"><svg viewBox="0 0 360 460" fill="none" aria-hidden="true"><path d="M36 440V200C36 108 100 32 180 18C260 32 324 108 324 200V440" stroke="rgba(197,170,120,0.22)" stroke-width="1.2"/><path d="M62 440V206C62 126 114 60 180 46C246 60 298 126 298 206V440" stroke="rgba(197,170,120,0.13)" stroke-width="1"/><circle cx="180" cy="128" r="24" stroke="rgba(197,170,120,0.18)" stroke-width="1"/></svg></div>
+      <div>
+        <div class="phone-duo">
+          <div class="phone phone-front"><img src="/assets/10-alem-en-620.webp" srcset="/assets/10-alem-en-620.webp 620w, /assets/10-alem-en-900.webp 900w" sizes="(min-width:920px) 242px, 54vw" width="620" height="1342" alt="Deruni Âlem screen: Breath, Counsels, Questions and Presences of the Names" fetchpriority="high" decoding="async"></div>
+          <div class="phone phone-back"><img src="/assets/05-zikr-en-620.webp" srcset="/assets/05-zikr-en-620.webp 620w, /assets/05-zikr-en-900.webp 900w" sizes="(min-width:920px) 212px, 46vw" width="620" height="1348" alt="Deruni zikr screen: YA SALAM and filling ring" decoding="async"></div>
         </div>
+        <p class="cap">Deruni Âlem &amp; Zikr screens</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · DERUNI ÂLEM · AL-FUTŪḤĀT AL-MAKKIYYA -->
+<section id="alem" class="alem-sec">
+  <div class="wrap">
+    <div class="alem-head">
+      <div>
+        <p class="over">DERUNI ÂLEM · AL-FUTŪḤĀT AL-MAKKIYYA · ALL FREE</p>
+        <h2>What Ibn ʿArabī actually wrote, with its page number.</h2>
+        <p style="margin-top:12px" class="mu">Unlike unverified quotes circulating online, every Arabic passage is read through two passes from page scans of the public-domain <strong>1329/1911 Cairo edition</strong>. Verbatim text, working translation and context notes are strictly separated.</p>
+      </div>
+      <div class="alem-badge-box">
+        <strong>Public Accountability &amp; Audit Trail:</strong> Select any of the seven realms on the left to read a sample, download a 9:16 card or copy with its page citation. Every card in the app carries a one-tap &#8220;Report erratum&#8221; link.
+      </div>
+    </div>
+    <div class="alem-desk">
+      <div class="alem-nav" role="tablist" aria-label="Deruni Âlem seven realms">
+        <button class="alem-tab" type="button" role="tab" id="atab-vasiyetler" data-realm="vasiyetler" data-bab="560" aria-selected="true" tabindex="0"><span class="t-main"><span class="t-bab" data-bab="560">CH. 560</span><span class="t-name">Daily Counsels</span></span><span class="t-cnt">47 seals</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-sorular" data-realm="sorular" data-bab="73" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="73">CH. 73</span><span class="t-name">Sealed Mirror · Questions</span></span><span class="t-cnt">155 Q&amp;As</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-makamlar" data-realm="makamlar" data-bab="74,99" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="74,99">CH. 74–99</span><span class="t-name">Path of Stations</span></span><span class="t-cnt">12 stops</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-ruya" data-realm="ruya" data-bab="63,188" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="63,188">CH. 63 · 188</span><span class="t-name">Dreams &amp; Isthmus</span></span><span class="t-cnt">22 passages</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-ibadet" data-realm="ibadet" data-bab="5,68,69,70,71,72,88,89,90" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="5,68,69,70,71,72,88,89,90">CH. 5 · 68–72 · 88–90</span><span class="t-name">Inward Worship</span></span><span class="t-cnt">18 passages</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-esma-hazretleri" data-realm="esma-hazretleri" data-bab="558" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="558">CH. 558</span><span class="t-name">Presences of the Names</span></span><span class="t-cnt">Complete</span></button>
+        <button class="alem-tab" type="button" role="tab" id="atab-nefes" data-realm="nefes" data-bab="198" aria-selected="false" tabindex="-1"><span class="t-main"><span class="t-bab" data-bab="198">CH. 198</span><span class="t-name">Breath Map</span></span><span class="t-cnt">28 letters</span></button>
+      </div>
+      <div class="alem-stage">
         <div class="alem-panels">
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-vasiyetler" data-realm="vasiyetler">
             <article class="alem-seal" data-kayit="V560-024" data-header="CHAPTER 560 · DAILY COUNSELS" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 4 · chapter 560 · p. 463">
-              <div class="seal-head"><span class="daynum" data-kayit="V560-024">CHAPTER 560 · DAILY COUNSELS</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="V560-024">CHAPTER 560 · DAILY COUNSELS</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="560">One page-matched counsel seal each day from the closing chapter of al-Futūḥāt al-Makkiyya.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="V560-024">وعليك بالجهاد الاكبر وهو جهادك هواك</p>
               <p class="tr-nass" data-kayit="V560-024">&#8220;Hold to the greatest striving (al-jihād al-akbar): it is your striving against your own desire (hawā).&#8221;</p>
               <p class="cite" data-kayit="V560-024">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 4 · Ch. 560 · p. 463 · Working translation</p>
@@ -96,10 +89,11 @@
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-sorular" data-realm="sorular" hidden="until-found">
             <article class="alem-seal" data-kayit="S073-131" data-header="CHAPTER 73 · SEALED MIRROR · AL-TIRMIDHĪ'S QUESTIONS" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 2 · chapter 73 · p. 120">
-              <div class="seal-head"><span class="daynum" data-kayit="S073-131">CHAPTER 73 · SEALED MIRROR · AL-TIRMIDHĪ'S QUESTIONS</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="S073-131">CHAPTER 73 · SEALED MIRROR · AL-TIRMIDHĪ'S QUESTIONS</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="73">Across al-Ḥakīm al-Tirmidhī's 155 questions, you seal your own reflection privately on your device before Ibn ʿArabī's reply opens.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="S073-131">ما رأس أسمائه الذى استوجب منه جميع الأسماء</p>
               <p class="tr-nass" data-kayit="S073-131">&#8220;What is the head of His [God’s] names, from which all the names are necessitated?&#8221;</p>
-              <p class="seal-note" data-kayit="S073-131">In the app, across all 155 questions, you seal your own reflection privately on your device first before Ibn ʿArabī's reply opens.</p>
+              <p class="seal-note" data-kayit="S073-131">In the app, you seal your own answer on your device first before the Shaykh's reply opens.</p>
               <p class="cite" data-kayit="S073-131">Al-Ḥakīm al-Tirmidhī's question · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 73 · p. 120 · Working translation</p>
               <div class="seal-actions">
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
@@ -110,10 +104,10 @@
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-makamlar" data-realm="makamlar" hidden="until-found">
             <article class="alem-seal" data-kayit="B074-01" data-header="CHAPTER 74 · PATH OF STATIONS · STOP 1: REPENTANCE" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 2 · chapter 74 · p. 139">
-              <div class="seal-head"><span class="daynum" data-kayit="B074-01">CHAPTER 74 · PATH OF STATIONS · STOP 1: REPENTANCE</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="B074-01">CHAPTER 74 · PATH OF STATIONS · STOP 1: REPENTANCE</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="74,99">12 sequential daily stops (23 passages) from repentance to sleep, pairing each station of conduct with the chapter on leaving it.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="B074-01">وحدها ترك الزلة فى الحال والندم على ما فات والعزم على انه لا يعود لما رجع عنه</p>
               <p class="tr-nass" data-kayit="B074-01">&#8220;Its [repentance's] definition: abandoning the lapse at once, regretting what has passed, and resolving never to return to what one has turned away from.&#8221;</p>
-              <p class="seal-note" data-kayit="B074-01">In the app, 12 stops unlock sequentially day by day, pairing each station with the chapter on leaving it.</p>
               <p class="cite" data-kayit="B074-01">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 74 · p. 139 · Working translation</p>
               <div class="seal-actions">
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
@@ -124,7 +118,8 @@
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-ruya" data-realm="ruya" hidden="until-found">
             <article class="alem-seal" data-kayit="B063-01" data-header="CHAPTER 63 · DREAMS &amp; ISTHMUS" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 1 · chapter 63 · p. 304">
-              <div class="seal-head"><span class="daynum" data-kayit="B063-01">CHAPTER 63 · DREAMS &amp; ISTHMUS</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="B063-01">CHAPTER 63 · DREAMS &amp; ISTHMUS</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="63,188">Not a dream-interpretation dictionary, but 22 passages across 10 printed pages on sleep, glad tidings and the barzakh.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="B063-01">اعلم ان البرزخ عبارة عن أمر فاصل بين أمرين لايكون متطرفا أبدا كالخط الفاصل بين الظل والشمس</p>
               <p class="tr-nass" data-kayit="B063-01">&#8220;Know that the isthmus (barzakh) is something that separates two things and is never itself one of the two extremes, like the line that separates shade from sunlight.&#8221;</p>
               <p class="cite" data-kayit="B063-01">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 1 · Ch. 63 · p. 304 · Working translation</p>
@@ -137,7 +132,8 @@
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-ibadet" data-realm="ibadet" hidden="until-found">
             <article class="alem-seal" data-kayit="I089-02" data-header="CHAPTER 89 · INWARD WORSHIP · NAWĀFIL" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 2 · chapter 89 · p. 167">
-              <div class="seal-head"><span class="daynum" data-kayit="I089-02">CHAPTER 89 · INWARD WORSHIP · NAWĀFIL</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="I089-02">CHAPTER 89 · INWARD WORSHIP · NAWĀFIL</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="5,68,69,70,71,72,88,89,90">Contemplative passages on the inward meaning of the Basmala, purification, prayer, zakāt, fasting, pilgrimage, sacred roots, nawāfil and obligations.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="I089-02">وفى النفل عبد مخير مختار موصوف بصفة الهية وهى المشيئة فان شاء فعل وان شاء لم يفعل</p>
               <p class="tr-nass" data-kayit="I089-02">&#8220;And in the supererogatory act one is a servant given choice and choosing freely, described by a Divine attribute—namely will (mashīʾa): if he wills, he acts, and if he wills, he does not act.&#8221;</p>
               <p class="cite" data-kayit="I089-02">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 89 · p. 167 · Working translation</p>
@@ -150,7 +146,8 @@
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-esma-hazretleri" data-realm="esma-hazretleri" hidden="until-found">
             <article class="alem-seal" data-kayit="E558-009" data-header="CHAPTER 558 · PRESENCES OF THE NAMES · AL-ʿAZĪZ" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 4 · chapter 558 · p. 206">
-              <div class="seal-head"><span class="daynum" data-kayit="E558-009">CHAPTER 558 · PRESENCES OF THE NAMES · AL-ʿAZĪZ</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="E558-009">CHAPTER 558 · PRESENCES OF THE NAMES · AL-ʿAZĪZ</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="558">Every Divine Name in Chapter 558 presented as an inward presence and linked directly to its Esma page in the app.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="E558-009">الداخل فيها يدعى فى الملأ الاعلى عبد العزيز لم أذق فى كل ما دخلته من الحضرات ذوقا ألذ منه ولا أوقع فى القلب لهذه الحضرة المنع فلها الحدود لا بل لها من الحدود ما يقع به التمييز</p>
               <p class="tr-nass" data-kayit="E558-009">&#8220;Whoever enters it [the Presence of al-ʿAzīz] is called ʿAbd al-ʿAzīz in the Supreme Assembly. Among all the presences I have entered, I have never tasted a spiritual taste sweeter than it or deeper in its impression upon the heart. To this presence belongs inaccessibility (manʿ); hence boundaries belong to it—nay, to it belong those boundaries through which distinction comes to pass.&#8221;</p>
               <p class="cite" data-kayit="E558-009">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 4 · Ch. 558 · p. 206 · Working translation</p>
@@ -163,7 +160,8 @@
           </div>
           <div class="alem-panel" role="tabpanel" aria-labelledby="atab-nefes" data-realm="nefes" hidden="until-found">
             <article class="alem-seal" data-kayit="N198-01" data-header="CHAPTER 198 · BREATH OF THE ALL-MERCIFUL" data-card-cite="al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · part 2 · chapter 198 · p. 391">
-              <div class="seal-head"><span class="daynum" data-kayit="N198-01">CHAPTER 198 · BREATH OF THE ALL-MERCIFUL</span></div>
+              <div class="seal-head"><span class="daynum" data-kayit="N198-01">CHAPTER 198 · BREATH OF THE ALL-MERCIFUL</span><svg class="seal-star" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.2"/></svg></div>
+              <p class="seal-desc" data-bab="198">The order of articulation from chest to lips and the ranks, spheres and Divine Names of all 28 letters, never as fortune-telling.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="N198-01">فجعل له ثمانية وعشرين مقطعا للنفس يظهر فى كل مقطع حرفا معينا ماهو عين الآخر ميزه المقطع مع كونه ليس غير النفس فالعين واحدة من حيث انها نفس وكثيرة من حيث المقاطع</p>
               <p class="tr-nass" data-kayit="N198-01">&#8220;He made for him [the human being, in his speech] twenty-eight places where the breath is cut (maqṭaʿ); in each cut He brings out a particular letter that is not the same as another. What distinguishes it is the cut, though it is nothing other than the breath. So the entity is one in that it is breath, and many in respect of the cuts.&#8221;</p>
               <p class="cite" data-kayit="N198-01">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 198 · p. 391 · Working translation</p>
@@ -176,361 +174,244 @@
           </div>
         </div>
         <div class="alem-cta">
-          <p><strong>Only one tasting sample from each realm is shown here.</strong> All 155 Tirmidhī questions, 47 daily counsels, the 28-letter Breath Map, 22 dream and barzakh passages, 18 inward worship passages across 9 chapters, the 12-stop sequential Path of Stations and all Presences of the Names live free and offline inside the app.</p>
-          <div class="btns">
-            <a class="btn btn-p" href="__IOS__">App Store</a>
-            <a class="btn btn-s" href="__AND__">Google Play</a>
+          <p><strong>Only one tasting sample from each realm is shown here.</strong> All 155 Tirmidhī questions, 47 counsels, the 28-letter Breath Map, 22 dream/barzakh passages, 18 inward worship passages and 12 sequential station stops live free and offline in the app.</p>
+          <div class="btns"><a class="btn btn-p" href="__IOS__">App Store</a><a class="btn btn-s" href="__AND__">Google Play</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · LIVE EXPERIENCE: HYMNS + 1 MINUTE BREATH -->
+<section class="band">
+  <div class="wrap">
+    <p class="over">LISTEN &amp; TRY RIGHT HERE · NO INSTALL NEEDED</p>
+    <h2>Original hymns and one minute of breath.</h2>
+    <div class="exp-grid">
+      <div class="exp-card" id="hymns">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px">
+          <h3>Derûnî Hymns <span class="chip">16 WORKS · ALL FREE</span></h3>
+          <span class="mi">Not a single byte loads until you press play</span>
+        </div>
+        <p class="sm mu" style="margin-top:8px">Six in Turkish, five in English, five in Arabic across six families of work (55:17 total). Available offline inside the app.</p>
+        <div class="tabs" role="group" aria-label="Hymn language">
+          <button class="tab" type="button" data-lang="tr" aria-pressed="false">Türkçe</button>
+          <button class="tab" type="button" data-lang="en" aria-pressed="true">English</button>
+          <button class="tab" type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+        </div>
+        <p id="trkStatus" class="sr-only" role="status" aria-live="polite"></p>
+        <div class="tracks">
+__TRACKS__
+        </div>
+        <div class="vids-mini">
+          <a class="vid" href="https://www.youtube.com/watch?v=533oRMkoA-k" rel="noopener nofollow"><img src="/assets/yt-533oRMkoA-k.webp" width="480" height="270" alt="Cover of Rahmet Yakın video" loading="lazy" decoding="async"><span>Rahmet Yakın · YouTube</span></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=e5rmDotfXLg" rel="noopener nofollow"><img src="/assets/yt-e5rmDotfXLg.webp" width="480" height="270" alt="Cover of Kalbim Sana Yönelir video" loading="lazy" decoding="async"><span>Kalbim Sana Yönelir · YouTube</span></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=KIkyruTHNPU" rel="noopener nofollow"><img src="/assets/yt-KIkyruTHNPU.webp" width="480" height="270" alt="Cover of Anlar Bizi video" loading="lazy" decoding="async"><span>Anlar Bizi (Niyâzî-i Mısrî)</span></a>
+        </div>
+        <nav class="links" aria-label="Derûnî accounts">
+          <a href="https://www.youtube.com/@Deruniapp" rel="noopener">YouTube</a>
+          <a href="https://open.spotify.com/artist/2QThTToZzGgTAy8RZBFgSx" rel="noopener">Spotify</a>
+          <a href="__AM__" rel="noopener">Apple Music</a>
+          <a href="https://www.instagram.com/deruniapp/" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@deruniapp" rel="noopener">TikTok</a>
+        </nav>
+      </div>
+
+      <div class="exp-card breath-card" id="breath">
+        <span class="chip">TRY LIVE · 60 SECONDS</span>
+        <h3>1 Minute Breath</h3>
+        <p class="sm mu">The exact app rhythm: 4 seconds in, 2 held, 4 out.</p>
+        <div class="ring" id="ring">
+          <span class="phase" id="phase" aria-live="polite">1:00</span>
+          <span class="count" id="count" aria-hidden="true"></span>
+        </div>
+        <button class="btn btn-s" id="bBtn" type="button">Begin</button>
+        <div class="done" id="bDone" hidden>
+          <p class="h">You gave a minute to your heart.</p>
+          <p class="mi" style="margin:6px auto 12px">Free inside the app alongside zikr, the Esma Library and all sixteen hymns.</p>
+          <a class="btn btn-p" href="__IOS__">Download the app</a>
+        </div>
+        <p class="mi">Return to your natural breath if uncomfortable. Not a substitute for medical or psychological care (<a href="#scope" style="color:var(--gold)">scope note</a>).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · 21-DAY JOURNEYS (3-TAB COMPACT MAP) -->
+<section id="journeys" class="mapsec">
+  <div class="wrap">
+    <p class="over">DERUNI JOURNEY · 3 PATHS · 21 DAYS</p>
+    <h2>Twenty-one days, three paths. Day one of every path is free.</h2>
+    <p style="margin-top:10px" class="mu">Each day weaves breath, zikr, a dedicated recording, a reflection question and one small step around a single Esma. Missing a day never breaks your path.</p>
+
+    <div class="j-tabs" role="tablist" aria-label="Seven-day journey series">
+      <button class="j-tab" type="button" role="tab" id="jtab-1" data-jpath="p1" aria-selected="true" tabindex="0">7 Days of Stillness</button>
+      <button class="j-tab" type="button" role="tab" id="jtab-2" data-jpath="p2" aria-selected="false" tabindex="-1">7 Days of Evening Calm</button>
+      <button class="j-tab" type="button" role="tab" id="jtab-3" data-jpath="p3" aria-selected="false" tabindex="-1">7 Days of Self-Worth</button>
+    </div>
+
+    <div class="j-layout">
+      <div class="j-panels">
+        <div class="j-panel" role="tabpanel" aria-labelledby="jtab-1" data-jpath="p1">
+          <div class="j-card">
+            <h3>7 Days of Stillness</h3>
+            <p class="psub">From an anxious heart toward safe stillness, one Esma each day.</p>
+            <ol class="days">
+              <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA SALAM</span><p class="ttl">Arrival: Peace</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA HALIM</span><p class="ttl">The Unhurried Heart</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA LATIF</span><p class="ttl">The Language of Gentleness</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA MU'MIN</span><p class="ttl">A Safe Harbor</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA WAKIL</span><p class="ttl">Letting Go</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA QAYYUM</span><p class="ttl">The True Support</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA SALAM</span><p class="ttl">Gathering the Week</p></li>
+            </ol>
+            <div class="j-steps-bar">
+              <span class="mi">5 daily steps:</span>
+              <span class="j-step-pill">01 · 1 min breath</span>
+              <span class="j-step-pill">02 · Zikr (33 / 99)</span>
+              <span class="j-step-pill">03 · Daily audio</span>
+              <span class="j-step-pill">04 · Reflection prompt</span>
+              <span class="j-step-pill">05 · Small step</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-panel" role="tabpanel" aria-labelledby="jtab-2" data-jpath="p2" hidden="until-found">
+          <div class="j-card">
+            <h3>7 Days of Evening Calm and Sleep Preparation</h3>
+            <p class="psub">Entrusting the day and preparing gently for rest.</p>
+            <ol class="days">
+              <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA SALAM</span><p class="ttl">Arriving in Peace</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA HAFIZ</span><p class="ttl">Held Through the Night</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA MUHAYMIN</span><p class="ttl">Watched Over</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA WAKIL</span><p class="ttl">Entrusting Tomorrow</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA RAHMAN</span><p class="ttl">Covered in Mercy</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA LATIF</span><p class="ttl">The Night&#8217;s Gentleness</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA SALAM</span><p class="ttl">Sealing the Week</p></li>
+            </ol>
+            <p class="pnote">Not a treatment for sleep disorders. Consult a health professional for persistent insomnia or daytime impairment.</p>
+          </div>
+        </div>
+
+        <div class="j-panel" role="tabpanel" aria-labelledby="jtab-3" data-jpath="p3" hidden="until-found">
+          <div class="j-card">
+            <h3>7 Days of Self-Worth</h3>
+            <p class="psub">From feeling unworthy toward a gifted inner dignity.</p>
+            <ol class="days">
+              <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA KARIM</span><p class="ttl">A Gifted Worth</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA WADUD</span><p class="ttl">Worthy of Love</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA MU'IZZ</span><p class="ttl">Free of Applause</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA SHAKUR</span><p class="ttl">Small Efforts Seen</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA RAUF</span><p class="ttl">A Softer Inner Voice</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA JALIL</span><p class="ttl">Standing with Dignity</p></li>
+              <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA KARIM</span><p class="ttl">Return: Living Gifted</p></li>
+            </ol>
+            <p class="pnote">On this path worth is spoken of as gifted, never earned.</p>
           </div>
         </div>
       </div>
-      <div class="figw">
-        <div class="phone"><img src="/assets/10-alem-en-620.webp" srcset="/assets/10-alem-en-620.webp 620w, /assets/10-alem-en-900.webp 900w" sizes="(min-width:940px) 276px, 56vw" width="620" height="1342" alt="Deruni Âlem screen: Breath, Counsels, Questions and Presences of the Names" loading="lazy" decoding="async"></div>
-        <p class="cap">Screen: Deruni Âlem · Seven Realms</p>
-      </div>
-    </div>
 
-    <div class="alem-realms">
-      <div class="alem-r" data-bab="198" data-realm-jump="nefes" role="button" tabindex="0">
-        <span class="bab" data-bab="198">CHAPTER 198 · BREATH MAP</span>
-        <h3>The Breath of the All-Merciful &amp; 28 Letters</h3>
-        <p>The order of articulation from the chest to the lips, exploring the ranks, spheres and Divine Names of the 28 letters through the letters of a name, never as fortune-telling or personal judgment.</p>
-        <span class="rcount">In the app: all 28 letters &amp; section texts · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="74,99" data-realm-jump="makamlar" role="button" tabindex="0">
-        <span class="bab" data-bab="74,99">CHAPTERS 74–99 · PATH OF STATIONS</span>
-        <h3>12 Stops from Repentance to Sleep</h3>
-        <p>Each station of conduct paired with the chapter on leaving it: taqwā, scrupulousness, renunciation, silence and vigil. No streaks, no penalties; a missed day simply waits.</p>
-        <span class="rcount">In the app: 12 sequential daily stops · 23 passages · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="73" data-realm-jump="sorular" role="button" tabindex="0">
-        <span class="bab" data-bab="73">CHAPTER 73 · SEALED MIRROR</span>
-        <h3>Seal Your Own Answer First</h3>
-        <p>Before reading Ibn ʿArabī's reply to al-Ḥakīm al-Tirmidhī's questions, you write and seal your own reflection privately on your device.</p>
-        <span class="rcount">In the app: all 155 questions &amp; replies · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="560" data-realm-jump="vasiyetler" role="button" tabindex="0">
-        <span class="bab" data-bab="560">CHAPTER 560 · DAILY COUNSELS</span>
-        <h3>Counsels from the Final Chapter</h3>
-        <p>One page-matched counsel seal each day from the closing chapter of al-Futūḥāt al-Makkiyya.</p>
-        <span class="rcount">In the app: 47 counsel seals · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="558" data-realm-jump="esma-hazretleri" role="button" tabindex="0">
-        <span class="bab" data-bab="558">CHAPTER 558 · PRESENCES OF THE NAMES</span>
-        <h3>Ḥaḍrat al-Asmāʾ</h3>
-        <p>The Divine Names presented as presences and inward courtesy, linked directly into the corresponding Esma pages in the app.</p>
-        <span class="rcount" data-bab="558">In the app: all Chapter 558 presences · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="5,68,69,70,71,72,88,89,90" data-realm-jump="ibadet" role="button" tabindex="0">
-        <span class="bab" data-bab="5,68,69,70,71,72,88,89,90">CHAPTERS 5 · 68–72 · 88–90 · INWARD WORSHIP</span>
-        <h3>Basmala, Purification, Prayer, Fasting, Hajj &amp; Nawāfil</h3>
-        <p>Contemplative passages on the inward meaning of the Basmala, purification, prayer, zakāt, fasting, pilgrimage, sacred roots, nawāfil and obligations.</p>
-        <span class="rcount">In the app: 18 passages across 9 chapters · View sample ↑</span>
-      </div>
-      <div class="alem-r" data-bab="63,188" data-realm-jump="ruya" role="button" tabindex="0">
-        <span class="bab" data-bab="63,188">CHAPTERS 63 · 188 · DREAMS &amp; ISTHMUS</span>
-        <h3>The Imaginal Realm &amp; Glad Tidings</h3>
-        <p>Not a dream-interpretation dictionary, but passages from al-Futūḥāt on sleep, glad tidings and the barzakh.</p>
-        <span class="rcount">In the app: 22 passages across 10 printed pages · View sample ↑</span>
-      </div>
-      <div class="alem-r">
-        <span class="bab">PUBLIC ACCOUNTABILITY</span>
-        <h3>Errata Reporting &amp; Audit Trail</h3>
-        <p>Every card carries a one-tap &#8220;Report erratum&#8221; link so any page or translation note can be reviewed openly.</p>
-        <span class="rcount">Two-pass page reading &amp; open review</span>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div class="phone"><img src="/assets/04-journey-day-en-620.webp" srcset="/assets/04-journey-day-en-620.webp 620w, /assets/04-journey-day-en-900.webp 900w" sizes="(min-width:920px) 250px, 54vw" width="620" height="1348" alt="A Deruni journey day: YA SALAM, five steps and reflection prompt" loading="lazy" decoding="async"></div>
+        <p class="cap">7 Days of Stillness · Day 1 (42 Turkish &amp; English recordings)</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6 · WHAT IS IN THE APP -->
-<section class="rv">
+<!-- 5 · FEATURES & PRIVACY BENTO -->
+<section id="features" class="band">
   <div class="wrap">
-    <h2>Beyond the paths, always at hand</h2>
-    <div class="cards">
-
-      <article class="card c6">
-        <h3>Derûnî Hymns <span class="chip">ALL FREE</span></h3>
-        <p>Sixteen original hymns, six families of work, in three languages. Fifty-five minutes and seventeen seconds. No connection to Premium.</p>
-        <p style="margin-top:14px"><a href="#hymns" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-28);padding-bottom:2px">Listen now ↓</a></p>
+    <p class="over">ALWAYS AT HAND · ON-DEVICE BY DESIGN</p>
+    <h2>Quiet tools and uncompromising privacy.</h2>
+    <div class="bento">
+      <article class="card">
+        <div>
+          <h3>Esma Library <span class="chip">FREE</span></h3>
+          <p style="margin-top:8px">Arabic script, concise meaning, traditional abjad marker, spiritual reflection, &#8220;Mind &amp; Behavior Note&#8221; and Derûnî synthesis. Entirely unlocked.</p>
+        </div>
+        <span class="mi">Abjad is a traditional marker, never a mandatory target.</span>
       </article>
 
-      <article class="card c1">
-        <div class="c1-in">
-          <div>
-            <h3>Esma Library <span class="chip">FREE</span></h3>
-            <p>Discover the beautiful names of Allah. Each entry carries the Arabic script, a short meaning, abjad, a spiritual reflection, a &#8220;Mind &amp; Behavior Note&#8221;, how it works and the Derûnî synthesis. Entirely free — there is no lock here.</p>
-            <p class="mi" style="margin-top:12px">Abjad is a traditional marker, never a target you must reach.</p>
-          </div>
-          <div class="phone crop"><img src="/assets/08-esma-detail-en-620.webp" srcset="/assets/08-esma-detail-en-620.webp 620w, /assets/08-esma-detail-en-900.webp 900w" sizes="(min-width:900px) 200px, 44vw" width="620" height="750" alt="A Deruni Esma entry: YA SALAM, its abjad value and spiritual meaning" loading="lazy" decoding="async"></div>
+      <article class="card">
+        <div>
+          <h3>Zikr &amp; Esma Reflection <span class="chip">UNLIMITED</span></h3>
+          <p style="margin-top:8px">Tactile 33/99 zikr ring with embedded bell, plus unlimited on-device Esma reflection prompts across sixteen inner states.</p>
+        </div>
+        <span class="mi">Runs offline and is never mixed with verbatim Futūḥāt texts.</span>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>12 Guided Reflections <span class="chip">ONE IS FREE</span></h3>
+          <p style="margin-top:8px">Twelve standalone sessions voiced separately in Turkish and English, embedded for offline listening. &#8220;Heart Reset&#8221; is open to all.</p>
+        </div>
+        <span class="mi">Gratitude · Calm Breath · Night Safety · Soft Heart</span>
+      </article>
+
+      <article class="card priv-bento">
+        <div>
+          <h3>What you write stays on your device <span class="chip">NO ACCOUNT · NO COOKIES</span></h3>
+          <p style="margin-top:8px">Deruni has no sign-up, login or email prompt. Everything you write, including your Sealed Mirror reflections, stays on your device by default and can be exported or deleted anytime. This web page carries zero cookies, trackers, external fonts or third-party embeds.</p>
+        </div>
+        <div class="facts">
+          <p class="fact">__TICK__ Analytics off by default</p>
+          <p class="fact">__TICK__ Empty Android permission list</p>
+          <p class="fact">__TICK__ Microphone permission blocked</p>
+          <p class="fact">__TICK__ No ad tracking</p>
         </div>
       </article>
 
-      <article class="card c2">
-        <h3>Zikr <span class="chip">FREE</span></h3>
-        <p>A circle you touch, a target of 33 or 99, a light haptic and a bell embedded in the app. The ring fills as you go.</p>
-        <p class="q">You made time for your heart today. Let the rhythm stay with you.</p>
+      <article class="card" style="justify-content:center;align-items:center;text-align:center">
+        <div class="phone crop" style="width:176px"><img src="/assets/08-esma-detail-en-620.webp" srcset="/assets/08-esma-detail-en-620.webp 620w, /assets/08-esma-detail-en-900.webp 900w" sizes="176px" width="620" height="750" alt="Deruni Esma card: YA SALAM" loading="lazy" decoding="async"></div>
+        <p class="mi"><a href="/privacy.html?lang=en" style="color:var(--gold-soft)">Privacy Policy</a> · <a href="/kvkk.html?lang=en" style="color:var(--gold-soft)">KVKK Notice</a></p>
       </article>
-
-      <article class="card c3">
-        <h3>1 Minute Breath <span class="chip">FREE</span></h3>
-        <p>Sixty seconds. Four seconds in, two held, four out.</p>
-        <p class="q">Slow down your breath and return to your heart.</p>
-      </article>
-
-      <article class="card c4">
-        <h3>Guided Reflections <span class="chip">ONE IS FREE</span></h3>
-        <p>Twelve guided reflections, recorded with original narration for Turkish and English separately. Durations run from 2:17 to 5:21 in Turkish and 2:53 to 7:39 in English. They are embedded in the app and work without a connection. &#8220;Heart Reset&#8221; is open to everyone.</p>
-        <p class="mlist">Heart Reset · Gratitude Flow · Calm Breath · Inner Peace &amp; Soft Heart · Calm in Anxious Moments · Renewal &amp; Inner Vitality · Night Safety &amp; Sleep Transition · Morning Energy &amp; Hope · Heart Softening &amp; Inner Gentleness · Sleep Preparation · Self-Worth &amp; Inner Value · Mind Calming</p>
-      </article>
-
-      <article class="card c5">
-        <h3>Esma Reflection <span class="chip">UNLIMITED &amp; FREE</span></h3>
-        <p>Sixteen states to choose from, or a sentence of your own. In return comes one Esma, one breath and an invitation to reflect, with its traditional/editorial source level stated clearly. Runs entirely on your device with no daily limit.</p>
-        <p class="q">Runs on-device only and is never mixed with verbatim Futūḥāt texts.</p>
-      </article>
-
     </div>
   </div>
 </section>
 
-<!-- 7 · PRIVACY -->
-<section class="priv rv">
+<!-- 6 · WHAT IS FREE & FAQ -->
+<section>
   <div class="wrap">
-    <p class="over">PRIVACY</p>
-    <h2>What you write to your heart stays with you.</h2>
-    <p style="margin-top:20px">Deruni has no account, no sign-up, no login. We do not even ask for an email. There is no server for anything you write to travel to — and because there is no record for us to delete, there is no record for us to leak.</p>
-    <ul class="plist">
-      <li>All data is stored only on your device by default.</li>
-      <li>No personal data is sent to our servers without your permission.</li>
-      <li>You can delete or export all your data at any time.</li>
-    </ul>
-    <div class="facts">
-      <p class="fact">__TICK__ Analytics off by default</p>
-      <p class="fact">__TICK__ Empty Android permission list</p>
-      <p class="fact">__TICK__ Microphone permission blocked</p>
-      <p class="fact">__TICK__ No ad tracking</p>
-    </div>
-    <p class="gs" style="font-family:var(--serif);font-size:19px;line-height:1.6;max-width:62ch">This page behaves the same way: no cookies, no tracking code, no external scripts, no third-party embedded players. The hymns below come from our own server and not a single byte loads until you press play. We even host the video thumbnails here, so opening this page does not announce you to any platform.</p>
-    <p class="links" style="margin-top:26px">
-      <a href="/privacy.html?lang=en">Privacy Policy</a>
-      <a href="/kvkk.html?lang=en">KVKK notice (Türkiye)</a>
-    </p>
-  </div>
-</section>
-
-<!-- 10 · DERÛNÎ HYMNS -->
-<section id="hymns" class="rv band">
-  <div class="wrap">
-    <div class="hymn-top">
-      <div class="hymn-main">
-      <div>
-        <p class="over">HYMNS</p>
-        <h2>Original hymns by Derûnî</h2>
-        <p class="lead" style="margin-top:14px">Original melodies for the heart.</p>
-        <p style="margin-top:22px">Sixteen hymns: six in Turkish, five in English, five in Arabic — six families of work, fifty-five minutes and seventeen seconds in all. All of them are free inside the app, with no tie to Premium. You can listen right here, without installing anything.</p>
-        <p class="mi" style="margin-top:18px">Nothing plays and nothing downloads until you press play. One tap stops it.</p>
-      </div>
-    <div class="tabs" role="group" aria-label="Hymn language">
-      <button class="tab" type="button" data-lang="tr" aria-pressed="false">Türkçe</button>
-      <button class="tab" type="button" data-lang="en" aria-pressed="true">English</button>
-      <button class="tab" type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
-    </div>
-
-    <p id="trkStatus" class="sr-only" role="status" aria-live="polite"></p>
-
-    <div class="tracks">
-    __TRACKS__
-    </div>
-
-    <p class="mi" style="margin-top:20px">The recordings are high quality. If you are on mobile data, the size of each is written beside it.</p>
-      </div>
-      <div class="figw">
-        <div class="phone"><img src="/assets/02-hymns-en-620.webp" srcset="/assets/02-hymns-en-620.webp 620w, /assets/02-hymns-en-900.webp 900w" sizes="(min-width:900px) 268px, 60vw" width="620" height="1348" alt="The Deruni Hymns screen: Turkish, English and Arabic tabs with the track list" loading="lazy" decoding="async"></div>
-        <p class="cap">Screen: Hymns</p>
-      </div>
-    </div>
-
-    <div class="rel">
-      <h3>The releases are ongoing</h3>
-      <p style="margin-top:12px">Derûnî's first release — <span lang="ar" dir="rtl" class="ar" data-ilahi>قل بسم الله وابدأ</span> — came out on Spotify and Apple Music on 28 August; the rest are on their way. The YouTube channel has a &#8220;Derûnî İlahileri&#8221; playlist. If you want to hear all sixteen, the place is the app itself — they are all there and free; each hymn downloads the first time you play it, and opens offline after that.</p>
-      <div class="vids">
-        <a class="vid" href="https://www.youtube.com/watch?v=533oRMkoA-k" rel="noopener nofollow"><img src="/assets/yt-533oRMkoA-k.webp" width="480" height="270" alt="Cover of the Rahmet Yakın music video" loading="lazy" decoding="async"><span>Rahmet Yakın | Derûnî – Yeni Nesil İlahi</span></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=e5rmDotfXLg" rel="noopener nofollow"><img src="/assets/yt-e5rmDotfXLg.webp" width="480" height="270" alt="Cover of the Kalbim Sana Yönelir music video" loading="lazy" decoding="async"><span>Kalbim Sana Yönelir | Derûnî – Yeni Nesil İlahi</span></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=KIkyruTHNPU" rel="noopener nofollow"><img src="/assets/yt-KIkyruTHNPU.webp" width="480" height="270" alt="Cover of the Anlar Bizi music video" loading="lazy" decoding="async"><span>Anlar Bizi — Derûnî | Niyâzî-i Mısrî | Günümüz Türkçesiyle</span></a>
-      </div>
-      <p class="mi">We do not embed the videos; embedded players carry tracking code. The covers are hosted here and simply take you to YouTube if you tap them.</p>
-      <nav class="links" aria-label="Derûnî accounts">
-        <a href="https://www.youtube.com/@Deruniapp" rel="noopener">The Derûnî channel</a>
-        <a href="https://open.spotify.com/artist/2QThTToZzGgTAy8RZBFgSx" rel="noopener">Spotify</a>
-        <a href="__AM__" rel="noopener">Apple Music</a>
-        <a href="https://www.instagram.com/deruniapp/" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@deruniapp" rel="noopener">TikTok</a>
-      </nav>
-    </div>
-
-    <div class="hymn-cta">
-      <p class="invite" style="font-size:clamp(19px,2.6vw,26px)">If a melody stayed with you, all sixteen are waiting in the app — free, and offline once downloaded.</p>
-      <div class="btns" style="justify-content:center">
-        <a class="btn btn-p" href="__IOS__">Download the app</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · THE OPEN PATH MAP -->
-<section class="mapsec rv">
-  <div class="wrap">
-    <p class="over">DERUNI JOURNEY</p>
-    <h2>Twenty-one days, three paths. Nothing hidden.</h2>
-    <p style="margin-top:20px">Seven-day return-to-heart paths that weave breath, zikr and reflection around one Esma each day. Every box below is a real day inside the app, with its own Esma, its own title and its own recording. A day has five steps — one minute of breath, zikr (33 or 99), the day's own recording, a reflection question and one small step.</p>
-
-    <div class="mapinvite">
-      <p class="invite">Every step is an invitation; skip any you wish. A missed day does not break your path — you continue where you left off.</p>
-      <p class="sm mu" style="text-align:center;max-width:62ch;margin:16px auto 0">The repetition counts are optional rhythms inspired by traditional zikr practice — you can move at your own pace without pushing yourself.</p>
-    </div>
-
-    <div class="map">
-      <section class="path" aria-labelledby="p1">
-        <div class="phead">
-        <h3 id="p1">7 Days of Stillness</h3>
-        <p class="psub">From an anxious heart toward safe stillness — one Esma each day.</p>
-        </div>
-        <ol class="days">
-          <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA SALAM</span><p class="ttl">Arrival: Peace</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA HALIM</span><p class="ttl">The Unhurried Heart</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA LATIF</span><p class="ttl">The Language of Gentleness</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA MU'MIN</span><p class="ttl">A Safe Harbor</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA WAKIL</span><p class="ttl">Letting Go</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA QAYYUM</span><p class="ttl">The True Support</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA SALAM</span><p class="ttl">Gathering the Week</p></li>
-        </ol>
-      </section>
-
-      <section class="path" aria-labelledby="p2">
-        <div class="phead">
-        <h3 id="p2">7 Days of Evening Calm and Sleep Preparation</h3>
-        <p class="psub">Entrusting the day and preparing gently for sleep — an evening path.</p>
-        </div>
-        <ol class="days">
-          <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA SALAM</span><p class="ttl">Arriving in Peace</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA HAFIZ</span><p class="ttl">Held Through the Night</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA MUHAYMIN</span><p class="ttl">Watched Over</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA WAKIL</span><p class="ttl">Entrusting Tomorrow</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA RAHMAN</span><p class="ttl">Covered in Mercy</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA LATIF</span><p class="ttl">The Night&#8217;s Gentleness</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA SALAM</span><p class="ttl">Sealing the Week</p></li>
-        </ol>
-        <p class="pnote">This practice is not a treatment for sleep disorders. For persistent insomnia, breathing problems or daytime impairment, please consult a health professional.</p>
-      </section>
-
-      <section class="path" aria-labelledby="p3">
-        <div class="phead">
-        <h3 id="p3">7 Days of Self-Worth</h3>
-        <p class="psub">A path from feeling worthless toward a gifted inner dignity.</p>
-        <p class="pframe">On this path worth is spoken of as something gifted, never something earned.</p>
-        </div>
-        <ol class="days">
-          <li class="day"><div class="top"><span class="daynum">DAY 01</span><span class="chip">FREE</span></div><span class="esma">YA KARIM</span><p class="ttl">A Gifted Worth</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 02</span></div><span class="esma">YA WADUD</span><p class="ttl">Worthy of Love</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 03</span></div><span class="esma">YA MU'IZZ</span><p class="ttl">Free of Applause</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 04</span></div><span class="esma">YA SHAKUR</span><p class="ttl">Small Efforts Seen</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 05</span></div><span class="esma">YA RAUF</span><p class="ttl">A Softer Inner Voice</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA JALIL</span><p class="ttl">Standing with Dignity</p></li>
-          <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA KARIM</span><p class="ttl">Return: Living Gifted</p></li>
-        </ol>
-      </section>
-    </div>
-
-    <div class="measure">
-      <p class="mi">Three paths · twenty-one days · a separate recording for every day · forty-two recordings (Turkish and English) · four hours and twenty-three minutes in total.</p>
-      <p class="emph">Day one of every path is open to everyone — so you can walk three full days the moment you install.</p>
-    </div>
-
-    <!-- 5 · WHAT A DAY LOOKS LIKE -->
-    <div class="sub day-grid">
-    <div>
-      <p class="over">STILLNESS · DAY 01</p>
-      <h2>What a day looks like</h2>
-      <p style="margin-top:20px">Below is day one of the Stillness path — word for word, exactly as it appears in the app. This day is open to everyone.</p>
-      <p style="margin-top:24px"><span class="esma">YA SALAM</span> &nbsp;·&nbsp; <strong>Arrival: Peace</strong></p>
-      <blockquote class="quote">This week traces a path from an anxious heart toward quiet safety. YA SALAM can remind you of a peaceful center amid scattered worries; like the sea after a storm, calm may arrive wave by wave.</blockquote>
-      <ol class="steps">
-        <li><h3>One minute of breath</h3><p>Four seconds in, two seconds held, four seconds out. The same rhythm you tried above.</p></li>
-        <li><h3>Zikr</h3><p>Today's rhythm is 33. A circle you touch, a light haptic and a bell embedded in the app — no internet needed.</p></li>
-        <li><h3>The day's recording</h3><p>Each of the twenty-one days has its own recording, voiced separately in Turkish and English.</p></li>
-        <li><h3>Reflection question</h3><p>In which moments today does your heart feel safe, and in which does it stay on guard?</p></li>
-        <li><h3>A small step</h3><p>If you like, spend a few minutes breathing in for four and out for six, letting your jaw and shoulders soften.</p></li>
-      </ol>
-    </div>
-    <div class="figw">
-      <div class="phone"><img src="/assets/04-journey-day-en-620.webp" srcset="/assets/04-journey-day-en-620.webp 620w, /assets/04-journey-day-en-900.webp 900w" sizes="(min-width:900px) 300px, 56vw" width="620" height="1348" alt="A Deruni journey day: YA SALAM, five steps and a reflection question" loading="lazy" decoding="async"></div>
-      <p class="cap">Screen: 7 Days of Stillness, day one</p>
-    </div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 · WHAT IS FREE -->
-<section class="rv band">
-  <div class="wrap">
-    <h2 style="text-align:center;margin-bottom:40px">What is free, and what is not</h2>
+    <h2 style="text-align:center;margin-bottom:28px">What is free, and what is not</h2>
     <div class="ledger">
       <div class="led free">
         <h3>Free</h3>
         <p class="top">All texts, zikr, hymns and reflections are open to everyone, with no daily quota and no ads.</p>
         <ul>
-          <li>All of Deruni Âlem (al-Futūḥāt al-Makkiyya realms)</li>
-          <li>The entire Esma Library and Zikr counter</li>
-          <li>1 Minute Breath</li>
+          <li>All seven Deruni Âlem (al-Futūḥāt al-Makkiyya) realms</li>
+          <li>The entire Esma Library, Zikr counter and 1 Minute Breath</li>
           <li>All sixteen original hymns (stream &amp; offline download)</li>
-          <li>Unlimited Esma Reflection (no daily limit)</li>
-          <li>The &#8220;Heart Reset&#8221; guided reflection and day one of all three paths</li>
+          <li>Unlimited Esma Reflection, &#8220;Heart Reset&#8221; and day one of all three paths</li>
         </ul>
-        <p class="mi" style="margin-top:18px">There are no ads on the free tier — because ads would require us to track you.</p>
       </div>
       <div class="led">
         <h3>Deruni Audio Archive</h3>
-        <p class="top">An optional subscription opens only the studio-recorded voice archive; no text or hymn is ever locked.</p>
+        <p class="top">An optional subscription unlocks only the studio-recorded voice archive; no text or hymn is ever locked.</p>
         <ul>
-          <li><b>3 Paths · 21-Day Audio Journeys</b><span>Daily studio recordings across three 7-day series (day 1 of each stays free).</span></li>
+          <li><b>3 Paths · 21-Day Audio Journeys</b><span>Studio recordings across three 7-day series (day 1 of each stays free).</span></li>
           <li><b>33 Episodes · 66 Studio Recordings</b><span>21 daily path episodes plus 12 standalone guided sessions in Turkish and English.</span></li>
-          <li><b>Night &amp; Rest Recordings</b><span>Evening calm and sleep-preparation voice recordings.</span></li>
-          <li><b>Offline Voice Playback</b><span>Download archive recordings to listen without a connection.</span></li>
+          <li><b>Night Recordings &amp; Offline Playback</b><span>Download evening calm sessions to listen without a connection.</span></li>
         </ul>
       </div>
     </div>
-    <p class="mi" style="max-width:70ch;margin:28px auto 0;text-align:center">Pricing varies by country and is shown in your store. Subscriptions are managed from your App Store or Google Play account. There is no trial countdown and no &#8220;only X hours left&#8221; pressure.</p>
-    <div class="btns" style="justify-content:center;margin-top:28px">
-      <a class="btn btn-p" href="__IOS__">Download free and begin at day one</a>
+    <p class="mi" style="max-width:68ch;margin:18px auto 0;text-align:center">Pricing varies by country in your store, managed via App Store or Google Play. No countdown timers or pressure prompts.</p>
+    <div class="btns" style="justify-content:center;margin-top:20px">
+      <a class="btn btn-p" href="__IOS__">Download on the App Store</a>
+      <a class="btn btn-s" href="__AND__">Get it on Google Play</a>
     </div>
 
-    <!-- 8b · SSS -->
     <div class="sub" id="sss">
 __FAQ__
     </div>
   </div>
 </section>
 
-<!-- 9 · SCOPE -->
+<!-- 7 · SCOPE -->
 <section class="scope" id="scope">
-  <div class="wrap">
-    <p class="lbl">SCOPE</p>
-    <p>Deruni is not a substitute for medical treatment or psychological therapy. Its content is intended for spiritual support and personal awareness; it makes no claim to diagnose, treat or prevent any condition. If you are struggling seriously, please seek a health professional.</p>
-    <p class="em">In an emergency, call your local emergency number.</p>
-  </div>
-</section>
-
-<!-- 11 · CLOSING -->
-<section class="close rv">
-  <div class="wrap">
-    <h2>Return to your heart.</h2>
-    <p class="lead" style="margin:0 auto">You have seen all twenty-one days. Day one of all three paths is waiting.</p>
-    <p class="mi" style="margin-top:18px">Free · iOS and Android · No account needed</p>
-    <div class="btns">
-      <a class="btn btn-p" href="__IOS__">Download on the App Store</a>
-      <a class="btn btn-s" href="__AND__">Get it on Google Play</a>
-    </div>
-    <p class="mi" style="max-width:62ch">No sign-up, no email, no countdown. Install it, open it, take one minute of breath. If it is not good for you, delete it — no account and no record stays behind.</p>
+  <div class="wrap scope-in">
+    <p><strong style="color:var(--gold)">SCOPE:</strong> Deruni is not a substitute for medical treatment or psychological therapy. Its content supports contemplative reading and personal awareness without diagnosing, treating or preventing any condition.</p>
+    <span class="em">In an emergency, call local emergency services</span>
   </div>
 </section>
 
@@ -541,7 +422,7 @@ __FAQ__
     <div class="fgrid">
       <div class="fcol">
         <p class="fh">DERUNI</p>
-        <p class="mu" style="max-width:28ch">Return to Your Heart. Free for iOS and Android.</p>
+        <p class="mu" style="max-width:32ch">Return to Your Heart. Free, account-free and ad-free for iOS and Android.</p>
       </div>
       <div class="fcol">
         <p class="fh">INFORMATION</p>
@@ -551,7 +432,7 @@ __FAQ__
         <a href="mailto:iletisimderuni@gmail.com">iletisimderuni@gmail.com</a>
       </div>
       <div class="fcol">
-        <p class="fh">DERÛNÎ</p>
+        <p class="fh">ACCOUNTS</p>
         <a href="https://www.youtube.com/@Deruniapp" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/deruniapp/" rel="noopener">Instagram</a>
         <a href="https://www.tiktok.com/@deruniapp" rel="noopener">TikTok</a>
@@ -560,8 +441,8 @@ __FAQ__
       </div>
     </div>
     <div class="fbot">
-      <p>Deruni is not a substitute for medical treatment or psychological therapy. In an emergency, call your local emergency number.</p>
-      <p>Deruni © 2026 · <a href="/" style="color:inherit" hreflang="tr">Türkçe</a> | <a href="/en/" style="color:inherit">English</a></p>
+      <p>Deruni © 2026 · Not a substitute for medical treatment or therapy.</p>
+      <p><a href="/" style="color:inherit" hreflang="tr">Türkçe</a> | <a href="/en/" style="color:inherit">English</a></p>
     </div>
   </div>
 </footer>
@@ -569,7 +450,6 @@ __FAQ__
 <div class="bar" id="bar">
   <div class="wrap">
     <div class="lt">
-      <span class="idle">Deruni · free</span>
       <span class="np">
         <button class="iconbtn" id="npBtn" type="button" aria-label="Pause or play"></button>
         <span class="t" id="npT"></span>

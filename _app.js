@@ -170,6 +170,41 @@
     }
   }
 
+  /* ---- 3c. 21 Günlük Yolculuk 3 Yol Sekmesi ---- */
+  var jTabs = $$(".j-tab");
+  var jPanels = $$(".j-panel");
+  var selectJourney = function(slug, moveFocus){
+    if (!jTabs.length) return;
+    jTabs.forEach(function(t){
+      var on = t.dataset.jpath === slug;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && moveFocus) t.focus({preventScroll:true});
+    });
+    jPanels.forEach(function(p){
+      if (p.dataset.jpath === slug) p.removeAttribute("hidden");
+      else p.setAttribute("hidden", "until-found");
+    });
+  };
+  if (jTabs.length) {
+    jTabs.forEach(function(t, i){
+      t.addEventListener("click", function(){ selectJourney(t.dataset.jpath, false); });
+      t.addEventListener("keydown", function(e){
+        var next = -1;
+        if (e.key === "ArrowRight") next = (i + 1) % jTabs.length;
+        else if (e.key === "ArrowLeft") next = (i - 1 + jTabs.length) % jTabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = jTabs.length - 1;
+        if (next < 0) return;
+        e.preventDefault();
+        selectJourney(jTabs[next].dataset.jpath, true);
+      });
+    });
+    jPanels.forEach(function(p){
+      p.addEventListener("beforematch", function(){ selectJourney(p.dataset.jpath, false); });
+    });
+  }
+
   /* Pano ve görsel kart geri bildirim balonu (ekran okuyucu uyumlu) */
   var tipTimers = new WeakMap();
   var lastTipMsg = "";
@@ -493,10 +528,10 @@
           var tl = $(".tl", r); if (tl) tl.textContent = T.err;
           if (status) status.textContent = r.dataset.title + " — " + T.err;
           cur = null;
-          if (bar) bar.classList.remove("play");
+          if (bar) { bar.classList.remove("play"); document.body.classList.remove("playing"); }
         });
         if (npT) npT.textContent = r.dataset.title + " · Derûnî";
-        if (bar) { bar.classList.add("play"); bar.classList.add("on"); }
+        if (bar) { bar.classList.add("play"); document.body.classList.add("playing"); }
         if ("mediaSession" in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
@@ -539,22 +574,9 @@
     window.addEventListener("pagehide", function(){ au.pause(); });
   }
 
-  /* ---- 6. Alt şerit ---- */
-  var hero = $("#hero");
-  var heroVisible = true;
+  /* ---- 6. Alt şerit (yalnızca ses çalarken görünür) ---- */
   window.syncBar = function(){
     if (!bar) return;
-    bar.classList.toggle("on", !heroVisible || bar.classList.contains("play"));
+    document.body.classList.toggle("playing", bar.classList.contains("play"));
   };
-  if (bar && hero) {
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function(es){
-        es.forEach(function(en){ heroVisible = en.isIntersecting; });
-        window.syncBar();
-      }, {threshold:0}).observe(hero);
-    } else {
-      heroVisible = false;
-      window.syncBar();
-    }
-  }
 })();
