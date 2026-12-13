@@ -22,8 +22,16 @@
   /* ---- 1. Yayınlanmış #tr / #en bağlantıları (YouTube kanalı, TikTok açıklamaları) ----
      Aynı belgede hash değişimi sayfayı yeniden yüklemez; bu yüzden hashchange de dinlenir. */
   var routeHash = function(){
-    if (L === "tr" && location.hash === "#en") { location.replace("/en/"); return true; }
-    if (L === "en" && location.hash === "#tr") { location.replace("/"); return true; }
+    if (L === "tr" && location.hash === "#en") {
+      var p = location.pathname || "/";
+      location.replace(p === "/" ? "/en/" : "/en" + p);
+      return true;
+    }
+    if (L === "en" && location.hash === "#tr") {
+      var p2 = (location.pathname || "/en/").replace(/^\/en(?=\/|$)/, "") || "/";
+      location.replace(p2);
+      return true;
+    }
     return false;
   };
   window.addEventListener("hashchange", routeHash);
@@ -367,7 +375,7 @@
       gapMid = Math.max(30, Math.round(52 * scale));
 
       ctx.direction = "rtl";
-      ctx.font = "400 " + arSize + "px 'SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
+      ctx.font = "400 " + arSize + "px 'Amiri','SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
       arLines = wrapLines(ctx, d.ar, maxTextW);
 
       ctx.direction = "ltr";
@@ -382,7 +390,7 @@
     var startY = availTop + Math.max(0, Math.floor((availH - totalH) / 2));
     ctx.direction = "rtl";
     ctx.fillStyle = "#F4EFE6";
-    ctx.font = "400 " + arSize + "px 'SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
+    ctx.font = "400 " + arSize + "px 'Amiri','SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
     arLines.forEach(function(ln, idx){
       ctx.fillText(ln, W / 2, startY + idx * arLH);
     });
@@ -425,7 +433,7 @@
       var seal = btn.closest(".alem-seal");
       if (!seal) return;
       var d = extractSealData(seal);
-      renderShareCardBlob(d, function(blob){
+      var exportCard = function(){ renderShareCardBlob(d, function(blob){
         if (!blob) { showTip(seal, T.cardFail); return; }
         var fname = "deruni-" + d.id.toLowerCase() + ".png";
         var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -456,7 +464,12 @@
         document.body.removeChild(link);
         setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
         showTip(seal, T.cardSaved);
-      });
+      }); };
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load("400 48px 'Amiri'").then(exportCard, exportCard);
+      } else {
+        exportCard();
+      }
     });
   });
 
@@ -530,12 +543,14 @@
           cur = null;
           if (bar) { bar.classList.remove("play"); document.body.classList.remove("playing"); }
         });
-        if (npT) npT.textContent = r.dataset.title + " · Derûnî";
+        var artistName = r.dataset.artist || "Derûnî";
+        var albumName = r.dataset.album || (L === "en" ? "Derûnî Hymns" : "Derûnî İlahileri");
+        if (npT) npT.textContent = r.dataset.title + " · " + artistName;
         if (bar) { bar.classList.add("play"); document.body.classList.add("playing"); }
         if ("mediaSession" in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
-              title: r.dataset.title, artist: "Derûnî", album: "Derûnî İlahileri",
+              title: r.dataset.title, artist: artistName, album: albumName,
               artwork: [{ src: "/assets/logo-256.webp", sizes: "256x256", type: "image/webp" }]
             });
           } catch (e) {}

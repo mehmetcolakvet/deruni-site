@@ -3,17 +3,129 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://deruni.app/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/"/>
   </url>
   <url>
     <loc>https://deruni.app/en/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/alem/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/alem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/alem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/alem/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/en/alem/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/alem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/alem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/alem/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/vasiyetler/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/vasiyetler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/vasiyetler/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/vasiyetler/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/en/vasiyetler/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/vasiyetler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/vasiyetler/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/vasiyetler/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/sorular/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/sorular/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/sorular/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/sorular/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/en/sorular/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/sorular/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/sorular/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/sorular/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/makamlar/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/makamlar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/makamlar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/makamlar/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/en/makamlar/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/makamlar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/makamlar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/makamlar/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/ruya/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/ruya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/ruya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/ruya/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/en/ruya/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/ruya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/ruya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/ruya/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/ibadet/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/ibadet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/ibadet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/ibadet/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/en/ibadet/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/ibadet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/ibadet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/ibadet/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/esma-hazretleri/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/esma-hazretleri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/esma-hazretleri/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/esma-hazretleri/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/en/esma-hazretleri/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/esma-hazretleri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/esma-hazretleri/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/esma-hazretleri/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/nefes/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/nefes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/nefes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/nefes/"/>
+  </url>
+  <url>
+    <loc>https://deruni.app/en/nefes/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deruni.app/nefes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deruni.app/en/nefes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deruni.app/nefes/"/>
   </url>
   <url><loc>https://deruni.app/privacy.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://deruni.app/terms.html</loc><lastmod>2026-11-28</lastmod></url>

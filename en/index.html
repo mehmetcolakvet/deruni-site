@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deruni — Return to Your Heart · al-Futūḥāt al-Makkiyya, Zikr, Breath &amp; Hymns</title>
-<meta name="description" content="Deruni is a quiet space for page-cited contemplations from Ibn ʿArabī&#x27;s al-Futūḥāt al-Makkiyya, Esmâ-ül Hüsnâ, breath and 16 original hymns. No account, no streaks. Free on iOS and Android.">
+<title>Deruni · Ibn ʿArabī&#x27;s Futūḥāt, Divine Names, Dhikr &amp; Breath</title>
+<meta name="description" content="Deruni: page-cited contemplations from Ibn ʿArabī&#x27;s al-Futūḥāt al-Makkiyya, Divine Names (al-Asmāʾ al-Ḥusnā), dhikr, breath and 16 original hymns. No account, no streaks. Free on iOS and Android.">
 <link rel="canonical" href="https://deruni.app/en/">
 <link rel="alternate" hreflang="tr" href="https://deruni.app/">
 <link rel="alternate" hreflang="en" href="https://deruni.app/en/">
@@ -12,19 +12,19 @@
 <meta property="og:site_name" content="Deruni">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://deruni.app/en/">
-<meta property="og:title" content="Deruni — Return to Your Heart">
-<meta property="og:description" content="What Ibn ʿArabī actually wrote, with its page number. Try the one-minute breath right here and listen to 16 original hymns without installing anything.">
+<meta property="og:title" content="Deruni · Return to Your Heart">
+<meta property="og:description" content="What Ibn ʿArabī actually wrote, with its page number. Try the one-minute breath right here and listen to studio voice sessions and 16 original hymns.">
 <meta property="og:image" content="https://deruni.app/assets/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Deruni — Return to your heart.">
+<meta property="og:image:alt" content="Deruni · Return to your heart.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Deruni — Return to Your Heart">
-<meta name="twitter:description" content="What Ibn ʿArabī actually wrote, with its page number. Try the one-minute breath right here and listen to 16 original hymns without installing anything.">
+<meta name="twitter:title" content="Deruni · Return to Your Heart">
+<meta name="twitter:description" content="What Ibn ʿArabī actually wrote, with its page number. Try the one-minute breath right here and listen to studio voice sessions and 16 original hymns.">
 <meta name="twitter:image" content="https://deruni.app/assets/og-en.png">
-<meta name="twitter:image:alt" content="Deruni — Return to your heart.">
+<meta name="twitter:image:alt" content="Deruni · Return to your heart.">
 <meta name="theme-color" content="#0B1E39">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
@@ -32,6 +32,14 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script>document.documentElement.className+=" js";</script>
 <style>
+@font-face{
+  font-family:"Amiri";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("/assets/fonts/amiri-arabic-400.woff2") format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
 :root{
   --bg:#071120; --band:#0B182D; --card:#0F1E36; --card-lift:#152847; --card-deep:#0A1526;
   --gold:#C5AA78; --gold-soft:#DFCCA4; --gold-bright:#ECD9B2;
@@ -43,7 +51,7 @@
   --w-text:64ch; --w-page:1140px; --w-narrow:760px;
   --serif:ui-serif,Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --arabic:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",serif;
+  --arabic:"Amiri","SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]:not([hidden="until-found"]){display:none!important}
@@ -220,6 +228,30 @@ p{max-width:var(--w-text)}
 .act-btn svg{flex:none}
 .act-tip{font-size:13px;line-height:1.3;color:var(--gold-soft);opacity:0;transition:opacity .18s}
 .act-tip.on{opacity:1}
+.act-link{font-size:13px;font-weight:500;color:var(--gold-soft);text-decoration:none;margin-left:auto;padding:6px 4px;transition:color .18s}
+.act-link:hover{color:var(--gold-bright);text-decoration:underline}
+.gs-link{color:var(--gold-soft);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gs-link:hover{color:var(--gold-bright)}
+
+/* Alt Sayfalar: Menzil Detayı & Tahkik Metodolojisi */
+.sub-hero{padding:clamp(34px,4.5vw,56px) 0 clamp(26px,3.5vw,40px);border-bottom:1px solid var(--border)}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:16px}
+.crumb a{color:var(--gold-soft);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sub-lead{font-size:clamp(16px,1.8vw,18.5px);line-height:1.62;color:var(--muted);max-width:64ch;margin-top:14px}
+.meth-grid{display:grid;gap:16px;margin-top:24px}
+@media(min-width:760px){.meth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.meth-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-l);padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.meth-card h3{font-size:16.5px;color:var(--gold-soft)}
+.meth-card p{font-size:14.5px;line-height:1.62;color:var(--muted);max-width:none}
+.realm-dir{display:grid;gap:12px;margin-top:22px}
+@media(min-width:680px){.realm-dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){.realm-dir{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.realm-link{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:16px 18px;border-radius:var(--r-m);background:var(--card);border:1px solid var(--border);text-decoration:none;transition:border-color .18s,background .18s}
+.realm-link:hover,.realm-link[aria-current="page"]{border-color:var(--gold-32);background:var(--card-lift)}
+.realm-link .rl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.realm-link .rl-name{font:600 15.5px/1.3 var(--sans);color:var(--text)}
+.realm-link .rl-desc{font-size:13.5px;line-height:1.52;color:var(--muted)}
 
 .alem-cta{padding:15px 20px;border-radius:var(--r-l);background:rgba(15,30,54,.8);border:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .alem-cta p{font-size:13.5px;line-height:1.55;color:var(--muted);max-width:54ch}
@@ -249,7 +281,7 @@ p{max-width:var(--w-text)}
 .trk .tl{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .trk .rt{flex:none;text-align:right;direction:ltr;unicode-bidi:isolate}
 .trk .dur{display:block;font-size:13px;font-variant-numeric:tabular-nums}
-.trk .mb{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.trk .mb{display:block;font-size:10.5px;color:var(--muted);opacity:.62;margin-top:1px}
 .trk .prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
 .trk.err{color:var(--muted)}
 .credit{grid-column:1/-1;margin-top:4px}
@@ -294,7 +326,11 @@ p{max-width:var(--w-text)}
 .day{background:rgba(7,17,32,.55);border:1px solid var(--border);border-radius:var(--r-m);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
 .day .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .day .ttl{font-size:14px;line-height:1.3;color:var(--text)}
-.j-steps-bar{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.j-voice{margin-top:16px}
+.led-voice{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair)}
+.voice-trk{background:linear-gradient(90deg,rgba(197,170,120,.11),rgba(7,17,32,.68));border-color:var(--border-soft)}
+.voice-trk:hover{border-color:var(--gold);background:linear-gradient(90deg,rgba(197,170,120,.18),rgba(21,40,71,.92))}
+.j-steps-bar{margin-top:14px;padding-top:14px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .j-step-pill{font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--gold-08);border:1px solid var(--border-soft);color:var(--gold-soft)}
 .pnote{margin-top:12px;font-size:12.5px;color:var(--muted)}
 
@@ -371,7 +407,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
   .ring.run{opacity:.7}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://deruni.app/#app","name":"Deruni","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":["tr","en"],"url":"https://deruni.app/en/","image":"https://deruni.app/assets/og-en.png","description":"Deruni is a quiet space for page-cited contemplations from Ibn ʿArabī's al-Futūḥāt al-Makkiyya, Esmâ-ül Hüsnâ, breath and 16 original hymns. No account, no streaks. Free on iOS and Android.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://deruni.app/#org"},"downloadUrl":["https://apps.apple.com/app/deruni/id6759687639","https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=en"]},{"@type":"Organization","@id":"https://deruni.app/#org","name":"Deruni","alternateName":"Derûnî","url":"https://deruni.app/","logo":"https://deruni.app/assets/apple-touch-icon.png","email":"iletisimderuni@gmail.com","sameAs":["https://www.youtube.com/@Deruniapp","https://www.instagram.com/deruniapp/","https://www.tiktok.com/@deruniapp","https://open.spotify.com/artist/2QThTToZzGgTAy8RZBFgSx","https://music.apple.com/us/artist/der%C3%BBn%C3%AE/6803085837","https://apps.apple.com/app/deruni/id6759687639","https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni"]},{"@type":"WebSite","@id":"https://deruni.app/en/#website","url":"https://deruni.app/en/","name":"Deruni","inLanguage":"en","publisher":{"@id":"https://deruni.app/#org"}},{"@type":"FAQPage","@id":"https://deruni.app/en/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is Deruni free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All of Deruni Âlem (al-Futūḥāt al-Makkiyya realms), Zikr, the 1 Minute Breath, the entire Esma Library, all sixteen original hymns, unlimited Esma reflection, one guided reflection and day one of all three paths are free. The Deruni Audio Archive subscription unlocks only the remaining studio voice recordings (eleven guided reflections and days 2–7 of the three journeys). Pricing varies by country and is shown in your store."}},{"@type":"Question","name":"How are sources presented in Deruni Âlem (al-Futūḥāt al-Makkiyya)?","acceptedAnswer":{"@type":"Answer","text":"Every Arabic passage attributed to Ibn ʿArabī in Deruni Âlem is read from page scans of the public-domain 1329/1911 Cairo edition of al-Futūḥāt al-Makkiyya and shown with its part, chapter and printed page number. Verbatim text, working translation and Deruni's context notes are strictly separated, and the entire section is free."}},{"@type":"Question","name":"Do I need an account, and where does my data go?","acceptedAnswer":{"@type":"Answer","text":"There is no account, no sign-up and no login; you are not even asked for an email. All data is stored only on your device by default. Anonymous usage data is off by default, and you can export or delete everything at any time."}},{"@type":"Question","name":"Does it work without an internet connection?","acceptedAnswer":{"@type":"Answer","text":"Deruni Âlem texts, zikr, breath and the twelve guided reflections are embedded in the app, so they work offline. The journey recordings and the hymns download the first time you play them; after that they open offline too."}},{"@type":"Question","name":"Is Deruni a medical or psychological app?","acceptedAnswer":{"@type":"Answer","text":"No. Deruni is not a substitute for medical treatment or psychological therapy, nor does it make fortune-telling or astrological claims. Its content is intended for contemplative reading and personal awareness; it makes no claim to diagnose, treat or prevent any condition. If you are struggling seriously, please seek a health professional, and in an emergency call your local emergency number."}},{"@type":"Question","name":"What is the Deruni Journey and where do I start?","acceptedAnswer":{"@type":"Answer","text":"There are three paths of seven days each: Stillness, Evening Calm and Sleep Preparation, and Self-Worth — twenty-one days in total. Each day weaves one minute of breath, zikr, the day's own recording, a reflection question and one small step around a single Esma. Day one of every path is open to everyone, so you can walk three full days the moment you install."}},{"@type":"Question","name":"Where can I listen to the hymns?","acceptedAnswer":{"@type":"Answer","text":"All sixteen hymns are free to stream and download offline in the Hymns section of the app. You can also listen here on this page without installing anything. Releases are also rolling out on Spotify, Apple Music and YouTube."}},{"@type":"Question","name":"Which languages does it support?","acceptedAnswer":{"@type":"Answer","text":"The app interface is Turkish and English; Futūḥāt passages appear with their original Arabic and Turkish/English working translations. The guided reflections and journey recordings are voiced separately in both languages. The hymns come in Turkish, English and Arabic."}},{"@type":"Question","name":"Which devices does it run on?","acceptedAnswer":{"@type":"Answer","text":"iOS and Android. It is a free download from the App Store and Google Play."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://deruni.app/#app","name":"Deruni","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":["tr","en"],"url":"https://deruni.app/en/","image":"https://deruni.app/assets/og-en.png","description":"Deruni: page-cited contemplations from Ibn ʿArabī's al-Futūḥāt al-Makkiyya, Divine Names (al-Asmāʾ al-Ḥusnā), dhikr, breath and 16 original hymns. No account, no streaks. Free on iOS and Android.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://deruni.app/#org"},"downloadUrl":["https://apps.apple.com/app/deruni/id6759687639","https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=en"]},{"@type":"Organization","@id":"https://deruni.app/#org","name":"Deruni","alternateName":"Derûnî","url":"https://deruni.app/","logo":"https://deruni.app/assets/apple-touch-icon.png","email":"iletisimderuni@gmail.com","sameAs":["https://www.youtube.com/@Deruniapp","https://www.instagram.com/deruniapp/","https://www.tiktok.com/@deruniapp","https://open.spotify.com/artist/2QThTToZzGgTAy8RZBFgSx","https://music.apple.com/us/artist/der%C3%BBn%C3%AE/6803085837","https://apps.apple.com/app/deruni/id6759687639","https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni"]},{"@type":"WebSite","@id":"https://deruni.app/#website","url":"https://deruni.app/","name":"Deruni","inLanguage":["tr","en"],"publisher":{"@id":"https://deruni.app/#org"}},{"@type":"FAQPage","@id":"https://deruni.app/en/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is Deruni free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All of Deruni Âlem (al-Futūḥāt al-Makkiyya realms), Dhikr (Zikr), the 1 Minute Breath, the entire Divine Names (Esma) Library, all sixteen original hymns, unlimited reflection, one guided reflection and day one of all three paths are free. The Deruni Audio Archive subscription unlocks only the remaining studio voice recordings (eleven guided reflections and days 2–7 of the three journeys). Pricing varies by country and is shown in your store."}},{"@type":"Question","name":"How are sources presented in Deruni Âlem (al-Futūḥāt al-Makkiyya)?","acceptedAnswer":{"@type":"Answer","text":"Every Arabic passage attributed to Ibn ʿArabī in Deruni Âlem is read from page scans of the public-domain 1329/1911 Cairo edition of al-Futūḥāt al-Makkiyya and shown with its part, chapter and printed page number. Verbatim text, working translation and Deruni's context notes are strictly separated, and the entire section is free."}},{"@type":"Question","name":"Do I need an account, and where does my data go?","acceptedAnswer":{"@type":"Answer","text":"There is no account, no sign-up and no login; you are not even asked for an email. All data is stored only on your device by default. Anonymous usage data is off by default, and you can export or delete everything at any time."}},{"@type":"Question","name":"Does it work without an internet connection?","acceptedAnswer":{"@type":"Answer","text":"Deruni Âlem texts, zikr, breath and the twelve guided reflections are embedded in the app, so they work offline. The journey recordings and the hymns download the first time you play them; after that they open offline too."}},{"@type":"Question","name":"Is Deruni a medical or psychological app?","acceptedAnswer":{"@type":"Answer","text":"No. Deruni is not a substitute for medical treatment or psychological therapy, nor does it make fortune-telling or astrological claims. Its content is intended for contemplative reading and personal awareness; it makes no claim to diagnose, treat or prevent any condition. If you are struggling seriously, please seek a health professional, and in an emergency call your local emergency number."}},{"@type":"Question","name":"What is the Deruni Journey and where do I start?","acceptedAnswer":{"@type":"Answer","text":"There are three paths of seven days each: Stillness, Evening Calm and Sleep Preparation, and Self-Worth — twenty-one days in total. Each day weaves one minute of breath, dhikr, the day's own recording, a reflection question and one small step around a single Divine Name (Esma). Day one of every path is open to everyone, so you can walk three full days the moment you install."}},{"@type":"Question","name":"Where can I listen to the hymns?","acceptedAnswer":{"@type":"Answer","text":"All sixteen hymns are free to stream and download offline in the Hymns section of the app. You can also listen here on this page without installing anything. Releases are also rolling out on Spotify, Apple Music and YouTube."}},{"@type":"Question","name":"Which languages does it support?","acceptedAnswer":{"@type":"Answer","text":"The app interface is Turkish and English; Futūḥāt passages appear with their original Arabic and Turkish/English working translations. The guided reflections and journey recordings are voiced separately in both languages. The hymns come in Turkish, English and Arabic."}},{"@type":"Question","name":"Which devices does it run on?","acceptedAnswer":{"@type":"Answer","text":"iOS and Android. It is a free download from the App Store and Google Play."}}]},{"@type":"MusicPlaylist","@id":"https://deruni.app/en/#hymns","name":"Derûnî Hymns","numTracks":16,"isAccessibleForFree":true,"track":[{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_bismillah_tr","name":"Bismillah De, Başla Gönül","inLanguage":"tr","duration":"PT2M58S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_bismillah_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_bismillah_en","name":"Begin With Bismillah","inLanguage":"en","duration":"PT2M26S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_bismillah_en.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_bismillah_ar","name":"قل بسم الله وابدأ","inLanguage":"ar","duration":"PT2M21S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_bismillah_ar.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_rahmet_tr","name":"Rahmet Yakın","inLanguage":"tr","duration":"PT4M24S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_rahmet_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_rahmet_en","name":"Mercy Is Near","inLanguage":"en","duration":"PT3M34S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_rahmet_en.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_rahmet_ar","name":"رحمة ربي قريبة","inLanguage":"ar","duration":"PT3M2S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_rahmet_ar.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_kalbim_tr","name":"Kalbim Sana Yönelir","inLanguage":"tr","duration":"PT4M12S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_kalbim_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_kalbim_en","name":"My Heart Turns to You","inLanguage":"en","duration":"PT3M8S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_kalbim_en.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_kalbim_ar","name":"إليك يعود فؤادي","inLanguage":"ar","duration":"PT3M12S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_kalbim_ar.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_sifa_tr","name":"Şifa Senden, Sabır Senden","inLanguage":"tr","duration":"PT4M38S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_sifa_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_sifa_en","name":"Healing Comes from You","inLanguage":"en","duration":"PT4M19S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_sifa_en.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_sifa_ar","name":"منك الشفاء ومنك الصبر","inLanguage":"ar","duration":"PT3M58S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_sifa_ar.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_yalatif_tr","name":"Ya Latîf, Ya Selâm","inLanguage":"tr","duration":"PT3M12S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_yalatif_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_yalatif_en","name":"Ya Latif, Ya Salam","inLanguage":"en","duration":"PT3M42S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_yalatif_en.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_yalatif_ar","name":"يا سلام، يا لطيف","inLanguage":"ar","duration":"PT3M32S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_yalatif_ar.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_anlar_tr","name":"Anlar Bizi","inLanguage":"tr","duration":"PT2M39S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_anlar_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true,"lyricist":{"@type":"Person","name":"Niyâzî-i Mısrî"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -398,18 +434,18 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     <div>
       <p class="over">iOS AND ANDROID · FREE · NO ACCOUNT</p>
       <h1>Return to your heart.</h1>
-      <p class="lead">A quiet space for page-cited contemplations from Ibn ʿArabī's al-Futūḥāt al-Makkiyya, Esmâ-ül Hüsnâ, one minute of breath and sixteen original hymns. No streak counters, no sign-up.</p>
+      <p class="lead">A quiet space for page-cited contemplations from Ibn ʿArabī's al-Futūḥāt al-Makkiyya, the Divine Names (al-Asmāʾ al-Ḥusnā), dhikr, one minute of breath and sixteen original hymns. No streak counters, no sign-up.</p>
       <div class="hero-pillars">
         <a class="pillar" href="#alem"><b>7 Futūḥāt Realms</b><span>1329 Cairo page-cited</span></a>
         <a class="pillar" href="#journeys"><b>21-Day Journeys</b><span>Three 7-day paths</span></a>
         <a class="pillar" href="#hymns"><b>16 Original Hymns</b><span>Voiced in 3 languages</span></a>
-        <a class="pillar" href="#features"><b>Esma &amp; Zikr</b><span>All open, zero ads</span></a>
+        <a class="pillar" href="#features"><b>Divine Names &amp; Dhikr</b><span>All open, zero ads</span></a>
       </div>
       <div class="btns" id="install">
         <a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">Download on the App Store</a>
         <a class="btn btn-s" href="https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=en">Get it on Google Play</a>
       </div>
-      <p class="trust">No account needed. Nothing you write about your heart leaves your device, and core features work offline.</p>
+      <p class="trust">No account needed. Nothing you write ever leaves your device, and because there is no record for us to delete, there is no record for us to leak.</p>
     </div>
     <div class="hero-stage">
       <div class="hero-arch"><svg viewBox="0 0 360 460" fill="none" aria-hidden="true"><path d="M36 440V200C36 108 100 32 180 18C260 32 324 108 324 200V440" stroke="rgba(197,170,120,0.22)" stroke-width="1.2"/><path d="M62 440V206C62 126 114 60 180 46C246 60 298 126 298 206V440" stroke="rgba(197,170,120,0.13)" stroke-width="1"/><circle cx="180" cy="128" r="24" stroke="rgba(197,170,120,0.18)" stroke-width="1"/></svg></div>
@@ -434,7 +470,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
         <p style="margin-top:12px" class="mu">Unlike unverified quotes circulating online, every Arabic passage is read through two passes from page scans of the public-domain <strong>1329/1911 Cairo edition</strong>. Verbatim text, working translation and context notes are strictly separated.</p>
       </div>
       <div class="alem-badge-box">
-        <strong>Public Accountability &amp; Audit Trail:</strong> Select any of the seven realms on the left to read a sample, download a 9:16 card or copy with its page citation. Every card in the app carries a one-tap &#8220;Report erratum&#8221; link.
+        <strong>Public Accountability &amp; Audit Trail:</strong> Select any of the seven realms on the left to read a sample, download a 9:16 card or copy with its page citation. Arabic passages preserve the historical orthography of the 1329 Cairo print (such as <span lang="ar" dir="rtl">فى، الذى، لايكون</span>). Every card in the app carries a one-tap &#8220;Report erratum&#8221; link. <a class="gs-link" href="/en/alem/">Methodology &amp; 7 realms index →</a>
       </div>
     </div>
     <div class="alem-desk">
@@ -460,6 +496,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Copy cited text</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/en/vasiyetler/">Realm page →</a>
               </div>
             </article>
           </div>
@@ -469,12 +506,13 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <p class="seal-desc" data-bab="73">Across al-Ḥakīm al-Tirmidhī's 155 questions, you seal your own reflection privately on your device before Ibn ʿArabī's reply opens.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="S073-131">ما رأس أسمائه الذى استوجب منه جميع الأسماء</p>
               <p class="tr-nass" data-kayit="S073-131">&#8220;What is the head of His [God’s] names, from which all the names are necessitated?&#8221;</p>
-              <p class="seal-note" data-kayit="S073-131">In the app, you seal your own answer on your device first before the Shaykh's reply opens.</p>
+              <p class="seal-note" data-kayit="S073-131">Your sealed answer never leaves your device and appears side by side once Ibn ʿArabī's reply opens.</p>
               <p class="cite" data-kayit="S073-131">Al-Ḥakīm al-Tirmidhī's question · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 73 · p. 120 · Working translation</p>
               <div class="seal-actions">
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Copy cited text</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/en/sorular/">Realm page →</a>
               </div>
             </article>
           </div>
@@ -489,6 +527,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Copy cited text</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/en/makamlar/">Realm page →</a>
               </div>
             </article>
           </div>
@@ -503,6 +542,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Copy cited text</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/en/ruya/">Realm page →</a>
               </div>
             </article>
           </div>
@@ -512,11 +552,13 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <p class="seal-desc" data-bab="5,68,69,70,71,72,88,89,90">Contemplative passages on the inward meaning of the Basmala, purification, prayer, zakāt, fasting, pilgrimage, sacred roots, nawāfil and obligations.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="I089-02">وفى النفل عبد مخير مختار موصوف بصفة الهية وهى المشيئة فان شاء فعل وان شاء لم يفعل</p>
               <p class="tr-nass" data-kayit="I089-02">&#8220;And in the supererogatory act one is a servant given choice and choosing freely, described by a Divine attribute—namely will (mashīʾa): if he wills, he acts, and if he wills, he does not act.&#8221;</p>
+              <p class="seal-note" data-kayit="I089-02">Context note: Across Chapters 89 and 90, Ibn ʿArabī contrasts obligatory worship owed by the servant with voluntary (nawāfil) devotion left to free choice, without replacing legal rulings (fiqh).</p>
               <p class="cite" data-kayit="I089-02">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 89 · p. 167 · Working translation</p>
               <div class="seal-actions">
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Copy cited text</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/en/ibadet/">Realm page →</a>
               </div>
             </article>
           </div>
@@ -531,6 +573,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Copy cited text</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/en/esma-hazretleri/">Realm page →</a>
               </div>
             </article>
           </div>
@@ -540,11 +583,13 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <p class="seal-desc" data-bab="198">The order of articulation from chest to lips and the ranks, spheres and Divine Names of all 28 letters, never as fortune-telling.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="N198-01">فجعل له ثمانية وعشرين مقطعا للنفس يظهر فى كل مقطع حرفا معينا ماهو عين الآخر ميزه المقطع مع كونه ليس غير النفس فالعين واحدة من حيث انها نفس وكثيرة من حيث المقاطع</p>
               <p class="tr-nass" data-kayit="N198-01">&#8220;He made for him [the human being, in his speech] twenty-eight places where the breath is cut (maqṭaʿ); in each cut He brings out a particular letter that is not the same as another. What distinguishes it is the cut, though it is nothing other than the breath. So the entity is one in that it is breath, and many in respect of the cuts.&#8221;</p>
+              <p class="seal-note" data-kayit="N198-01">In the app's Breath Map, every name sharing the same letters displays the exact same classical table, never a personal reading or fortune.</p>
               <p class="cite" data-kayit="N198-01">Muḥyī al-Dīn Ibn ʿArabī · al-Futūḥāt al-Makkiyya · 1329/1911 Cairo · Part 2 · Ch. 198 · p. 391 · Working translation</p>
               <div class="seal-actions">
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Download 9:16 card</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Copy cited text</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/en/nefes/">Realm page →</a>
               </div>
             </article>
           </div>
@@ -563,7 +608,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
   <div class="wrap">
     <p class="over">DERUNI JOURNEY · 3 PATHS · 21 DAYS</p>
     <h2>Twenty-one days, three paths. Day one of every path is free.</h2>
-    <p style="margin-top:10px" class="mu">Each day weaves breath, zikr, a dedicated recording, a reflection question and one small step around a single Esma. Missing a day never breaks your path.</p>
+    <p style="margin-top:10px" class="mu">Each day weaves breath, dhikr (zikr), a dedicated recording, a reflection question and one small step around a single Divine Name (Esma). Missing a day never breaks your path.</p>
 
     <div class="j-tabs" role="tablist" aria-label="Seven-day journey series">
       <button class="j-tab" type="button" role="tab" id="jtab-1" data-jpath="p1" aria-selected="true" tabindex="0">7 Days of Stillness</button>
@@ -586,6 +631,14 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA QAYYUM</span><p class="ttl">The True Support</p></li>
               <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA SALAM</span><p class="ttl">Gathering the Week</p></li>
             </ol>
+            <div class="j-voice">
+              <button class="trk voice-trk" type="button" data-src="https://deruni.vetkriter.com/audio/journey_sukunet_day1_en.mp3" data-title="7 Days of Stillness · Day 1 (Ya Salam)" data-artist="Deruni Audio Archive" data-album="Deruni Audio Archive" aria-label="7 Days of Stillness · Day 1 (Ya Salam), Deruni Audio Archive, 7 minutes 13 seconds, play" aria-pressed="false">
+  <span class="pb" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1v10l9-5z" fill="currentColor"/></svg></span>
+  <span class="meta"><span class="tt">7 Days of Stillness · Day 1 (Ya Salam)</span><span class="tl">Studio voice · Listen to the free Day 1 session</span></span>
+  <span class="rt"><span class="dur">7:13</span><span class="mb">≈6.6 MB</span></span>
+  <span class="prog" aria-hidden="true"></span>
+</button>
+            </div>
             <div class="j-steps-bar">
               <span class="mi">5 daily steps:</span>
               <span class="j-step-pill">01 · 1 min breath</span>
@@ -610,6 +663,14 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA LATIF</span><p class="ttl">The Night&#8217;s Gentleness</p></li>
               <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA SALAM</span><p class="ttl">Sealing the Week</p></li>
             </ol>
+            <div class="j-voice">
+              <button class="trk voice-trk" type="button" data-src="https://deruni.vetkriter.com/audio/journey_uykuya_gecis_day1_en.mp3" data-title="Evening Calm · Day 1 (Ya Salam)" data-artist="Deruni Audio Archive" data-album="Deruni Audio Archive" aria-label="Evening Calm · Day 1 (Ya Salam), Deruni Audio Archive, 6 minutes 57 seconds, play" aria-pressed="false">
+  <span class="pb" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1v10l9-5z" fill="currentColor"/></svg></span>
+  <span class="meta"><span class="tt">Evening Calm · Day 1 (Ya Salam)</span><span class="tl">Studio voice · Listen to the free evening session</span></span>
+  <span class="rt"><span class="dur">6:57</span><span class="mb">≈6.4 MB</span></span>
+  <span class="prog" aria-hidden="true"></span>
+</button>
+            </div>
             <p class="pnote">Not a treatment for sleep disorders. Consult a health professional for persistent insomnia or daytime impairment.</p>
           </div>
         </div>
@@ -627,6 +688,14 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <li class="day"><div class="top"><span class="daynum">DAY 06</span></div><span class="esma">YA JALIL</span><p class="ttl">Standing with Dignity</p></li>
               <li class="day"><div class="top"><span class="daynum">DAY 07</span></div><span class="esma">YA KARIM</span><p class="ttl">Return: Living Gifted</p></li>
             </ol>
+            <div class="j-voice">
+              <button class="trk voice-trk" type="button" data-src="https://deruni.vetkriter.com/audio/journey_oz_deger_day1_en.mp3" data-title="7 Days of Self-Worth · Day 1 (Ya Karim)" data-artist="Deruni Audio Archive" data-album="Deruni Audio Archive" aria-label="7 Days of Self-Worth · Day 1 (Ya Karim), Deruni Audio Archive, 6 minutes 54 seconds, play" aria-pressed="false">
+  <span class="pb" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1v10l9-5z" fill="currentColor"/></svg></span>
+  <span class="meta"><span class="tt">7 Days of Self-Worth · Day 1 (Ya Karim)</span><span class="tl">Studio voice · Listen to the free Day 1 session</span></span>
+  <span class="rt"><span class="dur">6:54</span><span class="mb">≈6.3 MB</span></span>
+  <span class="prog" aria-hidden="true"></span>
+</button>
+            </div>
             <p class="pnote">On this path worth is spoken of as gifted, never earned.</p>
           </div>
         </div>
@@ -651,7 +720,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
           <h3>Derûnî Hymns <span class="chip">16 WORKS · ALL FREE</span></h3>
           <span class="mi">Not a single byte loads until you press play</span>
         </div>
-        <p class="sm mu" style="margin-top:8px">Six in Turkish, five in English, five in Arabic across six families of work (55:17 total). Available offline inside the app.</p>
+        <p class="sm mu" style="margin-top:8px">Six in Turkish, five in English, five in Arabic across six original compositions (55:17 total). Available offline inside the app.</p>
         <div class="tabs" role="group" aria-label="Hymn language">
           <button class="tab" type="button" data-lang="tr" aria-pressed="false">Türkçe</button>
           <button class="tab" type="button" data-lang="en" aria-pressed="true">English</button>
@@ -776,10 +845,11 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     </div>
         </div>
         <div class="vids-mini">
-          <a class="vid" href="https://www.youtube.com/watch?v=533oRMkoA-k" rel="noopener nofollow"><img src="/assets/yt-533oRMkoA-k.webp" width="480" height="270" alt="Cover of Rahmet Yakın video" loading="lazy" decoding="async"><span>Rahmet Yakın · YouTube</span></a>
-          <a class="vid" href="https://www.youtube.com/watch?v=e5rmDotfXLg" rel="noopener nofollow"><img src="/assets/yt-e5rmDotfXLg.webp" width="480" height="270" alt="Cover of Kalbim Sana Yönelir video" loading="lazy" decoding="async"><span>Kalbim Sana Yönelir · YouTube</span></a>
-          <a class="vid" href="https://www.youtube.com/watch?v=KIkyruTHNPU" rel="noopener nofollow"><img src="/assets/yt-KIkyruTHNPU.webp" width="480" height="270" alt="Cover of Anlar Bizi video" loading="lazy" decoding="async"><span>Anlar Bizi (Niyâzî-i Mısrî)</span></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=533oRMkoA-k" rel="noopener nofollow"><img src="/assets/yt-533oRMkoA-k.webp" width="480" height="270" alt="Cover of Rahmet Yakın (Mercy Is Near) video" loading="lazy" decoding="async"><span>Rahmet Yakın (Mercy Is Near) · YouTube</span></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=e5rmDotfXLg" rel="noopener nofollow"><img src="/assets/yt-e5rmDotfXLg.webp" width="480" height="270" alt="Cover of Kalbim Sana Yönelir (My Heart Turns to You) video" loading="lazy" decoding="async"><span>Kalbim Sana Yönelir (My Heart Turns to You) · YouTube</span></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=KIkyruTHNPU" rel="noopener nofollow"><img src="/assets/yt-KIkyruTHNPU.webp" width="480" height="270" alt="Cover of Anlar Bizi (Niyâzî-i Mısrî) video" loading="lazy" decoding="async"><span>Anlar Bizi · Niyâzî-i Mısrî (Turkish)</span></a>
         </div>
+        <p class="mi" style="margin-top:8px">We do not embed video players, because embedded players carry tracking code.</p>
         <nav class="links" aria-label="Derûnî accounts">
           <a href="https://www.youtube.com/@Deruniapp" rel="noopener">YouTube</a>
           <a href="https://open.spotify.com/artist/2QThTToZzGgTAy8RZBFgSx" rel="noopener">Spotify</a>
@@ -800,7 +870,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
         <button class="btn btn-s" id="bBtn" type="button">Begin</button>
         <div class="done" id="bDone" hidden>
           <p class="h">You gave a minute to your heart.</p>
-          <p class="mi" style="margin:6px auto 12px">Free inside the app alongside zikr, the Esma Library and all sixteen hymns.</p>
+          <p class="mi" style="margin:6px auto 12px">Free inside the app alongside dhikr, the Divine Names Library and all sixteen hymns.</p>
           <a class="btn btn-p" href="https://apps.apple.com/app/deruni/id6759687639">Download the app</a>
         </div>
         <p class="mi">Return to your natural breath if uncomfortable. Not a substitute for medical or psychological care (<a href="#scope" style="color:var(--gold)">scope note</a>).</p>
@@ -817,16 +887,16 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     <div class="bento">
       <article class="card">
         <div>
-          <h3>Esma Library <span class="chip">FREE</span></h3>
-          <p style="margin-top:8px">Arabic script, concise meaning, traditional abjad marker, spiritual reflection, &#8220;Mind &amp; Behavior Note&#8221; and Derûnî synthesis. Entirely unlocked.</p>
+          <h3>Divine Names (Esma) Library <span class="chip">FREE</span></h3>
+          <p style="margin-top:8px">Arabic script, concise meaning, traditional abjad (letter-number value) marker, spiritual reflection, &#8220;Mind &amp; Behavior Note&#8221; and Deruni synthesis. Entirely unlocked.</p>
         </div>
-        <span class="mi">Abjad is a traditional marker, never a mandatory target.</span>
+        <span class="mi">Abjad (traditional letter-number value) is a historical marker, never a mandatory target.</span>
       </article>
 
       <article class="card">
         <div>
-          <h3>Zikr &amp; Esma Reflection <span class="chip">UNLIMITED</span></h3>
-          <p style="margin-top:8px">Tactile 33/99 zikr ring with embedded bell, plus unlimited on-device Esma reflection prompts across sixteen inner states.</p>
+          <h3>Dhikr (Zikr) &amp; Reflection <span class="chip">UNLIMITED</span></h3>
+          <p style="margin-top:8px">Tactile 33/99 dhikr ring with embedded bell, plus unlimited on-device Divine Name reflection prompts across sixteen inner states.</p>
         </div>
         <span class="mi">Runs offline and is never mixed with verbatim Futūḥāt texts.</span>
       </article>
@@ -867,10 +937,10 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     <div class="ledger">
       <div class="led free">
         <h3>Free</h3>
-        <p class="top">All texts, zikr, hymns and reflections are open to everyone, with no daily quota and no ads.</p>
+        <p class="top">All texts, dhikr, hymns and reflections are open to everyone. There are no ads on the free tier, because ads would require us to track you.</p>
         <ul>
           <li>All seven Deruni Âlem (al-Futūḥāt al-Makkiyya) realms</li>
-          <li>The entire Esma Library, Zikr counter and 1 Minute Breath</li>
+          <li>The entire Divine Names (Esma) Library, Dhikr counter and 1 Minute Breath</li>
           <li>All sixteen original hymns (stream &amp; offline download)</li>
           <li>Unlimited Esma Reflection, &#8220;Heart Reset&#8221; and day one of all three paths</li>
         </ul>
@@ -883,6 +953,14 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
           <li><b>33 Episodes · 66 Studio Recordings</b><span>21 daily path episodes plus 12 standalone guided sessions in Turkish and English.</span></li>
           <li><b>Night Recordings &amp; Offline Playback</b><span>Download evening calm sessions to listen without a connection.</span></li>
         </ul>
+        <div class="led-voice">
+          <button class="trk voice-trk" type="button" data-src="https://deruni.vetkriter.com/audio/journey_sukunet_day1_en.mp3" data-title="7 Days of Stillness · Day 1 (Ya Salam)" data-artist="Deruni Audio Archive" data-album="Deruni Audio Archive" aria-label="7 Days of Stillness · Day 1 (Ya Salam), Deruni Audio Archive, 7 minutes 13 seconds, play" aria-pressed="false">
+  <span class="pb" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1v10l9-5z" fill="currentColor"/></svg></span>
+  <span class="meta"><span class="tt">7 Days of Stillness · Day 1 (Ya Salam)</span><span class="tl">Studio voice sample · Zero bytes load until you press play</span></span>
+  <span class="rt"><span class="dur">7:13</span><span class="mb">≈6.6 MB</span></span>
+  <span class="prog" aria-hidden="true"></span>
+</button>
+        </div>
       </div>
     </div>
     <p class="mi" style="max-width:68ch;margin:18px auto 0;text-align:center">Pricing varies by country in your store, managed via App Store or Google Play. No countdown timers or pressure prompts.</p>
@@ -896,7 +974,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     <div class="faqs">
       <details class="faq">
         <summary><h3>Is Deruni free?</h3></summary>
-        <p>Yes. All of Deruni Âlem (al-Futūḥāt al-Makkiyya realms), Zikr, the 1 Minute Breath, the entire Esma Library, all sixteen original hymns, unlimited Esma reflection, one guided reflection and day one of all three paths are free. The Deruni Audio Archive subscription unlocks only the remaining studio voice recordings (eleven guided reflections and days 2–7 of the three journeys). Pricing varies by country and is shown in your store.</p>
+        <p>Yes. All of Deruni Âlem (al-Futūḥāt al-Makkiyya realms), Dhikr (Zikr), the 1 Minute Breath, the entire Divine Names (Esma) Library, all sixteen original hymns, unlimited reflection, one guided reflection and day one of all three paths are free. The Deruni Audio Archive subscription unlocks only the remaining studio voice recordings (eleven guided reflections and days 2–7 of the three journeys). Pricing varies by country and is shown in your store.</p>
       </details>
       <details class="faq">
         <summary><h3>How are sources presented in Deruni Âlem (al-Futūḥāt al-Makkiyya)?</h3></summary>
@@ -916,7 +994,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
       </details>
       <details class="faq">
         <summary><h3>What is the Deruni Journey and where do I start?</h3></summary>
-        <p>There are three paths of seven days each: Stillness, Evening Calm and Sleep Preparation, and Self-Worth — twenty-one days in total. Each day weaves one minute of breath, zikr, the day&#x27;s own recording, a reflection question and one small step around a single Esma. Day one of every path is open to everyone, so you can walk three full days the moment you install.</p>
+        <p>There are three paths of seven days each: Stillness, Evening Calm and Sleep Preparation, and Self-Worth — twenty-one days in total. Each day weaves one minute of breath, dhikr, the day&#x27;s own recording, a reflection question and one small step around a single Divine Name (Esma). Day one of every path is open to everyone, so you can walk three full days the moment you install.</p>
       </details>
       <details class="faq">
         <summary><h3>Where can I listen to the hymns?</h3></summary>
@@ -949,11 +1027,12 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
   <div class="wrap">
     <div class="fgrid">
       <div class="fcol">
-        <p class="fh">DERUNI</p>
+        <p class="fh">DERÛNÎ</p>
         <p class="mu" style="max-width:32ch">Return to Your Heart. Free, account-free and ad-free for iOS and Android.</p>
       </div>
       <div class="fcol">
         <p class="fh">INFORMATION</p>
+        <a href="/en/alem/">Methodology &amp; 7 Realms</a>
         <a href="/privacy.html?lang=en">Privacy Policy</a>
         <a href="/terms.html?lang=en">Terms of Use</a>
         <a href="/kvkk.html?lang=en">KVKK notice (Türkiye)</a>
@@ -969,7 +1048,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
       </div>
     </div>
     <div class="fbot">
-      <p>Deruni © 2026 · Not a substitute for medical treatment or therapy.</p>
+      <p>Deruni © 2026 · Return to Your Heart</p>
       <p><a href="/" style="color:inherit" hreflang="tr">Türkçe</a> | <a href="/en/" style="color:inherit">English</a></p>
     </div>
   </div>
@@ -1019,8 +1098,16 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
   /* ---- 1. Yayınlanmış #tr / #en bağlantıları (YouTube kanalı, TikTok açıklamaları) ----
      Aynı belgede hash değişimi sayfayı yeniden yüklemez; bu yüzden hashchange de dinlenir. */
   var routeHash = function(){
-    if (L === "tr" && location.hash === "#en") { location.replace("/en/"); return true; }
-    if (L === "en" && location.hash === "#tr") { location.replace("/"); return true; }
+    if (L === "tr" && location.hash === "#en") {
+      var p = location.pathname || "/";
+      location.replace(p === "/" ? "/en/" : "/en" + p);
+      return true;
+    }
+    if (L === "en" && location.hash === "#tr") {
+      var p2 = (location.pathname || "/en/").replace(/^\/en(?=\/|$)/, "") || "/";
+      location.replace(p2);
+      return true;
+    }
     return false;
   };
   window.addEventListener("hashchange", routeHash);
@@ -1364,7 +1451,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
       gapMid = Math.max(30, Math.round(52 * scale));
 
       ctx.direction = "rtl";
-      ctx.font = "400 " + arSize + "px 'SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
+      ctx.font = "400 " + arSize + "px 'Amiri','SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
       arLines = wrapLines(ctx, d.ar, maxTextW);
 
       ctx.direction = "ltr";
@@ -1379,7 +1466,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     var startY = availTop + Math.max(0, Math.floor((availH - totalH) / 2));
     ctx.direction = "rtl";
     ctx.fillStyle = "#F4EFE6";
-    ctx.font = "400 " + arSize + "px 'SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
+    ctx.font = "400 " + arSize + "px 'Amiri','SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
     arLines.forEach(function(ln, idx){
       ctx.fillText(ln, W / 2, startY + idx * arLH);
     });
@@ -1422,7 +1509,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
       var seal = btn.closest(".alem-seal");
       if (!seal) return;
       var d = extractSealData(seal);
-      renderShareCardBlob(d, function(blob){
+      var exportCard = function(){ renderShareCardBlob(d, function(blob){
         if (!blob) { showTip(seal, T.cardFail); return; }
         var fname = "deruni-" + d.id.toLowerCase() + ".png";
         var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -1453,7 +1540,12 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
         document.body.removeChild(link);
         setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
         showTip(seal, T.cardSaved);
-      });
+      }); };
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load("400 48px 'Amiri'").then(exportCard, exportCard);
+      } else {
+        exportCard();
+      }
     });
   });
 
@@ -1527,12 +1619,14 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
           cur = null;
           if (bar) { bar.classList.remove("play"); document.body.classList.remove("playing"); }
         });
-        if (npT) npT.textContent = r.dataset.title + " · Derûnî";
+        var artistName = r.dataset.artist || "Derûnî";
+        var albumName = r.dataset.album || (L === "en" ? "Derûnî Hymns" : "Derûnî İlahileri");
+        if (npT) npT.textContent = r.dataset.title + " · " + artistName;
         if (bar) { bar.classList.add("play"); document.body.classList.add("playing"); }
         if ("mediaSession" in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
-              title: r.dataset.title, artist: "Derûnî", album: "Derûnî İlahileri",
+              title: r.dataset.title, artist: artistName, album: albumName,
               artwork: [{ src: "/assets/logo-256.webp", sizes: "256x256", type: "image/webp" }]
             });
           } catch (e) {}

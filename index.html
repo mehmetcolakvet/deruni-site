@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deruni — Kalbine Dönüş · Fütûhât-ı Mekkiyye, Zikir, Nefes ve İlahiler</title>
-<meta name="description" content="Deruni; İbnü&#x27;l-Arabî&#x27;nin Fütûhât-ı Mekkiyye&#x27;sinden sayfa numarasıyla tefekkür menzilleri, Esmâ-ül Hüsnâ, nefes ve 16 özgün ilahi için sade bir alan. Hesap yok, seri baskısı yok. iOS ve Android&#x27;de ücretsiz.">
+<title>Deruni · Fütûhât-ı Mekkiyye, Esmâ-i Hüsnâ, Zikir ve Nefes</title>
+<meta name="description" content="Deruni: İbnü&#x27;l-Arabî&#x27;nin Fütûhât-ı Mekkiyye&#x27;sinden sayfa numarasıyla tefekkür menzilleri, Esmâ-i Hüsnâ, zikir, nefes ve 16 özgün ilahi. Hesap yok, seri baskısı yok. iOS ve Android&#x27;de ücretsiz.">
 <link rel="canonical" href="https://deruni.app/">
 <link rel="alternate" hreflang="tr" href="https://deruni.app/">
 <link rel="alternate" hreflang="en" href="https://deruni.app/en/">
@@ -12,19 +12,19 @@
 <meta property="og:site_name" content="Deruni">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://deruni.app/">
-<meta property="og:title" content="Deruni — Kalbine Dönüş">
-<meta property="og:description" content="İbnü&#x27;l-Arabî&#x27;nin gerçekten yazdığı, sayfa numarasıyla. Bir dakika nefesi burada deneyebilir, 16 özgün ilahiyi indirmeden dinleyebilirsin. Hesapsız, ücretsiz.">
+<meta property="og:title" content="Deruni · Kalbine Dönüş">
+<meta property="og:description" content="İbnü&#x27;l-Arabî&#x27;nin gerçekten yazdığı, sayfa numarasıyla. Bir dakika nefesi burada deneyebilir, 16 özgün ilahiyi ve stüdyo seslendirmesini indirmeden dinleyebilirsin.">
 <meta property="og:image" content="https://deruni.app/assets/og-tr.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Deruni — Kalbine dön.">
+<meta property="og:image:alt" content="Deruni · Kalbine dön.">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Deruni — Kalbine Dönüş">
-<meta name="twitter:description" content="İbnü&#x27;l-Arabî&#x27;nin gerçekten yazdığı, sayfa numarasıyla. Bir dakika nefesi burada deneyebilir, 16 özgün ilahiyi indirmeden dinleyebilirsin. Hesapsız, ücretsiz.">
+<meta name="twitter:title" content="Deruni · Kalbine Dönüş">
+<meta name="twitter:description" content="İbnü&#x27;l-Arabî&#x27;nin gerçekten yazdığı, sayfa numarasıyla. Bir dakika nefesi burada deneyebilir, 16 özgün ilahiyi ve stüdyo seslendirmesini indirmeden dinleyebilirsin.">
 <meta name="twitter:image" content="https://deruni.app/assets/og-tr.png">
-<meta name="twitter:image:alt" content="Deruni — Kalbine dön.">
+<meta name="twitter:image:alt" content="Deruni · Kalbine dön.">
 <meta name="theme-color" content="#0B1E39">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
@@ -32,6 +32,14 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script>document.documentElement.className+=" js";</script>
 <style>
+@font-face{
+  font-family:"Amiri";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("/assets/fonts/amiri-arabic-400.woff2") format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
 :root{
   --bg:#071120; --band:#0B182D; --card:#0F1E36; --card-lift:#152847; --card-deep:#0A1526;
   --gold:#C5AA78; --gold-soft:#DFCCA4; --gold-bright:#ECD9B2;
@@ -43,7 +51,7 @@
   --w-text:64ch; --w-page:1140px; --w-narrow:760px;
   --serif:ui-serif,Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --arabic:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",serif;
+  --arabic:"Amiri","SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]:not([hidden="until-found"]){display:none!important}
@@ -220,6 +228,30 @@ p{max-width:var(--w-text)}
 .act-btn svg{flex:none}
 .act-tip{font-size:13px;line-height:1.3;color:var(--gold-soft);opacity:0;transition:opacity .18s}
 .act-tip.on{opacity:1}
+.act-link{font-size:13px;font-weight:500;color:var(--gold-soft);text-decoration:none;margin-left:auto;padding:6px 4px;transition:color .18s}
+.act-link:hover{color:var(--gold-bright);text-decoration:underline}
+.gs-link{color:var(--gold-soft);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gs-link:hover{color:var(--gold-bright)}
+
+/* Alt Sayfalar: Menzil Detayı & Tahkik Metodolojisi */
+.sub-hero{padding:clamp(34px,4.5vw,56px) 0 clamp(26px,3.5vw,40px);border-bottom:1px solid var(--border)}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:16px}
+.crumb a{color:var(--gold-soft);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sub-lead{font-size:clamp(16px,1.8vw,18.5px);line-height:1.62;color:var(--muted);max-width:64ch;margin-top:14px}
+.meth-grid{display:grid;gap:16px;margin-top:24px}
+@media(min-width:760px){.meth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.meth-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-l);padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.meth-card h3{font-size:16.5px;color:var(--gold-soft)}
+.meth-card p{font-size:14.5px;line-height:1.62;color:var(--muted);max-width:none}
+.realm-dir{display:grid;gap:12px;margin-top:22px}
+@media(min-width:680px){.realm-dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){.realm-dir{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.realm-link{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:16px 18px;border-radius:var(--r-m);background:var(--card);border:1px solid var(--border);text-decoration:none;transition:border-color .18s,background .18s}
+.realm-link:hover,.realm-link[aria-current="page"]{border-color:var(--gold-32);background:var(--card-lift)}
+.realm-link .rl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.realm-link .rl-name{font:600 15.5px/1.3 var(--sans);color:var(--text)}
+.realm-link .rl-desc{font-size:13.5px;line-height:1.52;color:var(--muted)}
 
 .alem-cta{padding:15px 20px;border-radius:var(--r-l);background:rgba(15,30,54,.8);border:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .alem-cta p{font-size:13.5px;line-height:1.55;color:var(--muted);max-width:54ch}
@@ -249,7 +281,7 @@ p{max-width:var(--w-text)}
 .trk .tl{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .trk .rt{flex:none;text-align:right;direction:ltr;unicode-bidi:isolate}
 .trk .dur{display:block;font-size:13px;font-variant-numeric:tabular-nums}
-.trk .mb{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.trk .mb{display:block;font-size:10.5px;color:var(--muted);opacity:.62;margin-top:1px}
 .trk .prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
 .trk.err{color:var(--muted)}
 .credit{grid-column:1/-1;margin-top:4px}
@@ -294,7 +326,11 @@ p{max-width:var(--w-text)}
 .day{background:rgba(7,17,32,.55);border:1px solid var(--border);border-radius:var(--r-m);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
 .day .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .day .ttl{font-size:14px;line-height:1.3;color:var(--text)}
-.j-steps-bar{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.j-voice{margin-top:16px}
+.led-voice{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair)}
+.voice-trk{background:linear-gradient(90deg,rgba(197,170,120,.11),rgba(7,17,32,.68));border-color:var(--border-soft)}
+.voice-trk:hover{border-color:var(--gold);background:linear-gradient(90deg,rgba(197,170,120,.18),rgba(21,40,71,.92))}
+.j-steps-bar{margin-top:14px;padding-top:14px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .j-step-pill{font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--gold-08);border:1px solid var(--border-soft);color:var(--gold-soft)}
 .pnote{margin-top:12px;font-size:12.5px;color:var(--muted)}
 
@@ -371,7 +407,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
   .ring.run{opacity:.7}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://deruni.app/#app","name":"Deruni","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":["tr","en"],"url":"https://deruni.app/","image":"https://deruni.app/assets/og-tr.png","description":"Deruni; İbnü'l-Arabî'nin Fütûhât-ı Mekkiyye'sinden sayfa numarasıyla tefekkür menzilleri, Esmâ-ül Hüsnâ, nefes ve 16 özgün ilahi için sade bir alan. Hesap yok, seri baskısı yok. iOS ve Android'de ücretsiz.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://deruni.app/#org"},"downloadUrl":["https://apps.apple.com/tr/app/deruni/id6759687639","https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=tr"]},{"@type":"Organization","@id":"https://deruni.app/#org","name":"Deruni","alternateName":"Derûnî","url":"https://deruni.app/","logo":"https://deruni.app/assets/apple-touch-icon.png","email":"iletisimderuni@gmail.com","sameAs":["https://www.youtube.com/@Deruniapp","https://www.instagram.com/deruniapp/","https://www.tiktok.com/@deruniapp","https://open.spotify.com/artist/2QThTToZzGgTAy8RZBFgSx","https://music.apple.com/us/artist/der%C3%BBn%C3%AE/6803085837","https://apps.apple.com/app/deruni/id6759687639","https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni"]},{"@type":"WebSite","@id":"https://deruni.app/#website","url":"https://deruni.app/","name":"Deruni","inLanguage":"tr","publisher":{"@id":"https://deruni.app/#org"}},{"@type":"FAQPage","@id":"https://deruni.app/#faq","inLanguage":"tr","mainEntity":[{"@type":"Question","name":"Deruni ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Deruni Âlem'in (Fütûhât-ı Mekkiyye menzillerinin) tamamı, Zikir, 1 Dakika Nefes, Esma Kütüphanesi'nin tamamı, on altı özgün ilahinin tamamı, sınırsız Esmâ tefekkürü, bir sesli tefekkür ve üç yolun da 1. günü ücretsizdir. Deruni Ses Arşivi aboneliği yalnız kalan stüdyo ses kayıtlarını (on bir sesli tefekkür ve yolculukların 2–7. gün seslendirmelerini) açar. Fiyat bulunduğun ülkeye göre değişir ve mağazada görünür."}},{"@type":"Question","name":"Deruni Âlem (Fütûhât-ı Mekkiyye) bölümünde kaynaklar nasıl sunuluyor?","acceptedAnswer":{"@type":"Answer","text":"Deruni Âlem'de İbnü'l-Arabî'ye nispet edilen her Arapça ibare, Fütûhât-ı Mekkiyye'nin kamu malı 1329/1911 Kahire baskısının sayfa görüntüsünden okunur; cüz, bâb ve basılı sayfa numarasıyla birlikte gösterilir. Doğrudan nass, çalışma tercümesi ve Deruni'nin bağlam notu birbirinden açıkça ayrılır; bu bölümün tamamı ücretsizdir."}},{"@type":"Question","name":"Hesap açmam gerekiyor mu, verilerim nereye gidiyor?","acceptedAnswer":{"@type":"Answer","text":"Hesap yok, kayıt yok, giriş yok; bir e-posta bile sorulmaz. Tüm veriler varsayılan olarak yalnızca cihazında saklanır. Anonim kullanım verisi varsayılan olarak kapalıdır ve istediğin zaman tüm verilerini dışa aktarabilir ya da silebilirsin."}},{"@type":"Question","name":"İnternet olmadan çalışır mı?","acceptedAnswer":{"@type":"Answer","text":"Deruni Âlem metinleri, zikir, nefes ve on iki sesli tefekkür uygulamanın içinde gömülü olduğu için internetsiz çalışır. Yolculuk günlerinin sesli eşlikleri ve ilahiler ilk dinlemede indirilir; indirdikten sonra onlar da çevrimdışı açılır."}},{"@type":"Question","name":"Deruni tıbbi ya da psikolojik bir uygulama mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Deruni tıbbi tedavi veya psikolojik terapi yerine geçmez; fal ya da astroloji hükmü üretmez. İçerikler manevi tefekkür ve kişisel farkındalık amacı taşır; herhangi bir hastalığı teşhis etme, tedavi etme veya önleme iddiası taşımaz. Ciddi bir zorlanma yaşıyorsan bir sağlık uzmanına başvur; acil durumda 112."}},{"@type":"Question","name":"Deruni Yolculuk nedir, nereden başlarım?","acceptedAnswer":{"@type":"Answer","text":"Her biri yedi gün süren üç yol var: Sükûnet, Gece Sükûneti ve Uykuya Hazırlık, Öz Değer. Toplam yirmi bir gün. Her gün bir Esma etrafında bir dakika nefes, zikir, güne özel bir sesli eşlik, bir tefekkür sorusu ve küçük bir adım birleşir. Her yolun 1. günü herkese açıktır, yani indirir indirmez üç tam gün yürüyebilirsin."}},{"@type":"Question","name":"İlahileri nereden dinleyebilirim?","acceptedAnswer":{"@type":"Answer","text":"On altı ilahinin tamamı uygulamanın İlahiler bölümünde hem çevrimiçi dinleme hem çevrimdışı indirme olarak ücretsizdir. Bu sayfadan da hiçbir şey indirmeden dinleyebilirsin. Yayınlar ayrıca Spotify, Apple Music ve YouTube üzerinden sürüyor."}},{"@type":"Question","name":"Hangi dillerde kullanılabiliyor?","acceptedAnswer":{"@type":"Answer","text":"Uygulama arayüzü Türkçe ve İngilizcedir; Fütûhât ibareleri Arapça aslı ve Türkçe/İngilizce çalışma tercümesiyle yer alır. Sesli tefekkürler ve yolculuk kayıtları iki dilde ayrı ayrı seslendirilmiştir. İlahiler Türkçe, İngilizce ve Arapça olarak bulunur."}},{"@type":"Question","name":"Hangi cihazlarda çalışıyor?","acceptedAnswer":{"@type":"Answer","text":"iOS ve Android. App Store ve Google Play üzerinden ücretsiz indirilir."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://deruni.app/#app","name":"Deruni","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":["tr","en"],"url":"https://deruni.app/","image":"https://deruni.app/assets/og-tr.png","description":"Deruni: İbnü'l-Arabî'nin Fütûhât-ı Mekkiyye'sinden sayfa numarasıyla tefekkür menzilleri, Esmâ-i Hüsnâ, zikir, nefes ve 16 özgün ilahi. Hesap yok, seri baskısı yok. iOS ve Android'de ücretsiz.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://deruni.app/#org"},"downloadUrl":["https://apps.apple.com/tr/app/deruni/id6759687639","https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=tr"]},{"@type":"Organization","@id":"https://deruni.app/#org","name":"Deruni","alternateName":"Derûnî","url":"https://deruni.app/","logo":"https://deruni.app/assets/apple-touch-icon.png","email":"iletisimderuni@gmail.com","sameAs":["https://www.youtube.com/@Deruniapp","https://www.instagram.com/deruniapp/","https://www.tiktok.com/@deruniapp","https://open.spotify.com/artist/2QThTToZzGgTAy8RZBFgSx","https://music.apple.com/us/artist/der%C3%BBn%C3%AE/6803085837","https://apps.apple.com/app/deruni/id6759687639","https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni"]},{"@type":"WebSite","@id":"https://deruni.app/#website","url":"https://deruni.app/","name":"Deruni","inLanguage":["tr","en"],"publisher":{"@id":"https://deruni.app/#org"}},{"@type":"FAQPage","@id":"https://deruni.app/#faq","inLanguage":"tr","mainEntity":[{"@type":"Question","name":"Deruni ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Deruni Âlem'in (Fütûhât-ı Mekkiyye menzillerinin) tamamı, Zikir, 1 Dakika Nefes, Esmâ Kütüphanesi'nin tamamı, on altı özgün ilahinin tamamı, sınırsız Esmâ tefekkürü, bir sesli tefekkür ve üç yolun da 1. günü ücretsizdir. Deruni Ses Arşivi aboneliği yalnız kalan stüdyo ses kayıtlarını (on bir sesli tefekkür ve yolculukların 2–7. gün seslendirmelerini) açar. Fiyat bulunduğun ülkeye göre değişir ve mağazada görünür."}},{"@type":"Question","name":"Deruni Âlem (Fütûhât-ı Mekkiyye) bölümünde kaynaklar nasıl sunuluyor?","acceptedAnswer":{"@type":"Answer","text":"Deruni Âlem'de İbnü'l-Arabî'ye nispet edilen her Arapça ibare, Fütûhât-ı Mekkiyye'nin kamu malı 1329/1911 Kahire baskısının sayfa görüntüsünden okunur; cüz, bâb ve basılı sayfa numarasıyla birlikte gösterilir. Doğrudan nass, çalışma tercümesi ve Deruni'nin bağlam notu birbirinden açıkça ayrılır; bu bölümün tamamı ücretsizdir."}},{"@type":"Question","name":"Hesap açmam gerekiyor mu, verilerim nereye gidiyor?","acceptedAnswer":{"@type":"Answer","text":"Hesap yok, kayıt yok, giriş yok; bir e-posta bile sorulmaz. Tüm veriler varsayılan olarak yalnızca cihazında saklanır. Anonim kullanım verisi varsayılan olarak kapalıdır ve istediğin zaman tüm verilerini dışa aktarabilir ya da silebilirsin."}},{"@type":"Question","name":"İnternet olmadan çalışır mı?","acceptedAnswer":{"@type":"Answer","text":"Deruni Âlem metinleri, zikir, nefes ve on iki sesli tefekkür uygulamanın içinde gömülü olduğu için internetsiz çalışır. Yolculuk günlerinin sesli eşlikleri ve ilahiler ilk dinlemede indirilir; indirdikten sonra onlar da çevrimdışı açılır."}},{"@type":"Question","name":"Deruni tıbbi ya da psikolojik bir uygulama mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Deruni tıbbi tedavi veya psikolojik terapi yerine geçmez; fal ya da astroloji hükmü üretmez. İçerikler manevi tefekkür ve kişisel farkındalık amacı taşır; herhangi bir hastalığı teşhis etme, tedavi etme veya önleme iddiası taşımaz. Ciddi bir zorlanma yaşıyorsan bir sağlık uzmanına başvur; acil durumda 112."}},{"@type":"Question","name":"Deruni Yolculuk nedir, nereden başlarım?","acceptedAnswer":{"@type":"Answer","text":"Her biri yedi gün süren üç yol var: Sükûnet, Gece Sükûneti ve Uykuya Hazırlık, Öz Değer. Toplam yirmi bir gün. Her gün bir Esmâ etrafında bir dakika nefes, zikir, güne özel bir sesli eşlik, bir tefekkür sorusu ve küçük bir adım birleşir. Her yolun 1. günü herkese açıktır, yani indirir indirmez üç tam gün yürüyebilirsin."}},{"@type":"Question","name":"İlahileri nereden dinleyebilirim?","acceptedAnswer":{"@type":"Answer","text":"On altı ilahinin tamamı uygulamanın İlahiler bölümünde hem çevrimiçi dinleme hem çevrimdışı indirme olarak ücretsizdir. Bu sayfadan da hiçbir şey indirmeden dinleyebilirsin. Yayınlar ayrıca Spotify, Apple Music ve YouTube üzerinden sürüyor."}},{"@type":"Question","name":"Hangi dillerde kullanılabiliyor?","acceptedAnswer":{"@type":"Answer","text":"Uygulama arayüzü Türkçe ve İngilizcedir; Fütûhât ibareleri Arapça aslı ve Türkçe/İngilizce çalışma tercümesiyle yer alır. Sesli tefekkürler ve yolculuk kayıtları iki dilde ayrı ayrı seslendirilmiştir. İlahiler Türkçe, İngilizce ve Arapça olarak bulunur."}},{"@type":"Question","name":"Hangi cihazlarda çalışıyor?","acceptedAnswer":{"@type":"Answer","text":"iOS ve Android. App Store ve Google Play üzerinden ücretsiz indirilir."}}]},{"@type":"MusicPlaylist","@id":"https://deruni.app/#hymns","name":"Derûnî İlahileri","numTracks":16,"isAccessibleForFree":true,"track":[{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_bismillah_tr","name":"Bismillah De, Başla Gönül","inLanguage":"tr","duration":"PT2M58S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_bismillah_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_bismillah_en","name":"Begin With Bismillah","inLanguage":"en","duration":"PT2M26S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_bismillah_en.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_bismillah_ar","name":"قل بسم الله وابدأ","inLanguage":"ar","duration":"PT2M21S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_bismillah_ar.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_rahmet_tr","name":"Rahmet Yakın","inLanguage":"tr","duration":"PT4M24S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_rahmet_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_rahmet_en","name":"Mercy Is Near","inLanguage":"en","duration":"PT3M34S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_rahmet_en.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_rahmet_ar","name":"رحمة ربي قريبة","inLanguage":"ar","duration":"PT3M2S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_rahmet_ar.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_kalbim_tr","name":"Kalbim Sana Yönelir","inLanguage":"tr","duration":"PT4M12S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_kalbim_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_kalbim_en","name":"My Heart Turns to You","inLanguage":"en","duration":"PT3M8S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_kalbim_en.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_kalbim_ar","name":"إليك يعود فؤادي","inLanguage":"ar","duration":"PT3M12S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_kalbim_ar.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_sifa_tr","name":"Şifa Senden, Sabır Senden","inLanguage":"tr","duration":"PT4M38S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_sifa_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_sifa_en","name":"Healing Comes from You","inLanguage":"en","duration":"PT4M19S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_sifa_en.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_sifa_ar","name":"منك الشفاء ومنك الصبر","inLanguage":"ar","duration":"PT3M58S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_sifa_ar.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_yalatif_tr","name":"Ya Latîf, Ya Selâm","inLanguage":"tr","duration":"PT3M12S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_yalatif_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_yalatif_en","name":"Ya Latif, Ya Salam","inLanguage":"en","duration":"PT3M42S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_yalatif_en.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_yalatif_ar","name":"يا سلام، يا لطيف","inLanguage":"ar","duration":"PT3M32S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_yalatif_ar.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true},{"@type":"MusicRecording","@id":"https://deruni.app/#track-ilahi_anlar_tr","name":"Anlar Bizi","inLanguage":"tr","duration":"PT2M39S","byArtist":{"@type":"MusicGroup","name":"Derûnî"},"contentUrl":"https://deruni.vetkriter.com/ilahi/ilahi_anlar_tr.mp3","encodingFormat":"audio/mpeg","isAccessibleForFree":true,"lyricist":{"@type":"Person","name":"Niyâzî-i Mısrî"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">İçeriğe geç</a>
@@ -398,7 +434,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     <div>
       <p class="over">iOS VE ANDROID · ÜCRETSİZ · HESAP YOK</p>
       <h1>Kalbine dön.</h1>
-      <p class="lead">İbnü'l-Arabî'nin Fütûhât-ı Mekkiyye'sinden basılı sayfa numarasıyla tefekkür menzilleri, Esmâ-ül Hüsnâ, bir dakika nefes ve on altı özgün ilahi için dingin bir alan. Zincir sayacı yok, üyelik yok.</p>
+      <p class="lead">İbnü'l-Arabî'nin Fütûhât-ı Mekkiyye'sinden basılı sayfa numarasıyla tefekkür menzilleri, Esmâ-i Hüsnâ, bir dakika nefes ve on altı özgün ilahi için dingin bir alan. Zincir sayacı yok, üyelik yok.</p>
       <div class="hero-pillars">
         <a class="pillar" href="#alem"><b>7 Fütûhât Menzili</b><span>1329 Kahire sayfasıyla</span></a>
         <a class="pillar" href="#yolculuk"><b>21 Günlük Yol</b><span>Üç ayrı sükûnet serisi</span></a>
@@ -409,7 +445,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
         <a class="btn btn-p" href="https://apps.apple.com/tr/app/deruni/id6759687639">App Store'dan indir</a>
         <a class="btn btn-s" href="https://play.google.com/store/apps/details?id=com.mehmetcolak.deruni&hl=tr">Google Play'den indir</a>
       </div>
-      <p class="trust">Hesap açman gerekmez. Kalbine dair yazdığın hiçbir şeyin gideceği bir sunucu yoktur ve temel bölümler çevrimdışı çalışır.</p>
+      <p class="trust">Hesap açman gerekmez. Kalbine dair yazdığın hiçbir şey cihazından dışarı çıkmaz, sileceğimiz bir kayıt olmadığı için sızdıracağımız bir kayıt da yoktur.</p>
     </div>
     <div class="hero-stage">
       <div class="hero-arch"><svg viewBox="0 0 360 460" fill="none" aria-hidden="true"><path d="M36 440V200C36 108 100 32 180 18C260 32 324 108 324 200V440" stroke="rgba(197,170,120,0.22)" stroke-width="1.2"/><path d="M62 440V206C62 126 114 60 180 46C246 60 298 126 298 206V440" stroke="rgba(197,170,120,0.13)" stroke-width="1"/><circle cx="180" cy="128" r="24" stroke="rgba(197,170,120,0.18)" stroke-width="1"/></svg></div>
@@ -434,7 +470,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
         <p style="margin-top:12px" class="mu">İnternette dolaşan sahipsiz sözlerin aksine her Arapça ibare kamu malı <strong>1329/1911 Kahire baskısının</strong> sayfa taramasından çift geçişle okunur. Doğrudan nass, çalışma tercümesi ve bağlam notu birbirine karıştırılmaz.</p>
       </div>
       <div class="alem-badge-box">
-        <strong>Açık Şeffaflık ve Tahkik:</strong> Yedi menzilin tamamını soldan seçerek birer örneğini inceleyebilir, 9:16 kart olarak indirebilir veya künyesiyle paylaşabilirsin. Uygulamadaki her kartta tek dokunuşla &#8220;Hata bildir&#8221; bağlantısı bulunur.
+        <strong>Açık Şeffaflık ve Tahkik:</strong> Yedi menzilin tamamını soldan seçerek birer örneğini inceleyebilir, 9:16 kart olarak indirebilir veya künyesiyle paylaşabilirsin. Arapça ibarelerde 1329 Kahire baskısının tarihî imlası (<span lang="ar" dir="rtl">فى، الذى، لايكون</span> gibi) korunmuştur. Uygulamadaki her kartta tek dokunuşla &#8220;Hata bildir&#8221; bağlantısı bulunur. <a class="gs-link" href="/alem/">Tahkik usulü ve 7 menzil dizini →</a>
       </div>
     </div>
     <div class="alem-desk">
@@ -460,6 +496,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>9:16 görsel kartı indir</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Künyeli metni kopyala</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/vasiyetler/">Menzil sayfası →</a>
               </div>
             </article>
           </div>
@@ -469,12 +506,13 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <p class="seal-desc" data-bab="73">Hakîm et-Tirmizî'nin 155 sorusu karşısında önce kendi tefekkürünü yalnız cihazında mühürlersin, İbnü'l-Arabî'nin cevabı ondan sonra açılır.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="S073-131">ما رأس أسمائه الذى استوجب منه جميع الأسماء</p>
               <p class="tr-nass" data-kayit="S073-131">&#8220;[Allah’ın] isimlerinin başı, bütün isimlerin kendisinden gerektiği isim hangisidir?&#8221;</p>
-              <p class="seal-note" data-kayit="S073-131">Uygulamada önce kendi cevabını cihazında mühürlersin, Şeyh'in cevabı ardından açılır.</p>
+              <p class="seal-note" data-kayit="S073-131">Mühürlediğin cevap yalnızca cihazında kalır ve İbnü'l-Arabî'nin cevabı açıldığında kendi düşüncenle yan yana okunur.</p>
               <p class="cite" data-kayit="S073-131">Hakîm et-Tirmizî'nin sorusu · Fütûhât-ı Mekkiyye · 1329/1911 Kahire · Cüz 2 · Bâb 73 · s. 120 · Çalışma tercümesi</p>
               <div class="seal-actions">
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>9:16 görsel kartı indir</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Künyeli metni kopyala</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/sorular/">Menzil sayfası →</a>
               </div>
             </article>
           </div>
@@ -489,6 +527,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>9:16 görsel kartı indir</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Künyeli metni kopyala</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/makamlar/">Menzil sayfası →</a>
               </div>
             </article>
           </div>
@@ -503,6 +542,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>9:16 görsel kartı indir</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Künyeli metni kopyala</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/ruya/">Menzil sayfası →</a>
               </div>
             </article>
           </div>
@@ -512,11 +552,13 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <p class="seal-desc" data-bab="5,68,69,70,71,72,88,89,90">Fıkhî hüküm yerine geçmeksizin besmele, tahâret, salât, zekât, savm, hac, şer'î usûl, nevâfil ve ferâizde ibadetin derunî mânâsı.</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="I089-02">وفى النفل عبد مخير مختار موصوف بصفة الهية وهى المشيئة فان شاء فعل وان شاء لم يفعل</p>
               <p class="tr-nass" data-kayit="I089-02">&#8220;Nâfilede ise (kişi), ilâhî bir sıfat olan meşîet (dileme) ile vasıflanmış muhayyer ve muhtar (seçme serbestisine sahip) bir kuldur: dilerse yapar, dilerse yapmaz.&#8221;</p>
+              <p class="seal-note" data-kayit="I089-02">Bağlam notu: Bâb 89 ve 90'da İbnü'l-Arabî, kulun zorunlu ödevi olan farz ibadet ile kulun kendi seçimine bırakılan nâfile yönelişi karşılaştırır.</p>
               <p class="cite" data-kayit="I089-02">Muhyiddin İbnü'l-Arabî · Fütûhât-ı Mekkiyye · 1329/1911 Kahire · Cüz 2 · Bâb 89 · s. 167 · Çalışma tercümesi</p>
               <div class="seal-actions">
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>9:16 görsel kartı indir</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Künyeli metni kopyala</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/ibadet/">Menzil sayfası →</a>
               </div>
             </article>
           </div>
@@ -531,6 +573,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>9:16 görsel kartı indir</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Künyeli metni kopyala</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/esma-hazretleri/">Menzil sayfası →</a>
               </div>
             </article>
           </div>
@@ -540,11 +583,13 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <p class="seal-desc" data-bab="198">Kalpten dudaklara uzanan mahreç sırası ve 28 harfin mertebe, felek ve esmâ katmanları (fal ya da kişisel hüküm iddiası olmadan).</p>
               <p class="ar-nass" lang="ar" dir="rtl" data-kayit="N198-01">فجعل له ثمانية وعشرين مقطعا للنفس يظهر فى كل مقطع حرفا معينا ماهو عين الآخر ميزه المقطع مع كونه ليس غير النفس فالعين واحدة من حيث انها نفس وكثيرة من حيث المقاطع</p>
               <p class="tr-nass" data-kayit="N198-01">&#8220;[İnsandaki konuşma için] nefese yirmi sekiz kesit (makta’) kıldı; her kesitte, ötekinin aynı olmayan belirli bir harfi ortaya çıkarır. Onu ayıran kesittir; oysa o nefesten başkası değildir. Öyleyse öz, nefes olması bakımından birdir; kesitler bakımından çoktur.&#8221;</p>
+              <p class="seal-note" data-kayit="N198-01">Uygulamadaki Nefes Haritası'nda aynı harfleri taşıyan her isimde aynı klasik tablo görünür, kişisel fal ya da karakter hükmü üretilmez.</p>
               <p class="cite" data-kayit="N198-01">Muhyiddin İbnü'l-Arabî · Fütûhât-ı Mekkiyye · 1329/1911 Kahire · Cüz 2 · Bâb 198 · s. 391 · Çalışma tercümesi</p>
               <div class="seal-actions">
                 <button class="act-btn js-share-card" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>9:16 görsel kartı indir</button>
                 <button class="act-btn sec js-copy-cite" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.4"/></svg>Künyeli metni kopyala</button>
                 <span class="act-tip" role="status" aria-live="polite"></span>
+                <a class="act-link" href="/nefes/">Menzil sayfası →</a>
               </div>
             </article>
           </div>
@@ -586,6 +631,14 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <li class="day"><div class="top"><span class="daynum">GÜN 06</span></div><span class="esma">YA KAYYÛM</span><p class="ttl">Gerçek Dayanak</p></li>
               <li class="day"><div class="top"><span class="daynum">GÜN 07</span></div><span class="esma">YA SELÂM</span><p class="ttl">Haftanın Meyvesi</p></li>
             </ol>
+            <div class="j-voice">
+              <button class="trk voice-trk" type="button" data-src="https://deruni.vetkriter.com/audio/journey_sukunet_day1.mp3" data-title="7 Günlük Sükûnet · 1. Gün (Ya Selâm)" data-artist="Deruni Ses Arşivi" data-album="Deruni Ses Arşivi" aria-label="7 Günlük Sükûnet · 1. Gün (Ya Selâm), Deruni Ses Arşivi, 4 dakika 49 saniye, çal" aria-pressed="false">
+  <span class="pb" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1v10l9-5z" fill="currentColor"/></svg></span>
+  <span class="meta"><span class="tt">7 Günlük Sükûnet · 1. Gün (Ya Selâm)</span><span class="tl">Stüdyo seslendirme · Ücretsiz 1. gün kaydını dinle</span></span>
+  <span class="rt"><span class="dur">4:49</span><span class="mb">≈4,4 MB</span></span>
+  <span class="prog" aria-hidden="true"></span>
+</button>
+            </div>
             <div class="j-steps-bar">
               <span class="mi">Bir günün 5 adımı:</span>
               <span class="j-step-pill">01 · 1 dk nefes</span>
@@ -610,6 +663,14 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <li class="day"><div class="top"><span class="daynum">GÜN 06</span></div><span class="esma">YA LATÎF</span><p class="ttl">Gecenin İnceliği</p></li>
               <li class="day"><div class="top"><span class="daynum">GÜN 07</span></div><span class="esma">YA SELÂM</span><p class="ttl">Haftayı Mühürlemek</p></li>
             </ol>
+            <div class="j-voice">
+              <button class="trk voice-trk" type="button" data-src="https://deruni.vetkriter.com/audio/journey_uykuya_gecis_day1.mp3" data-title="Gece Sükûneti · 1. Gün (Ya Selâm)" data-artist="Deruni Ses Arşivi" data-album="Deruni Ses Arşivi" aria-label="Gece Sükûneti · 1. Gün (Ya Selâm), Deruni Ses Arşivi, 4 dakika 45 saniye, çal" aria-pressed="false">
+  <span class="pb" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1v10l9-5z" fill="currentColor"/></svg></span>
+  <span class="meta"><span class="tt">Gece Sükûneti · 1. Gün (Ya Selâm)</span><span class="tl">Stüdyo seslendirme · Akşam kaydını dinle</span></span>
+  <span class="rt"><span class="dur">4:45</span><span class="mb">≈4,4 MB</span></span>
+  <span class="prog" aria-hidden="true"></span>
+</button>
+            </div>
             <p class="pnote">Bu çalışma uyku bozukluğu tedavisi değildir. Uzun süren uykusuzluk veya gündüz işlev kaybında bir sağlık uzmanına başvurulmalıdır.</p>
           </div>
         </div>
@@ -627,6 +688,14 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
               <li class="day"><div class="top"><span class="daynum">GÜN 06</span></div><span class="esma">YA CELÎL</span><p class="ttl">Vakarla Durmak</p></li>
               <li class="day"><div class="top"><span class="daynum">GÜN 07</span></div><span class="esma">YA KERÎM</span><p class="ttl">Dönüş: İkramla Yaşamak</p></li>
             </ol>
+            <div class="j-voice">
+              <button class="trk voice-trk" type="button" data-src="https://deruni.vetkriter.com/audio/journey_oz_deger_day1.mp3" data-title="7 Günlük Öz Değer · 1. Gün (Ya Kerîm)" data-artist="Deruni Ses Arşivi" data-album="Deruni Ses Arşivi" aria-label="7 Günlük Öz Değer · 1. Gün (Ya Kerîm), Deruni Ses Arşivi, 5 dakika 36 saniye, çal" aria-pressed="false">
+  <span class="pb" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1v10l9-5z" fill="currentColor"/></svg></span>
+  <span class="meta"><span class="tt">7 Günlük Öz Değer · 1. Gün (Ya Kerîm)</span><span class="tl">Stüdyo seslendirme · Ücretsiz 1. gün kaydını dinle</span></span>
+  <span class="rt"><span class="dur">5:36</span><span class="mb">≈5,1 MB</span></span>
+  <span class="prog" aria-hidden="true"></span>
+</button>
+            </div>
             <p class="pnote">Bu yolda değer kazanılan değil, ikram edilen bir şey olarak konuşulur.</p>
           </div>
         </div>
@@ -780,6 +849,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
           <a class="vid" href="https://www.youtube.com/watch?v=e5rmDotfXLg" rel="noopener nofollow"><img src="/assets/yt-e5rmDotfXLg.webp" width="480" height="270" alt="Kalbim Sana Yönelir video kapağı" loading="lazy" decoding="async"><span>Kalbim Sana Yönelir · YouTube</span></a>
           <a class="vid" href="https://www.youtube.com/watch?v=KIkyruTHNPU" rel="noopener nofollow"><img src="/assets/yt-KIkyruTHNPU.webp" width="480" height="270" alt="Anlar Bizi video kapağı" loading="lazy" decoding="async"><span>Anlar Bizi (Niyâzî-i Mısrî)</span></a>
         </div>
+        <p class="mi" style="margin-top:8px">Videoları gömülü oynatıcıyla açmıyoruz, çünkü gömülü oynatıcılar takip kodu taşır.</p>
         <nav class="links" aria-label="Derûnî hesapları">
           <a href="https://www.youtube.com/@Deruniapp" rel="noopener">YouTube</a>
           <a href="https://open.spotify.com/artist/2QThTToZzGgTAy8RZBFgSx" rel="noopener">Spotify</a>
@@ -817,8 +887,8 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     <div class="bento">
       <article class="card">
         <div>
-          <h3>Esma Kütüphanesi <span class="chip">ÜCRETSİZ</span></h3>
-          <p style="margin-top:8px">Arapça yazılış, kısa anlam, geleneksel ebced işareti, manevi tefekkür, &#8220;Zihin ve Davranış Notu&#8221; ve Derûnî sentezi. Tamamı açık.</p>
+          <h3>Esmâ Kütüphanesi <span class="chip">ÜCRETSİZ</span></h3>
+          <p style="margin-top:8px">Arapça yazılış, kısa anlam, geleneksel ebced işareti, manevi tefekkür, &#8220;Zihin ve Davranış Notu&#8221; ve Deruni sentezi. Tamamı açık.</p>
         </div>
         <span class="mi">Ebced geleneksel bir işarettir, zorunlu hedef değildir.</span>
       </article>
@@ -853,7 +923,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
       </article>
 
       <article class="card" style="justify-content:center;align-items:center;text-align:center">
-        <div class="phone crop" style="width:176px"><img src="/assets/08-esma-detail-tr-620.webp" srcset="/assets/08-esma-detail-tr-620.webp 620w, /assets/08-esma-detail-tr-900.webp 900w" sizes="176px" width="620" height="750" alt="Deruni Esma kartı: YA SELÂM" loading="lazy" decoding="async"></div>
+        <div class="phone crop" style="width:176px"><img src="/assets/08-esma-detail-tr-620.webp" srcset="/assets/08-esma-detail-tr-620.webp 620w, /assets/08-esma-detail-tr-900.webp 900w" sizes="176px" width="620" height="750" alt="Deruni Esmâ kartı: YA SELÂM" loading="lazy" decoding="async"></div>
         <p class="mi"><a href="/privacy.html?lang=tr" style="color:var(--gold-soft)">Gizlilik Politikası</a> · <a href="/kvkk.html?lang=tr" style="color:var(--gold-soft)">KVKK Metni</a></p>
       </article>
     </div>
@@ -867,10 +937,10 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     <div class="ledger">
       <div class="led free">
         <h3>Ücretsiz</h3>
-        <p class="top">Metin, zikir, ilahi ve tefekkürün tamamı herkese açıktır, günlük kota ya da reklam yoktur.</p>
+        <p class="top">Metin, zikir, ilahi ve tefekkürün tamamı herkese açıktır. Ücretsiz katmanda günlük kota ya da reklam yoktur, çünkü reklam seni takip etmemizi gerektirir.</p>
         <ul>
           <li>Deruni Âlem (yedi Fütûhât-ı Mekkiyye menzilinin tamamı)</li>
-          <li>Esma Kütüphanesi'nin tamamı, Zikir sayacı ve 1 Dakika Nefes</li>
+          <li>Esmâ Kütüphanesi'nin tamamı, Zikir sayacı ve 1 Dakika Nefes</li>
           <li>On altı özgün ilahi (çevrimiçi dinleme ve çevrimdışı indirme)</li>
           <li>Sınırsız Esmâ Tefekkürü, &#8220;Kalbe Dönüş&#8221; ve üç yolun 1. günü</li>
         </ul>
@@ -883,6 +953,14 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
           <li><b>33 Bölüm · 66 Stüdyo Ses Kaydı</b><span>21 yolculuk günü ve 12 rehberli dinleti (Türkçe ve İngilizce ayrı seslendirme).</span></li>
           <li><b>Gece Kayıtları ve Çevrimdışı İndirme</b><span>Akşam dinginliği kayıtlarını cihaza indirip internetsiz dinleme.</span></li>
         </ul>
+        <div class="led-voice">
+          <button class="trk voice-trk" type="button" data-src="https://deruni.vetkriter.com/audio/journey_sukunet_day1.mp3" data-title="7 Günlük Sükûnet · 1. Gün (Ya Selâm)" data-artist="Deruni Ses Arşivi" data-album="Deruni Ses Arşivi" aria-label="7 Günlük Sükûnet · 1. Gün (Ya Selâm), Deruni Ses Arşivi, 4 dakika 49 saniye, çal" aria-pressed="false">
+  <span class="pb" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1v10l9-5z" fill="currentColor"/></svg></span>
+  <span class="meta"><span class="tt">7 Günlük Sükûnet · 1. Gün (Ya Selâm)</span><span class="tl">Stüdyo seslendirme tadımlığı · Sen çal demeden inmez</span></span>
+  <span class="rt"><span class="dur">4:49</span><span class="mb">≈4,4 MB</span></span>
+  <span class="prog" aria-hidden="true"></span>
+</button>
+        </div>
       </div>
     </div>
     <p class="mi" style="max-width:68ch;margin:18px auto 0;text-align:center">Fiyat ülkeye göre mağazada görünür, abonelik App Store veya Google Play hesabından yönetilir. Geri sayım ya da baskı sayacı yoktur.</p>
@@ -896,7 +974,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     <div class="faqs">
       <details class="faq">
         <summary><h3>Deruni ücretsiz mi?</h3></summary>
-        <p>Evet. Deruni Âlem&#x27;in (Fütûhât-ı Mekkiyye menzillerinin) tamamı, Zikir, 1 Dakika Nefes, Esma Kütüphanesi&#x27;nin tamamı, on altı özgün ilahinin tamamı, sınırsız Esmâ tefekkürü, bir sesli tefekkür ve üç yolun da 1. günü ücretsizdir. Deruni Ses Arşivi aboneliği yalnız kalan stüdyo ses kayıtlarını (on bir sesli tefekkür ve yolculukların 2–7. gün seslendirmelerini) açar. Fiyat bulunduğun ülkeye göre değişir ve mağazada görünür.</p>
+        <p>Evet. Deruni Âlem&#x27;in (Fütûhât-ı Mekkiyye menzillerinin) tamamı, Zikir, 1 Dakika Nefes, Esmâ Kütüphanesi&#x27;nin tamamı, on altı özgün ilahinin tamamı, sınırsız Esmâ tefekkürü, bir sesli tefekkür ve üç yolun da 1. günü ücretsizdir. Deruni Ses Arşivi aboneliği yalnız kalan stüdyo ses kayıtlarını (on bir sesli tefekkür ve yolculukların 2–7. gün seslendirmelerini) açar. Fiyat bulunduğun ülkeye göre değişir ve mağazada görünür.</p>
       </details>
       <details class="faq">
         <summary><h3>Deruni Âlem (Fütûhât-ı Mekkiyye) bölümünde kaynaklar nasıl sunuluyor?</h3></summary>
@@ -916,7 +994,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
       </details>
       <details class="faq">
         <summary><h3>Deruni Yolculuk nedir, nereden başlarım?</h3></summary>
-        <p>Her biri yedi gün süren üç yol var: Sükûnet, Gece Sükûneti ve Uykuya Hazırlık, Öz Değer. Toplam yirmi bir gün. Her gün bir Esma etrafında bir dakika nefes, zikir, güne özel bir sesli eşlik, bir tefekkür sorusu ve küçük bir adım birleşir. Her yolun 1. günü herkese açıktır, yani indirir indirmez üç tam gün yürüyebilirsin.</p>
+        <p>Her biri yedi gün süren üç yol var: Sükûnet, Gece Sükûneti ve Uykuya Hazırlık, Öz Değer. Toplam yirmi bir gün. Her gün bir Esmâ etrafında bir dakika nefes, zikir, güne özel bir sesli eşlik, bir tefekkür sorusu ve küçük bir adım birleşir. Her yolun 1. günü herkese açıktır, yani indirir indirmez üç tam gün yürüyebilirsin.</p>
       </details>
       <details class="faq">
         <summary><h3>İlahileri nereden dinleyebilirim?</h3></summary>
@@ -949,11 +1027,12 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
   <div class="wrap">
     <div class="fgrid">
       <div class="fcol">
-        <p class="fh">DERUNİ</p>
+        <p class="fh">DERÛNÎ</p>
         <p class="mu" style="max-width:32ch">Kalbine Dönüş. iOS ve Android için ücretsiz, hesapsız ve reklamsız.</p>
       </div>
       <div class="fcol">
         <p class="fh">BİLGİ</p>
+        <a href="/alem/">Tahkik Usulü ve 7 Menzil</a>
         <a href="/privacy.html?lang=tr">Gizlilik Politikası</a>
         <a href="/terms.html?lang=tr">Kullanım Koşulları</a>
         <a href="/kvkk.html?lang=tr">KVKK Aydınlatma Metni</a>
@@ -969,7 +1048,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
       </div>
     </div>
     <div class="fbot">
-      <p>Deruni © 2026 · Tıbbi tedavi veya terapi yerine geçmez.</p>
+      <p>Deruni © 2026 · Kalbine Dönüş</p>
       <p><a href="/" style="color:inherit">Türkçe</a> | <a href="/en/" style="color:inherit" hreflang="en">English</a></p>
     </div>
   </div>
@@ -1019,8 +1098,16 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
   /* ---- 1. Yayınlanmış #tr / #en bağlantıları (YouTube kanalı, TikTok açıklamaları) ----
      Aynı belgede hash değişimi sayfayı yeniden yüklemez; bu yüzden hashchange de dinlenir. */
   var routeHash = function(){
-    if (L === "tr" && location.hash === "#en") { location.replace("/en/"); return true; }
-    if (L === "en" && location.hash === "#tr") { location.replace("/"); return true; }
+    if (L === "tr" && location.hash === "#en") {
+      var p = location.pathname || "/";
+      location.replace(p === "/" ? "/en/" : "/en" + p);
+      return true;
+    }
+    if (L === "en" && location.hash === "#tr") {
+      var p2 = (location.pathname || "/en/").replace(/^\/en(?=\/|$)/, "") || "/";
+      location.replace(p2);
+      return true;
+    }
     return false;
   };
   window.addEventListener("hashchange", routeHash);
@@ -1364,7 +1451,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
       gapMid = Math.max(30, Math.round(52 * scale));
 
       ctx.direction = "rtl";
-      ctx.font = "400 " + arSize + "px 'SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
+      ctx.font = "400 " + arSize + "px 'Amiri','SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
       arLines = wrapLines(ctx, d.ar, maxTextW);
 
       ctx.direction = "ltr";
@@ -1379,7 +1466,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
     var startY = availTop + Math.max(0, Math.floor((availH - totalH) / 2));
     ctx.direction = "rtl";
     ctx.fillStyle = "#F4EFE6";
-    ctx.font = "400 " + arSize + "px 'SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
+    ctx.font = "400 " + arSize + "px 'Amiri','SF Arabic','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif";
     arLines.forEach(function(ln, idx){
       ctx.fillText(ln, W / 2, startY + idx * arLH);
     });
@@ -1422,7 +1509,7 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
       var seal = btn.closest(".alem-seal");
       if (!seal) return;
       var d = extractSealData(seal);
-      renderShareCardBlob(d, function(blob){
+      var exportCard = function(){ renderShareCardBlob(d, function(blob){
         if (!blob) { showTip(seal, T.cardFail); return; }
         var fname = "deruni-" + d.id.toLowerCase() + ".png";
         var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -1453,7 +1540,12 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
         document.body.removeChild(link);
         setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
         showTip(seal, T.cardSaved);
-      });
+      }); };
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load("400 48px 'Amiri'").then(exportCard, exportCard);
+      } else {
+        exportCard();
+      }
     });
   });
 
@@ -1527,12 +1619,14 @@ footer{border-top:1px solid var(--border);padding:36px 0 32px;font-size:14px;bac
           cur = null;
           if (bar) { bar.classList.remove("play"); document.body.classList.remove("playing"); }
         });
-        if (npT) npT.textContent = r.dataset.title + " · Derûnî";
+        var artistName = r.dataset.artist || "Derûnî";
+        var albumName = r.dataset.album || (L === "en" ? "Derûnî Hymns" : "Derûnî İlahileri");
+        if (npT) npT.textContent = r.dataset.title + " · " + artistName;
         if (bar) { bar.classList.add("play"); document.body.classList.add("playing"); }
         if ("mediaSession" in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
-              title: r.dataset.title, artist: "Derûnî", album: "Derûnî İlahileri",
+              title: r.dataset.title, artist: artistName, album: albumName,
               artwork: [{ src: "/assets/logo-256.webp", sizes: "256x256", type: "image/webp" }]
             });
           } catch (e) {}
